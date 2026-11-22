@@ -4646,10 +4646,10 @@ a.ccb__row:hover,.ccb__more:hover{border-color:var(--apricot-deep)}
 #caseDlg .reader__panel,#caseDlg .reader__panel *:not(.ws-av,.cl__dot,.cl__spin,.cd__roomdot,.rt-sw,.ws-pri,.dot,.chan__av,.mm__av,.cdir__av,.myph__av,.s4-mini i,.msg__tx i,input[type=radio]){border-radius:0!important}
 #caseDlg .s4-quote{border-radius:0}
 /* ── v185 비용관리 ── */
-#tab-exp.exp--lg>:not(.panel__head):not(#expSwitch):not(#lgBox),#tab-exp.exp--sx>:not(.panel__head):not(#expSwitch):not(#sxBox){display:none!important}
-#tab-exp:not(.exp--lg) #lgBox,#tab-exp:not(.exp--sx) #sxBox{display:none!important}
-#tab-exp.exp--lg #expToggle,#tab-exp.exp--lg #incToggle,#tab-exp.exp--lg #exIntro,#tab-exp.exp--sx #expToggle,#tab-exp.exp--sx #incToggle,#tab-exp.exp--sx #exIntro{display:none!important}
-#lgBox,#sxBox{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:6px}
+#tab-exp.exp--lg>:not(.panel__head):not(#expSwitch):not(#lgBox){display:none!important}
+#tab-exp:not(.exp--lg) #lgBox{display:none!important}
+#tab-exp.exp--lg #expToggle,#tab-exp.exp--lg #incToggle,#tab-exp.exp--lg #exIntro{display:none!important}
+#lgBox{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:6px}
 .lg-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
 .lg-top .inp{width:auto;min-height:36px}
 .lg-who{margin:0;font-size:calc(17px + var(--fzm));font-weight:800;letter-spacing:-.02em}
@@ -4669,10 +4669,10 @@ a.ccb__row:hover,.ccb__more:hover{border-color:var(--apricot-deep)}
 .lg-f .inp{width:auto;min-height:34px;font-size:calc(13px + var(--fzs))}
 .lg-t{font-size:calc(13px + var(--fzs))}
 .lg-t{min-width:560px}
-.lg-t td,.lg-t th{vertical-align:middle;padding:6px 8px}
+.lg-t td,.lg-t th{vertical-align:middle;padding:6px 5px}
 .lg-t .lg-d{white-space:nowrap;color:var(--muted)}
 .lg-t .lg-d span{display:block}
-.lg-t .lg-a{display:block;white-space:nowrap;font-size:calc(11px + var(--fzs));color:var(--muted)}
+.lg-t .lg-a{display:block;white-space:nowrap;font-size:calc(11px + var(--fzs));color:var(--muted);max-width:118px;overflow:hidden;text-overflow:ellipsis} /* v217: 옮겨 온 계좌 이름이 길어져 표가 넘치지 않게(전체 이름은 title) */
 .lg-desc span{display:block;min-width:120px}
 .lg-desc small{display:block;color:var(--muted);font-size:calc(11.5px + var(--fzs))}
 .lg-t .lg-in{color:var(--ok);white-space:nowrap}
@@ -4683,7 +4683,6 @@ a.ccb__row:hover,.ccb__more:hover{border-color:var(--apricot-deep)}
 .lg-t .lg-act{white-space:nowrap}
 .lg-t .lg-act .btn{min-height:30px;padding:0 7px}
 .lg-t .lg-act .btn+.btn{margin-left:2px}
-.lg-sh{text-align:center}
 .lg-case{border:0;background:none;padding:0;font:inherit;font-size:calc(12px + var(--fzs));color:var(--apricot-deep);text-decoration:underline;cursor:pointer;text-align:left}
 .lg-acc{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .lg-acc li{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid #f1ebe5}
@@ -4700,10 +4699,8 @@ a.ccb__row:hover,.ccb__more:hover{border-color:var(--apricot-deep)}
 .lg-bars b{font-weight:600;font-size:calc(12px + var(--fzs))}
 .lg-mon{font-size:calc(12.5px + var(--fzs));min-width:0}
 .lg-mon td,.lg-mon th{padding:6px 8px}
-#sxExp .sx-t{min-width:0}
-.fsx__t{min-width:520px}
 .lg-mon tr.is-0 td{color:var(--muted)}
-.lg-mon .is-bad,.sx-t .is-bad{color:var(--danger)}
+.lg-mon .is-bad{color:var(--danger)}
 .lg-rules summary{cursor:pointer}
 .lg-rl{list-style:none;margin:10px 0;padding:0;display:grid;gap:4px;font-size:calc(13px + var(--fzs))}
 .lg-rl li{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -4726,39 +4723,11 @@ a.ccb__row:hover,.ccb__more:hover{border-color:var(--apricot-deep)}
 .lb-seal--sm{width:64px;height:64px;margin-top:10px}
 .lb-sealrow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}
 /* 정산 */
-.sx-res{padding:16px 18px;border-color:var(--ink)}
-.sx-mv{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin:6px 0 0;font-size:calc(16px + var(--fzm))}
-.sx-mv strong{margin-left:8px;font-size:22px;font-weight:800;letter-spacing:-.02em}
-.sx-mv--0{color:var(--muted);font-size:calc(14px + var(--fzs))}
-.sx-t{font-size:calc(13px + var(--fzs))}
-.sx-t .sx-owe{font-weight:700}
-.sx-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:4px}
-.sx-list li{display:grid;grid-template-columns:64px minmax(0,1fr) auto auto;gap:10px;align-items:center;font-size:calc(13px + var(--fzs));padding:5px 0;border-bottom:1px solid #f4efea}
-.sx-list li.sub{display:block;border:0}
-.sx-list .sub{margin:0}
 /* 업무 창 기본 정보: 수임 법무사 · 비용 나누기 */
-.fsx__hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.fsx__hd h3{margin:0}
-.fsx__hd .btn{margin-left:auto}
-.fsx__line{margin:10px 0 0;font-size:calc(14px + var(--fzs))}
-.fsx__line .sub{margin:0}
-.fsx__none{margin:8px 0 0}
-.fsx__tw{margin-top:10px}
-.fsx__t{font-size:calc(13px + var(--fzs))}
-.fsx__t .pill{margin-left:6px;font-size:calc(11px + var(--fzs))}
-.fsx__owe{font-weight:700;color:var(--apricot-deep)}
-.fsx__tip{margin:8px 0 0;font-size:calc(12px + var(--fzs))}
 .fsx-seg{display:flex;flex-wrap:wrap;gap:6px 14px}
 .fsx-seg label{display:flex!important;flex-direction:row!important;align-items:center;gap:6px;font-size:calc(14px + var(--fzs));color:var(--ink)}
-.fsx-ratio{display:flex;flex-wrap:wrap;gap:8px 16px}
-.fsx-ratio label{display:flex!important;flex-direction:row!important;align-items:center;gap:6px;font-size:calc(14px + var(--fzs));color:var(--ink)}
-.fsx-ratio input{width:76px}
-.fsx-items{display:grid;gap:6px}
-.fsx-it{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,180px);gap:10px;align-items:center;font-size:calc(13.5px + var(--fzs))}
-.fsx-it small{color:var(--muted)}
 @media (max-width:1100px){.lg-kpi{grid-template-columns:repeat(3,minmax(0,1fr))}.lg-grid{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:640px){.lg-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.lg-top .btn{flex:1 1 auto}.lg-desc span{min-width:90px}
-  .sx-list li{grid-template-columns:52px minmax(0,1fr) auto}.sx-list li>:nth-child(4){grid-column:2/-1;justify-self:end}.fsx-it{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.lg-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.lg-top .btn{flex:1 1 auto}.lg-desc span{min-width:90px}}
 /* v186·v187 큰 화면 1단계: 체크리스트·박스 → 메모장 → 단계 기록(맨 아래 전체 폭) */
 /* ── v188 박스 상세: 왼쪽 요청 정보 | 오른쪽 파일 ── */
 .s4-bd__body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px;align-items:start}
@@ -5838,8 +5807,8 @@ tr[data-fk] .pill--new{margin-left:14px}
       <!-- 비용 처리 -->
       <section class="panel" id="tab-exp" hidden>
         <div class="panel__head"><h2 id="exH2">수입·지출</h2><p id="exIntro"></p><button class="btn btn--sm" id="expToggle" type="button">+ 비용 올리기</button><button class="btn btn--sm btn--line" id="incToggle" type="button" hidden>+ 수입 등록</button></div>
-        <div class="stabs exp__switch" id="expSwitch" role="tablist" aria-label="비용관리 구분" hidden><button class="stab" type="button" role="tab" id="expSwFin" data-t="fin" aria-selected="true">수입·지출</button><button class="stab" type="button" role="tab" id="expSwLg" data-t="lg" aria-selected="false" tabindex="-1" hidden>법무사 장부</button><button class="stab" type="button" role="tab" id="expSwSx" data-t="sx" aria-selected="false" tabindex="-1" hidden>정산</button><button class="stab" type="button" role="tab" id="expSwDk" data-t="dk" aria-selected="false" tabindex="-1">전자사건부</button><button class="stab" type="button" role="tab" id="expSwBk" data-t="bank" aria-selected="false" tabindex="-1" hidden>입금 대기함<span class="n" id="bkN" hidden></span></button><button class="stab" type="button" role="tab" id="expSwIn" data-t="inst" aria-selected="false" tabindex="-1" hidden>할부 관리<span class="n n--rec" id="insN" hidden></span></button></div>
-        <div id="lgBox" hidden></div><div id="sxBox" hidden></div>
+        <div class="stabs exp__switch" id="expSwitch" role="tablist" aria-label="비용관리 구분" hidden><button class="stab" type="button" role="tab" id="expSwFin" data-t="fin" aria-selected="true">수입·지출</button><button class="stab" type="button" role="tab" id="expSwLg" data-t="lg" aria-selected="false" tabindex="-1" hidden>사무소 장부</button><button class="stab" type="button" role="tab" id="expSwDk" data-t="dk" aria-selected="false" tabindex="-1">전자사건부</button><button class="stab" type="button" role="tab" id="expSwBk" data-t="bank" aria-selected="false" tabindex="-1" hidden>입금 대기함<span class="n" id="bkN" hidden></span></button><button class="stab" type="button" role="tab" id="expSwIn" data-t="inst" aria-selected="false" tabindex="-1" hidden>할부 관리<span class="n n--rec" id="insN" hidden></span></button></div>
+        <div id="lgBox" hidden></div>
         <form class="card sheet" id="expForm" hidden novalidate>
           <div class="field"><label for="exDate">사용일 <i>*</i></label><input class="inp" id="exDate" type="date" required></div>
           <div class="field"><label for="exAmt">금액(원) <i>*</i></label><input class="inp" id="exAmt" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="예) 35,000" required></div>
@@ -6163,7 +6132,6 @@ tr[data-fk] .pill--new{margin-left:14px}
             <div class="field--full" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button class="btn btn--sm" type="submit" id="ceSave">저장</button><button class="btn btn--sm btn--line" type="button" id="ceCancel">취소</button><div class="note" id="ceNote" role="status" hidden></div></div>
           </form>
             <div class="cd__sec ci" id="cdCi"></div>
-            <div class="cd__sec fsx" id="cdFs"></div>
             <div class="cd__sec" id="cdLog" hidden></div>
           </div>
           <div>
@@ -6492,7 +6460,7 @@ function enterIntra(){
   db.collection('orgcfg').doc('inst').onSnapshot(function(sn){S.instCfg=sn.exists?sn.data():null;insAfterCases()},function(){});
   db.collection('orgcfg').doc('steps').onSnapshot(function(sn){S.stCfg=sn.exists?sn.data():null},function(){}); /* 옛 16단계 이름·완료 조건(옮기기·옛 체크리스트 파일 읽기에만) */
   if(OWNER)db.collection('orgcfg').doc('perm').collection('log').orderBy('at','desc').limit(20).onSnapshot(function(s){S.permLog=rows(s);renderPerm()},function(){});
-  db.collection('cases').onSnapshot(function(s){S.casesAll=rows(s);S.cases=S.casesAll.filter(canViewCase);S.ready.cases=1;stSoon();s4MigSoon();relSelf();renderCases();crCntSync();renderCal();if(DEV){renderExp();if(DK.on)renderDocket()}else f2Dash();if(BK.on)renderBank();insAfterCases();if(SX.on||LG.on)sxSoon()},onErr);
+  db.collection('cases').onSnapshot(function(s){S.casesAll=rows(s);S.cases=S.casesAll.filter(canViewCase);S.ready.cases=1;stSoon();s4MigSoon();relSelf();renderCases();crCntSync();renderCal();if(DEV){renderExp();if(DK.on)renderDocket()}else f2Dash();if(BK.on)renderBank();insAfterCases();if(LG.on)lgSoon()},onErr);
   db.collection('caseroom').onSnapshot(function(s){var m={};rows(s).forEach(function(r){m[r.id]=r});CR.sum=m;CR.ready=1;crCntSync();renderChans();crBtnBadge();mmScan('cr');if(S.chan.charAt(0)==='!'&&(CR.pane||!$('#tab-chat').hidden))renderMsgs()},function(){});
   db.collection('messages').orderBy('at','desc').limit(300).onSnapshot(function(s){S.msgs=rows(s).reverse();S.ready.msgs=1;onChanMsgs()},onErr);
   db.collection('channels').onSnapshot(function(s){S.chans={};rows(s).forEach(function(r){S.chans[r.id]=r});renderChans();var k=S.chan.charAt(0);if(k!=='@'&&k!=='~'){var cc=chanOf(S.chan);if(S.chan!=='all'&&(!cc||!chanVisible(cc))){openChan('all');note($('#msgNote'),'','보고 있던 채널이 지워졌거나 구성원에서 빠져 「# 전체」 채널로 옮겼습니다.')}else renderMsgs()}},function(){});chatHideLoad();chMuteLoad();
@@ -9314,7 +9282,7 @@ function f2PlanPan(c,F,ok,adm,box){var canAmt=ok&&(adm||F.total===0),ed=F.items.
   var sc=h('section',{class:'card fe__card',id:'f2Set'});box.appendChild(sc);var sn=h('div',{class:'note',role:'status',hidden:true});
   var os=h('select',{class:'inp',id:'f2Order','aria-label':'입금 충당 순서',disabled:!ok});[['cost','실비·보관금 먼저'],['fee','보수 먼저']].forEach(function(x){os.appendChild(h('option',{value:x[0],text:x[1]}))});os.value=F.order;
   os.addEventListener('change',async function(){if(await f2Write(c,{order:os.value},'입금 충당 순서: '+os.options[os.selectedIndex].text))note(sn,'','저장했습니다.')});
-  var ac=h('input',{class:'inp',id:'f2Acct',maxlength:'80',value:F.account||'',placeholder:f2OfficeFor(c).account?'비우면 '+(c.fs&&c.fs.lead?'수임 법무사':'사무소')+' 계좌: '+f2OfficeFor(c).account:'예) 부산은행 000-0000-0000-00 (예금주 센텀법무사사무소)','aria-label':'입금 계좌',disabled:!ok});
+  var ac=h('input',{class:'inp',id:'f2Acct',maxlength:'80',value:F.account||'',placeholder:f2OfficeFor(c).account?'비우면 사무소 계좌: '+f2OfficeFor(c).account:'예) 부산은행 000-0000-0000-00 (예금주 센텀법무사사무소)','aria-label':'입금 계좌',disabled:!ok});
   ac.addEventListener('change',async function(){if(await f2Write(c,{account:ac.value.trim()},'입금 계좌 바꿈'))note(sn,'','저장했습니다. 의뢰인 조회 화면의 입금 계좌도 바뀝니다.')});
   sc.appendChild(h('div',{class:'fe__hd'},h('h4',{text:'입금 설정'})));
   sc.appendChild(h('div',{class:'fe__form'},h('label',null,h('span',{text:'입금 충당 순서'}),os),h('label',{class:'grow'},h('span',{text:'입금 계좌 (이 업무만 다를 때)'}),ac)));sc.appendChild(bkPayersBox(c,ok));sc.appendChild(sn)}
@@ -10221,7 +10189,7 @@ function drawCaseHead(){
     if(is16(c))eb.appendChild(h('button',{class:'btn btn--sm btn--line',type:'button',id:'cdAllFiles','data-ro-ok':'1',text:'전체 파일 보기',title:'진행 단계 「전체 파일」 탭: 종류·요청별로 주고받은 파일 모두',onclick:function(){D.s4tab='files';cdTab('step')}})); /* v183 */
     if(typeof c.editAt==='number')eb.appendChild(h('span',{class:'sub',id:'cdEditAt',style:'margin:0;font-size:calc(12.5px + var(--fzs))',text:'마지막 수정: '+(c.editBy&&S.staff[c.editBy]?nameOf(c.editBy):'직원')+' · '+fmtDate(c.editAt)+' '+fmtTime(c.editAt)}));
     bar.appendChild(eb)}
-  if(D.tab==='work')drawFee(c);D.call.sync(c);fsDraw(c);
+  if(D.tab==='work')drawFee(c);D.call.sync(c);
   /* 다른 직원이 메모를 고쳤고 내가 고치는 중이 아니면 따라간다 */
   var mm=$('#cdMemo');if((c.memo||'')!==D.memo&&document.activeElement!==mm&&mm.value.trim()===D.memo){D.memo=c.memo||'';mm.value=D.memo}
   var ik=$('#cdIntake'),it=c.intake;ik.textContent='';D.sheet.extraShow('intake',!!it);D.sheet.sync(c.sheet);
@@ -11755,7 +11723,7 @@ async function insDunDo(x,a){var c=x.c,now=Date.now(),id='dun'+bkHash(c.id+'|'+a
 function renderInst(force){var box=$('#instBox');if(!box)return;if(!canInst()){box.hidden=true;return}box.hidden=false;if(!INS.on)return;var ae=document.activeElement;
   if(!force&&ae&&box.contains(ae)&&/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)&&ae.id!=='insQ'){INS.later=true;return}INS.later=false;
   var keepQ=ae&&ae.id==='insQ',cpos=keepQ?ae.selectionStart:null;box.textContent='';
-  var cfg=insCfg(),L=insList().filter(insLwOk),g=insGroups(L),td=today(),ym=td.slice(0,7);
+  var cfg=insCfg(),L=insList(),g=insGroups(L),td=today(),ym=td.slice(0,7);
   box.appendChild(h('p',{class:'sub',style:'margin:0 0 12px',text:'수임료가 남은 업무의 할부 납부만 따로 모아 관리합니다. 지금 대상: '+INS_SCOPE[cfg.scope]+'. 줄을 누르면 회차표·입금 기록·연락 기록·조정 요청이 열립니다.'}));
   var due=0,dueN=0,late=0,lateAmt=0,plan=0,got=0;L.forEach(function(x){var F=x.F;if(F.remain>0){due+=F.remain;dueN++}if(x.st==='late'){late++;lateAmt+=x.lateAmt}
     F.rows.forEach(function(r){if(r.d.slice(0,7)===ym)plan+=r.a});F.pays.forEach(function(p){if(p.date.slice(0,7)===ym)got+=p.refund?-p.amt:p.amt})});
@@ -11768,7 +11736,7 @@ function renderInst(force){var box=$('#instBox');if(!box)return;if(!canInst()){b
   dTabs(bar,function(t){INS.f=t;INS.open=null;INS.re=null;renderInst(true)});dTabSel(bar,INS.f);
   var q=h('input',{class:'inp',id:'insQ',type:'search',placeholder:'의뢰인·업무·전화번호 찾기','aria-label':'할부 관리에서 찾기',value:INS.q});
   q.addEventListener('input',function(){INS.q=q.value;insDrawList(lst,g)});
-  box.appendChild(h('div',{class:'ins__tools'},bar,INS.f==='stat'?null:q,insLwSel()));
+  box.appendChild(h('div',{class:'ins__tools'},bar,INS.f==='stat'?null:q));
   var lst=h('div',{id:'insList'});box.appendChild(lst);insDrawList(lst,g);
   box.appendChild(h('p',{class:'sub',style:'font-size:calc(12.5px + var(--fzs));margin-top:8px',text:'할부 관리는 대표와 「수임료 관리」 권한이 있는 사람만 봅니다. 일정 조정은 대표가 하거나 승인합니다. 자동 독촉의 알림톡은 연동 전이라 그 업무 상세 「알림톡」 탭의 발송 기록에 「자동 · 미발송」으로만 남고, 연체 안내는 입금 대기함에 이 의뢰인으로 보이는 입금이 남아 있으면 보류합니다.'}));
   if(keepQ){var nq=$('#insQ');if(nq){nq.focus();try{nq.setSelectionRange(cpos,cpos)}catch(e){}}}insBadge()}
@@ -12844,8 +12812,8 @@ function s4Busy(box){var ae=document.activeElement;if(!ae)return false;if(ae.clo
 function s4Stage(c,k,ok,pane){var cur=st4Of(c);
   if(k>cur)pane.appendChild(h('div',{class:'note s4-wait'},h('b',{text:'아직 시작 전인 단계입니다. '}),'미리 적어 둘 수 있고, 「다음 단계」로 넘기면 이 단계가 시작됩니다.'));
   if(k<cur&&s4d(c,k).backWhy)pane.appendChild(h('div',{class:'note'},'되돌린 적 있음 · 까닭: '+s4d(c,k).backWhy));
+  if(k===cur&&k<4)pane.appendChild(s4DueRow(c,k,ok)); /* v218: 단계 기한은 단계 화면 맨 위 */
   if(k===1)s4Retain(c,ok,pane);else if(k===2)pane.appendChild(s4Court(c,ok));else if(k===3)s4FixPane(c,ok,pane);else s4Disc(c,ok,pane);
-  if(k===cur&&k<4)pane.appendChild(s4DueRow(c,k,ok));
   s4Files(c,ok,pane);
   pane.appendChild(s4MemoCard(c,'all',ok,'진행 메모'));var om=s4OldMemos(c);if(om)pane.appendChild(om);var lg=s4LogCard(c);lg.classList.add('s4-logw');pane.appendChild(lg)}
 function s4F4(label,el,sub,cls){return h('div',{class:'s4-f4'+(cls?' '+cls:'')},h('span',{class:'s4-f4__l',text:label}),el,sub?h('span',{class:'sub s4-f4__s',text:sub}):null)}
@@ -13699,7 +13667,7 @@ function expReconcile(){var led={};S.ledger.forEach(function(L){if(expOk(L))led[
 function renderExp(){f2Dash();plTilesSync();
   var items=expItems(),ok=items.filter(function(e){return e.status==='approved'}),wait=items.filter(function(e){return e.status==='pending'});
   var yr=ok.filter(function(e){return +e.date.slice(0,4)===expSel.y}),mon=[],i,rdy=DEV?S.ready.ledger&&S.ready.expReq:S.ready.myExp;
-  bkListen();$('#exH2').textContent=DK.on?'전자사건부':BK.on?'입금 대기함':INS.on?'할부 관리':LG.on?'법무사 장부':SX.on?'정산':DEV?'수입·지출':'비용 올리기';$('#incToggle').hidden=!DEV;if(!DEV&&DK.on)dkShow(false);if(BK.on&&!canBank())expView('fin');
+  bkListen();$('#exH2').textContent=DK.on?'전자사건부':BK.on?'입금 대기함':INS.on?'할부 관리':LG.on?'사무소 장부':DEV?'수입·지출':'비용 올리기';$('#incToggle').hidden=!DEV;if(!DEV&&DK.on)dkShow(false);if(BK.on&&!canBank())expView('fin');
   $('#exIntro').textContent=DEV?'수입과 지출을 월·분기·연 단위로 봅니다. 업무에 기록한 수임료 입금은 자동으로 수입에 들어가고, 직원이 올린 비용은 승인한 금액만, 급여는 지급 완료로 체크한 것만 지출에 들어갑니다. 직접 등록한 비용은 바로 승인된 것으로 기록됩니다.':'사용한 비용을 영수증과 함께 올리면 대표가 확인해 승인합니다. 합계에는 승인된 금액만 들어가고, 내가 올린 비용만 보입니다.';
   if(expForm.hidden)$('#expToggle').textContent=DEV?'+ 비용 직접 등록':'+ 비용 올리기';
   for(i=0;i<12;i++)mon.push(0);yr.forEach(function(e){mon[+e.date.slice(5,7)-1]+=e.amount});
@@ -14688,7 +14656,7 @@ var BK={on:false,f:'todo',parsed:null,edit:null,lines:null,learn:null,msg:null,l
 function canBank(){return !!ME&&(OWNER||permOk('bankIn'))}
 function bkRef(id){return C.db.collection('bankq').doc(id)}
 function bkNote(k,t){BK.msg={k:k,t:t,at:Date.now()};var n=$('#bkNote');if(n)note(n,k,t)}
-function bkListen(){var sw=$('#expSwitch');if(sw){sw.hidden=!(DEV||canBank()||canInst()||canLedger());var lgb=$('#expSwLg');if(lgb)lgb.hidden=!canLedger();var sxb=$('#expSwSx');if(sxb)sxb.hidden=!canLedger();if((LG.on||SX.on)&&!canLedger())expView('fin');if(canLedger())sxSub();var b=$('#expSwBk');if(b)b.hidden=!canBank();var bi=$('#expSwIn');if(bi)bi.hidden=!canInst();var d=$('#expSwDk');if(d)d.hidden=!DEV;var f=$('#expSwFin');if(f)f.firstChild.textContent=DEV?'수입·지출':'비용 올리기'}
+function bkListen(){var sw=$('#expSwitch');if(sw){sw.hidden=!(DEV||canBank()||canInst()||canLedger());var lgb=$('#expSwLg');if(lgb)lgb.hidden=!canLedger();if(LG.on&&!canLedger())expView('fin');var b=$('#expSwBk');if(b)b.hidden=!canBank();var bi=$('#expSwIn');if(bi)bi.hidden=!canInst();var d=$('#expSwDk');if(d)d.hidden=!DEV;var f=$('#expSwFin');if(f)f.firstChild.textContent=DEV?'수입·지출':'비용 올리기'}
   if(canBank()&&C&&C.db&&!BK.unsub){BK.unsub=C.db.collection('bankq').onSnapshot(function(s){S.bank=rows(s);S.ready.bank=1;bkBadge();if(BK.on)renderBank()},function(){S.ready.bank=1;if(BK.on)renderBank()})}
   else if(!canBank()&&BK.unsub){BK.unsub();BK.unsub=null;S.bank=[];S.ready.bank=0;if(BK.on)expView('fin')}}
 /* ═══ v185 비용관리: 업무 비용 나누기 · 법무사 장부 · 정산 ═══
@@ -14704,123 +14672,59 @@ function bkListen(){var sw=$('#expSwitch');if(sw){sw.hidden=!(DEV||canBank()||ca
 function lwIds(){return staffIds().filter(function(u){var r=rankOf(u);return r==='chief'||r==='lawyer'})}
 function isLw(uid){uid=uid||ME;var r=rankOf(uid);return !!uid&&!!S.staff[uid]&&(r==='chief'||r==='lawyer')}
 function canLedger(){return !!ME&&(DEV||isLw(ME))}
-function lwName(uid){return uid?nameOf(uid):'(정하지 않음)'}
-function canFsEdit(){return canFeeAdmin()}
-function canFsSee(){return canFeeAdmin()||DEV||isLw(ME)}
-/* ── 법무사 사업자 정보 ── */
+/* ── 사업자 정보(v217: 법무사마다 따로 두던 것을 사무소 한 곳 것으로 — orgcfg/lawbiz.list.office). 아직 옮기지 않았으면 대표 법무사(없으면 첫 법무사) 것을 쓴다 ── */
+var LG_BOOK='office';
 S.lawbiz=null;
-function lbOf(uid){var l=obj(S.lawbiz&&S.lawbiz.list)[uid];return l&&typeof l==='object'?l:{}}
-function lbCanEdit(uid){return !!ME&&(DEV||OWNER||uid===ME)}
-function f2OfficeFor(c){var o=f2Office(),lead=c&&c.fs&&typeof c.fs.lead==='string'?c.fs.lead:'',l=lead?lbOf(lead):{},t=function(k){return typeof l[k]==='string'&&l[k].trim()?l[k].trim():''};
+function lbCanEdit(){return !!ME&&(DEV||OWNER||isLw(ME))}
+function lbHas(l){return !!l&&typeof l==='object'&&['name','ceo','biz','tel','addr','account','seal'].some(function(k){return typeof l[k]==='string'&&l[k].trim()})}
+function lbPick(){var L=obj(S.lawbiz&&S.lawbiz.list),ids=lwIds().filter(function(u){return lbHas(L[u])});return ids.filter(function(u){return rankOf(u)==='chief'})[0]||ids[0]||''}
+function lbOffice(){var L=obj(S.lawbiz&&S.lawbiz.list),o=L[LG_BOOK];if(o&&typeof o==='object')return o;var pk=lbPick();return pk?L[pk]:{}}
+/* 법무사별 사업자 정보 가운데 하나를 사무소 사업자 정보로 한 번 옮겨 적는다(예전 것은 그대로 둠) */
+async function lbMig(){var L=obj(S.lawbiz&&S.lawbiz.list);if(!S.lawbiz||(L[LG_BOOK]&&typeof L[LG_BOOK]==='object')||!lbCanEdit())return;var pk=lbPick();if(!pk)return;var u={list:{}};u.list[LG_BOOK]=Object.assign({},L[pk],{from:pk,at:Date.now(),by:ME||null});await C.db.collection('orgcfg').doc('lawbiz').update(u)}
+function f2OfficeFor(c){var o=f2Office(),l=lbOffice(),lead='',t=function(k){return typeof l[k]==='string'&&l[k].trim()?l[k].trim():''};
   return {name:t('name')||o.name,tel:t('tel')||o.tel,account:t('account')||o.account,addr:t('addr')||o.addr,biz:t('biz')||o.biz,ceo:t('ceo'),seal:typeof l.seal==='string'&&/^[0-9a-f]{32}$/.test(l.seal)?l.seal:'',lead:lead}}
 async function lbSealBlob(file){var url=URL.createObjectURL(file);try{var im=await new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=no;i.src=url});
     var w=Math.min(600,im.naturalWidth||600),hh=Math.max(1,Math.round((im.naturalHeight||600)*w/(im.naturalWidth||600))),cv=document.createElement('canvas');cv.width=w;cv.height=hh;var x=cv.getContext('2d');x.drawImage(im,0,0,w,hh);
     var d=x.getImageData(0,0,w,hh),p=d.data;for(var i=0;i<p.length;i+=4){var mn=Math.min(p[i],p[i+1],p[i+2]);if(mn>228)p[i+3]=0;else if(mn>190)p[i+3]=Math.round(p[i+3]*(228-mn)/38)}x.putImageData(d,0,0); /* 흰 바탕은 투명하게 */
     return await new Promise(function(ok){cv.toBlob(ok,'image/png')})}finally{URL.revokeObjectURL(url)}}
-function lbSheet(uid){if(!lbCanEdit(uid)){wsToast('본인이나 대표만 고칠 수 있습니다.');return}var l=lbOf(uid),o=f2Office(),f={},seal=l.seal||'',nt=h('div',{class:'note',role:'status',hidden:true});
-  [['name','사무소 이름',o.name+' 법무사 '+nameOf(uid)],['ceo','대표자',nameOf(uid)],['biz','사업자등록번호','000-00-00000'],['tel','전화',o.tel],['addr','주소',o.addr||''],['account','입금 계좌 (비용계산서·안내에 보임)','예) 부산은행 000-0000-0000-00 (예금주 '+nameOf(uid)+')']].forEach(function(x){
+function lbSheet(){if(!lbCanEdit()){wsToast('법무사나 대표만 고칠 수 있습니다.');return}var uid=LG_BOOK,l=lbOffice(),o=f2Office(),f={},seal=l.seal||'',nt=h('div',{class:'note',role:'status',hidden:true});
+  [['name','사무소 이름',o.name],['ceo','대표자','예) 홍길동'],['biz','사업자등록번호','000-00-00000'],['tel','전화',o.tel],['addr','주소',o.addr||''],['account','입금 계좌 (비용계산서·안내에 보임)','예) 부산은행 000-0000-0000-00 (예금주 센텀법무사사무소)']].forEach(function(x){
     var i=h('input',{type:'text',maxlength:x[0]==='addr'||x[0]==='account'?'120':'60',placeholder:x[2],'aria-label':x[1],'data-lb':x[0]});i.value=typeof l[x[0]]==='string'?l[x[0]]:'';f[x[0]]=i});
   var img=h('img',{class:'lb-seal',alt:'직인',hidden:!seal});if(seal)img.src='/centum-intranet-test/_blob/'+seal;
   var fin=h('input',{type:'file',accept:'image/*',hidden:true,'data-lbseal':uid});
   fin.addEventListener('change',async function(){var fl=fin.files&&fin.files[0];fin.value='';if(!fl)return;if(!C||!C.assets){note(nt,'bad','직인은 편집 권한이 있는 계정에서만 올릴 수 있습니다.');return}
     note(nt,'','직인을 다듬어 올리는 중…');try{var b=await lbSealBlob(fl),r=await C.assets.upload(b);seal=r.id;img.src=r.url||'/centum-intranet-test/_blob/'+r.id;img.hidden=false;note(nt,'','올렸습니다. 「저장」을 누르면 적용됩니다.')}catch(e){note(nt,'bad','직인을 올리지 못했습니다(그림 파일인지 확인해 주세요).')}});
-  wsSheet('사업자 정보 · '+nameOf(uid),[f.name&&wsLab('사무소 이름',f.name),h('div',{class:'ws-row2'},wsLab('대표자',f.ceo),wsLab('사업자등록번호',f.biz)),wsLab('전화',f.tel),wsLab('주소',f.addr),wsLab('입금 계좌 (비용계산서·안내에 보임)',f.account),
+  wsSheet('사업자 정보 · 사무소',[f.name&&wsLab('사무소 이름',f.name),h('div',{class:'ws-row2'},wsLab('대표자',f.ceo),wsLab('사업자등록번호',f.biz)),wsLab('전화',f.tel),wsLab('주소',f.addr),wsLab('입금 계좌 (비용계산서·안내에 보임)',f.account),
     h('div',{class:'lb-sealrow'},h('div',null,h('div',{class:'s4-lab',text:'직인 (흰 바탕은 투명하게 다듬어 비용계산서에 찍힘)'}),img),h('button',{class:'btn btn--sm btn--line',type:'button',text:seal?'직인 바꾸기':'직인 올리기',onclick:function(){fin.click()}}),seal?h('button',{class:'btn btn--sm btn--line',type:'button',text:'직인 빼기',onclick:function(){seal='';img.hidden=true}}):null,fin),nt,
-    h('div',{class:'ws-note',style:'display:block',text:'이 법무사가 수임 법무사인 업무는 비용계산서·입금 계좌·알림톡 #{입금계좌}에 이 정보가 쓰입니다. 비우면 사무소 기본 정보가 쓰입니다.'})],'저장',function(){
+    h('div',{class:'ws-note',style:'display:block',text:'모든 업무의 비용계산서·영수증·입금 계좌·알림톡 #{입금계좌}에 이 정보가 쓰입니다. 비운 칸은 사무소 기본 정보가 쓰입니다.'})],'저장',function(){
       var v={};Object.keys(f).forEach(function(k){v[k]=f[k].value.trim()});if(v.biz&&!/^\d{3}-?\d{2}-?\d{5}$/.test(v.biz))return '사업자등록번호는 숫자 10자리로 적어 주세요(예: 000-00-00000).';
       if(v.biz)v.biz=v.biz.replace(/^(\d{3})-?(\d{2})-?(\d{5})$/,'$1-$2-$3');v.seal=seal;v.at=Date.now();v.by=ME||null;var u={list:{}};u.list[uid]=v;
       var ref=C.db.collection('orgcfg').doc('lawbiz');ref.get().then(function(sn){return sn.exists?ref.update(u):ref.set(u)}).then(function(){wsToast('사업자 정보를 저장했습니다.')}).catch(fail)})}
-/* ── 업무 비용 나누기 ── */
-function fsOf(c){var f=c&&c.fs&&typeof c.fs==='object'?c.fs:null;if(!f)return null;var vm=obj(f.v);
-  var vs=Object.keys(vm).map(function(id){var v=vm[id];return v&&typeof v==='object'?Object.assign({id:id},v):null}).filter(Boolean).sort(function(a,b){return String(a.from||'').localeCompare(String(b.from||''))||(a.at||0)-(b.at||0)});
-  return {lead:typeof f.lead==='string'?f.lead:'',vs:vs,at:f.at,by:f.by}}
-function fsVer(fs,date){if(!fs||!fs.vs.length)return {mode:'one',ratio:{},items:{},cost:{}};var pick=fs.vs[0];fs.vs.forEach(function(v){if(!v.from||v.from<=date)pick=v});return pick}
-function fsCur(fs){return fsVer(fs,'9999-12-31')}
-function fsSplit(v,lead,iid,amt){var out={},mode=v&&v.mode||'one';if(mode==='one'){out[lead]=amt;return out}
-  var who=mode==='item'?(obj(v.items)[iid]||''):'r';if(mode==='item'&&who!=='r'){out[who||lead]=amt;return out}
-  var rm=obj(v.ratio),ks=Object.keys(rm).filter(function(u){return n0(rm[u])>0}),tot=ks.reduce(function(s,u){return s+n0(rm[u])},0);if(!tot){out[lead]=amt;return out}
-  var left=amt;ks.forEach(function(u,i){var a=i===ks.length-1?left:Math.round(amt*n0(rm[u])/tot);out[u]=(out[u]||0)+a;left-=a});return out}
-/* 입금을 날짜 순서로 항목에 채운 조각(수임료 탭의 충당 순서와 같음) */
-function fsPieces(F){var due={},got={},pieces=[],ord=F.items.slice().sort(function(a,b){var ka=a.kind==='fee'?1:0,kb=b.kind==='fee'?1:0;if(F.order==='fee'){ka=1-ka;kb=1-kb}return ka-kb||a.o-b.o});
-  F.items.forEach(function(x){due[x.id]=x.amt+f2Vat(x);got[x.id]=0});
-  F.pays.forEach(function(p){if(p.refund){pieces.push({item:null,amt:-p.amt,date:p.date});return}var rem=p.amt;
-    function put(id){var t=Math.min(rem,due[id]-got[id]);if(t>0){got[id]+=t;rem-=t;pieces.push({item:id,amt:t,date:p.date})}}
-    if(p.item&&due[p.item]!==undefined)put(p.item);ord.forEach(function(x){if(rem>0)put(x.id)});if(rem>0)pieces.push({item:null,amt:rem,date:p.date})});
-  return pieces}
-/* 법무사별 몫: ppl[uid]={due 약정 보수 몫, fee 받은 보수 몫, cost 대신 낸 실비}, owe[uid]=수임 법무사가 넘겨줄 금액 */
-function fsCalc(c,from,to){var F=fee2Of(c),fs=fsOf(c),lead=fs&&fs.lead||'',it={},R={lead:lead,ppl:{},owe:{},vat:0,got:0};if(!lead)return R;
-  function P(u){return R.ppl[u]||(R.ppl[u]={due:0,fee:0,cost:0})}P(lead);var vc=fsCur(fs),al=f2Alloc(F);
-  F.items.forEach(function(x){it[x.id]=x;if(x.kind!=='fee')return;var sp=fsSplit(vc,lead,x.id,x.amt);Object.keys(sp).forEach(function(u){P(u).due+=sp[u]})});
-  fsPieces(F).forEach(function(pc){if(from&&pc.date<from||to&&pc.date>to)return;var x=pc.item?it[pc.item]:null;if(x&&x.kind!=='fee')return;
-    var v=fsVer(fs,pc.date),supply=pc.amt;if(x&&x.vat){supply=Math.round(pc.amt*x.amt/(x.amt+f2Vat(x)));R.vat+=pc.amt-supply}R.got+=supply;
-    var sp=x?fsSplit(v,lead,x.id,supply):fsSplit(v.mode==='item'?{mode:'one'}:v,lead,null,supply);Object.keys(sp).forEach(function(u){P(u).fee+=sp[u]})});
-  F.items.forEach(function(x){if(x.kind==='fee')return;var who=obj(vc.cost)[x.id]||lead,cs=obj(F.costs[x.id]),spent=cs.same?(al.got[x.id]||0):n0(cs.amt),dt=/^\d{4}-\d{2}-\d{2}$/.test(cs.date||'')?cs.date:'';
-    if(!spent||from&&dt&&dt<from||to&&dt&&dt>to)return;P(who).cost+=spent});
-  Object.keys(R.ppl).forEach(function(u){if(u===lead)return;var a=R.ppl[u].fee+R.ppl[u].cost;if(a)R.owe[u]=a});return R}
-function fsModeTxt(v,lead){var m=v&&v.mode||'one';if(m==='one')return '수임 법무사 전액';var rm=obj(v.ratio),rt=Object.keys(rm).filter(function(u){return n0(rm[u])>0}).map(function(u){return lwName(u)+' '+n0(rm[u])}).join(' · ');
-  return m==='ratio'?'비율로 나눔'+(rt?' ('+rt+')':''):'항목마다 정함'+(rt?' · 비율 '+rt:'')}
-function fsDraw(c){var box=$('#cdFs');if(!box)return;box.textContent='';if(!c)return;var fs=fsOf(c),see=canFsSee(),ed=canFsEdit(),lead=fs&&fs.lead||'';
-  box.appendChild(h('div',{class:'fsx__hd'},h('h3',{text:'수임 법무사 · 비용 나누기'}),ed?h('button',{class:'btn btn--sm btn--line',type:'button',id:'fsEdit','data-ro-ok':'1',text:lead?'나누기 고치기':'수임 법무사 정하기',onclick:function(){fsSheet(curCase()||c)}}):null));
-  if(!lead){box.appendChild(h('p',{class:'sub fsx__none',text:ed?'수임 법무사를 정하면 비용계산서·입금 계좌가 그 법무사 사업자 정보로 나가고, 법무사끼리 보수를 나눌 수 있습니다.':'아직 수임 법무사를 정하지 않았습니다.'}));return}
-  var v=fsCur(fs);box.appendChild(h('p',{class:'fsx__line'},'수임 법무사 ',h('b',{id:'fsLead',text:lwName(lead)}),see?h('span',{class:'sub',text:' · '+fsModeTxt(v,lead)}):null));if(!see)return;
-  var R=fsCalc(c),ul=[lead].concat(Object.keys(R.ppl).filter(function(u){return u!==lead})),tb=h('tbody');
-  ul.forEach(function(u){var p=R.ppl[u]||{due:0,fee:0,cost:0};tb.appendChild(h('tr',{'data-fsu':u},h('td',null,lwName(u),u===lead?h('span',{class:'pill',text:'수임'}):null),h('td',{class:'num',text:wonFull(p.due)}),h('td',{class:'num',text:wonFull(p.fee)}),h('td',{class:'num',text:p.cost?wonFull(p.cost):'—'}),
-    h('td',{class:'num'+(R.owe[u]?' fsx__owe':''),text:u===lead?'—':R.owe[u]?lwName(lead)+' → '+wonFull(R.owe[u]):'—'})))});
-  box.appendChild(h('div',{class:'tblwrap fsx__tw'},h('table',{class:'tbl fsx__t'},h('thead',null,h('tr',null,h('th',{text:'법무사'}),h('th',{class:'num',text:'약정 보수 몫'}),h('th',{class:'num',text:'받은 보수 몫'}),h('th',{class:'num',text:'대신 낸 실비'}),h('th',{class:'num',text:'넘겨줄 금액'}))),tb)));
-  box.appendChild(h('p',{class:'sub fsx__tip',text:'공급가 기준입니다'+(R.vat?' · 부가세 '+wonFull(R.vat)+'는 수임 법무사 몫(신고)':'')+' · 비용계산서·입금 계좌는 수임 법무사 사업자 정보로 나갑니다 · 넘겨줄 금액은 비용관리 → 정산에서 공동경비와 함께 정리합니다.'+(fs.vs.length>1?' · 나누기를 바꾼 적 있음(입금마다 그날 기준)':'')}))}
-function fsSheet(c){if(!canFsEdit()){wsToast('대표나 「수임료 관리」 권한이 있어야 고칠 수 있습니다.');return}
-  var fs=fsOf(c)||{lead:'',vs:[]},v=fsCur(fs),L=lwIds(),F=fee2Of(c),fee=F.items.filter(function(x){return x.kind==='fee'}),cost=F.items.filter(function(x){return x.kind!=='fee'});
-  if(fs.lead&&L.indexOf(fs.lead)<0)L=[fs.lead].concat(L);if(!L.length){wsToast('직원 관리에서 법무사(계급 「법무사」·「대표 법무사」)를 먼저 등록해 주세요.');return}
-  function lwSel(lab,cur,first,extra){var s=h('select',{'aria-label':lab});if(first)s.appendChild(h('option',{value:'',text:first}));L.forEach(function(u){s.appendChild(h('option',{value:u,text:lwName(u)}))});if(extra)s.appendChild(h('option',{value:extra[0],text:extra[1]}));s.value=cur||'';return s}
-  var ld=lwSel('수임 법무사',fs.lead,'(정하지 않음)');ld.id='fsLeadSel';
-  var mode=v.mode||'one',seg=h('div',{class:'fsx-seg',role:'radiogroup','aria-label':'나누는 방식'});
-  [['one','수임 법무사 전액'],['ratio','비율로 나눔'],['item','항목마다 정함']].forEach(function(x){var r=h('input',{type:'radio',name:'fsMode',value:x[0],'data-fsmode':x[0]});r.checked=mode===x[0];r.addEventListener('change',function(){mode=x[0];sync()});seg.appendChild(h('label',null,r,x[1]))});
-  var rbox=h('div',{class:'fsx-ratio'}),rin={};L.forEach(function(u,i){var inp=h('input',{type:'number',min:'0',max:'100',step:'1',inputmode:'numeric','aria-label':lwName(u)+' 비율(%)','data-fsr':u}),cur=obj(v.ratio)[u];inp.value=cur!=null?String(n0(cur)):(L.length===2?'50':'');
-    inp.addEventListener('input',function(){if(L.length===2){var n=Math.max(0,Math.min(100,parseInt(inp.value,10)||0));rin[L[1-i]].value=String(100-n)}});rin[u]=inp;rbox.appendChild(h('label',null,h('span',{text:lwName(u)}),inp,'%'))});
-  var ibox=h('div',{class:'fsx-items'}),isel={},csel={};
-  fee.forEach(function(x){var s=lwSel(x.t+' 몫',obj(v.items)[x.id],'수임 법무사',['r','비율대로']);s.setAttribute('data-fsi',x.id);isel[x.id]=s;ibox.appendChild(h('div',{class:'fsx-it'},h('span',null,x.t,h('small',{text:' '+wonFull(x.amt)})),s))});
-  if(!fee.length)ibox.appendChild(h('p',{class:'sub',text:'수임료 탭에 보수 항목이 아직 없습니다. 항목을 넣은 뒤 항목마다 정할 수 있습니다.'}));
-  var cbox=h('div',{class:'fsx-items'});cost.forEach(function(x){var s=lwSel(x.t+' 낸 사람',obj(v.cost)[x.id],'수임 법무사');s.setAttribute('data-fsc',x.id);csel[x.id]=s;cbox.appendChild(h('div',{class:'fsx-it'},h('span',null,x.t),s))});
-  var when=null;if(F.pays.length&&fs.lead){when=h('div',{class:'fsx-seg',role:'radiogroup','aria-label':'적용 시점'});[['now','오늘('+d8(today())+')부터 들어오는 입금만'],['all','이미 들어온 입금까지 모두']].forEach(function(x,i){var r=h('input',{type:'radio',name:'fsWhen',value:x[0],'data-fswhen':x[0]});r.checked=i===0;when.appendChild(h('label',null,r,x[1]))})}
-  var rWrap=h('div',null,h('div',{class:'s4-lab',text:'비율 (합계 100)'}),rbox),iWrap=h('div',null,h('div',{class:'s4-lab',text:'보수 항목마다 누구 몫인지 (「비율대로」는 위 비율로)'}),ibox);
-  function sync(){rWrap.hidden=mode==='one';iWrap.hidden=mode!=='item'}sync();
-  wsSheet('수임 법무사 · 비용 나누기 · '+(c.client||c.title||''),[wsLab('수임 법무사 (비용계산서·입금 계좌 명의)',ld),h('div',null,h('div',{class:'s4-lab',text:'나누는 방식'}),seg),rWrap,iWrap,
-    cost.length?h('div',null,h('div',{class:'s4-lab',text:'실비·보관금을 낸 사람 (받은 실비는 낸 사람 몫)'}),cbox):null,when?h('div',null,h('div',{class:'s4-lab',text:'바꾼 나누기를 언제부터'}),when):null,
-    h('div',{class:'ws-note',style:'display:block',text:'금액은 부가세를 뺀 공급가로 나누고, 부가세는 수임 법무사 몫(신고)입니다. 고친 내용은 수정 기록에 남습니다.'})],'저장',function(){
-      var lead=ld.value,now=Date.now(),nv={mode:mode,ratio:{},items:{},cost:{},at:now,by:ME||null},needR=mode==='ratio'||mode==='item'&&fee.some(function(x){return isel[x.id].value==='r'});
-      if(!lead&&mode!=='one')return '나누려면 수임 법무사를 먼저 정해 주세요.';
-      if(needR){var tot=0;L.forEach(function(u){var n=Math.max(0,Math.min(100,parseInt(rin[u].value,10)||0));if(n){nv.ratio[u]=n;tot+=n}});if(tot!==100)return '비율의 합이 100이 되게 적어 주세요(지금 '+tot+').';if(Object.keys(nv.ratio).length<2&&mode==='ratio')return '두 사람 이상에게 비율을 나눠 주세요.'}
-      if(mode==='item')fee.forEach(function(x){if(isel[x.id].value)nv.items[x.id]=isel[x.id].value});cost.forEach(function(x){if(csel[x.id].value)nv.cost[x.id]=csel[x.id].value});
-      var same=function(a,b){return JSON.stringify([a.mode||'one',obj(a.ratio),obj(a.items),obj(a.cost)])===JSON.stringify([b.mode,b.ratio,b.items,b.cost])},chg=!fs.vs.length||!same(v,nv);
-      if(!chg&&lead===fs.lead)return;
-      var all=!when||when.querySelector('input:checked').value==='all',u={fs:{lead:lead,at:now,by:ME||null}};
-      if(chg){u.fs.v={};var vid='v'+now.toString(36);if(all){fs.vs.forEach(function(x){u.fs.v[x.id]=null});nv.from=''}else{nv.from=today();if(!fs.vs.length)u.fs.v.v0={from:'',mode:'one',ratio:{},items:{},cost:{},at:now,by:ME||null}}u.fs.v[vid]=nv}
-      var txt='수임 법무사 '+lwName(lead)+' · '+fsModeTxt(nv,lead)+(chg&&!all?' (오늘부터 들어오는 입금)':'');
-      C.db.collection('cases').doc(c.id).update(u).then(function(){caseLog(c,[{f:'fs',from:null,to:txt}]);wsToast('비용 나누기를 저장했습니다.')}).catch(fail)})}
-/* ═══ 법무사 장부 ═══ */
-var LG={on:false,uid:null,subUid:null,cfg:null,tx:[],all:{},got:0,err:false,unsub:[],y:new Date().getFullYear(),m:0,f:{acct:'',cat:'',kind:'',q:'',sh:false,todo:false},n:80,imp:null,later:false};
-var LG_IN=['사건 보수','실비 예수금','상담료','이자','환급','기타수입','계좌간 이체','정산 송금'],LG_OUT=['인지·송달료 대납','등록면허세·수수료 대납','임대료','관리비','급여','4대보험','통신비','카드대금','세금·공과','사무용품·소모품','식대·복리후생','차량·교통','협회비·회비','이체수수료','기타지출','계좌간 이체','정산 송금'],LG_SKIP=['계좌간 이체','정산 송금'];
+/* ═══ 사무소 장부(v217): 법무사 모두와 대표가 함께 보는 장부 하나 — finbook/main/fincfg/main · finbook/main/fintx/<id>. 예전 법무사별 장부(staffreq/<법무사>/…)는 lgMig가 한 번 옮겨 적는다 ═══ */
+var LG={on:false,uid:null,subUid:null,meta:null,metaOk:false,t:null,cfg:null,tx:[],all:{},got:0,err:false,unsub:[],y:new Date().getFullYear(),m:0,f:{acct:'',cat:'',kind:'',q:'',todo:false},n:80,imp:null,later:false};
+var LG_IN=['사건 보수','실비 예수금','상담료','이자','환급','기타수입','계좌간 이체'],LG_OUT=['인지·송달료 대납','등록면허세·수수료 대납','임대료','관리비','급여','4대보험','통신비','카드대금','세금·공과','사무용품·소모품','식대·복리후생','차량·교통','협회비·회비','이체수수료','기타지출','계좌간 이체'],LG_SKIP=['계좌간 이체','정산 송금']; /* 「정산 송금」은 예전 자료에만 남아 있을 수 있어 셈에서는 계속 뺀다 */
 var LG_RULES=[['in','이자','이자'],['in','결산','이자'],['out','수수료','이체수수료'],['out','관리비','관리비'],['out','월세','임대료'],['out','임대료','임대료'],['out','급여','급여'],['out','국민연금','4대보험'],['out','건강보험','4대보험'],['out','고용보험','4대보험'],['out','산재보험','4대보험'],['out','4대보험','4대보험'],
   ['out','SKT','통신비'],['out','KT','통신비'],['out','LGU','통신비'],['out','LG U','통신비'],['out','카드','카드대금'],['out','국세','세금·공과'],['out','지방세','세금·공과'],['out','세무서','세금·공과'],['out','위택스','세금·공과'],['out','홈택스','세금·공과'],
   ['out','인지','인지·송달료 대납'],['out','송달','인지·송달료 대납'],['out','법원','인지·송달료 대납'],['out','전자소송','인지·송달료 대납'],['out','등록면허','등록면허세·수수료 대납'],['out','인터넷등기','등록면허세·수수료 대납'],['out','등기소','등록면허세·수수료 대납'],['out','법무사회','협회비·회비'],['out','주유','차량·교통'],['out','하이패스','차량·교통']];
-function lgRef(uid){return C.db.collection('staffreq').doc(uid)}
-function lgWho(){if(!canLedger())return null;var L=lwIds();if(!DEV)return isLw(ME)?ME:null;if(LG.uid&&L.indexOf(LG.uid)>=0)return LG.uid;return L[0]||null}
-function lgSub(uid){if(LG.subUid===uid)return;LG.unsub.forEach(function(f){try{f()}catch(e){}});LG.unsub=[];LG.subUid=uid;LG.cfg=null;LG.tx=[];LG.all={};LG.got=0;LG.err=false;LG.imp=null;if(!uid||!C||!C.db)return;var r=lgRef(uid);
+function lgRef(){return C.db.collection('finbook').doc('main')}
+function lgWho(){return canLedger()?LG_BOOK:null}
+function lgSoon(){clearTimeout(LG.t);LG.t=setTimeout(function(){if(LG.on)lgRender()},120)}
+function lgSub(uid){if(LG.subUid===uid)return;LG.unsub.forEach(function(f){try{f()}catch(e){}});LG.unsub=[];LG.subUid=uid;LG.cfg=null;LG.tx=[];LG.all={};LG.got=0;LG.err=false;LG.imp=null;LG.meta=null;LG.metaOk=false;if(!uid||!C||!C.db)return;var r=lgRef(uid);
+  LG.unsub.push(r.onSnapshot(function(sn){if(LG.subUid!==uid)return;LG.meta=sn.exists?sn.data():{};LG.metaOk=true;lgMigSoon();lgRender()},function(){LG.meta={};lgRender()}));
   LG.unsub.push(r.collection('fincfg').doc('main').onSnapshot(function(sn){if(LG.subUid!==uid)return;LG.cfg=sn.exists?sn.data():{};LG.got|=1;lgRender()},function(){LG.cfg={};LG.got|=1;LG.err=true;lgRender()}));
   LG.unsub.push(r.collection('fintx').onSnapshot(function(s){if(LG.subUid!==uid)return;var all=rows(s);LG.all={};all.forEach(function(t){LG.all[t.id]=1});LG.tx=all.filter(function(t){return t&&!t.del&&/^\d{4}-\d{2}-\d{2}$/.test(t.date||'')});LG.got|=2;lgRender()},function(){LG.tx=[];LG.got|=2;LG.err=true;lgRender()}))}
 function lgCfgW(patch){var uid=LG.subUid;if(!uid)return Promise.resolve();var ref=lgRef(uid).collection('fincfg').doc('main');patch.at=Date.now();patch.by=ME||null;return ref.get().then(function(sn){return sn.exists?ref.update(patch):ref.set(patch)})}
 function lgAccts(){var m=obj(LG.cfg&&LG.cfg.acct),out=Object.keys(m).map(function(id){var a=m[id];return a&&typeof a==='object'&&!a.del?Object.assign({id:id},a):null}).filter(Boolean).sort(function(a,b){return (a.o||0)-(b.o||0)||(a.at||0)-(b.at||0)});
   if(!out.some(function(a){return a.cash}))out.push({id:'cash',cash:true,alias:'현금 시재',bank:'현금',open:0,openDate:'',o:999});return out}
-function lgAcctName(id){var a=lgAccts().filter(function(x){return x.id===id})[0];if(!a)return '(지운 계좌)';if(a.cash)return a.alias||'현금 시재';var no=String(a.no||'').replace(/\D/g,'');return (a.alias||a.bank||'계좌')+(no?' ·'+no.slice(-4):'')}
+function lgAcctName(id){var a=lgAccts().filter(function(x){return x.id===id})[0];if(!a)return id?'(지운 계좌)':'계좌 없음';if(a.cash)return a.alias||'현금 시재';var no=String(a.no||'').replace(/\D/g,'');return (a.alias||a.bank||'계좌')+(no?' ·'+no.slice(-4):'')}
 function lgBal(a){var b=Math.round(+a.open)||0,last=null;LG.tx.forEach(function(t){if(t.acct!==a.id)return;if(a.openDate&&t.date<a.openDate)return;b+=(+t.inA||0)-(+t.outA||0);if(typeof t.bal==='number'&&(!last||(t.date+(t.time||''))>=(last.date+(last.time||''))))last=t});return {calc:b,bank:last?last.bal:null,at:last?last.date:''}}
 function lgRules(){var m=obj(LG.cfg&&LG.cfg.rules),own=Object.keys(m).map(function(id){var r=m[id];return r&&typeof r==='object'&&!r.del&&r.kw?Object.assign({id:id},r):null}).filter(Boolean).sort(function(a,b){return (a.o||0)-(b.o||0)||(a.at||0)-(b.at||0)});
   return own.concat(LG_RULES.map(function(x,i){return {id:'d'+i,kind:x[0],kw:x[1],cat:x[2],def:true}}))}
-function lgCaseMatch(desc,uid){var d=String(desc||'').replace(/\s/g,''),best=null;(S.casesAll||[]).forEach(function(c){if(!c||c.pending)return;var n=String(c.client||'').replace(/\s/g,'');if(n.length<2||d.indexOf(n)<0)return;var mine=c.fs&&c.fs.lead===uid?1:0;
+function lgCaseMatch(desc,uid){var d=String(desc||'').replace(/\s/g,''),best=null;(S.casesAll||[]).forEach(function(c){if(!c||c.pending)return;var n=String(c.client||'').replace(/\s/g,'');if(n.length<2||d.indexOf(n)<0)return;var mine=0;
     if(!best||mine>best.m||mine===best.m&&n.length>best.n)best={c:c,m:mine,n:n.length}});return best?best.c:null}
 function lgAuto(kind,desc,uid){var d=String(desc||'').toUpperCase().replace(/\s/g,''),rs=lgRules();
   for(var i=0;i<rs.length;i++){var r=rs[i],k=String(r.kw).toUpperCase().replace(/\s/g,'');if(r.kind===kind&&k&&d.indexOf(k)>=0)return {cat:r.cat}}
-  var me=uid?nameOf(uid).replace(/\s/g,''):'';if(me.length>=2&&d.indexOf(me.toUpperCase())>=0)return {cat:'계좌간 이체'};
-  if(lwIds().some(function(u){var n=nameOf(u).replace(/\s/g,'');return u!==uid&&n.length>=2&&d.indexOf(n.toUpperCase())>=0}))return {cat:'정산 송금'};
+  if(lwIds().some(function(u){var n=nameOf(u).replace(/\s/g,'');return n.length>=2&&d.indexOf(n.toUpperCase())>=0}))return {cat:'계좌간 이체'}; /* 법무사 이름이 적힌 거래 = 사무소 계좌끼리 옮긴 돈 */
   if(kind==='in'){var cs=lgCaseMatch(desc,uid);if(cs)return {cat:'사건 보수',caseId:cs.id}}
   return {cat:kind==='in'?'기타수입':'기타지출'}}
 function lgKind(t){return (+t.inA||0)>0?'in':'out'}
@@ -14848,27 +14752,23 @@ async function lgFile(f){var uid=LG.subUid;if(!uid)return;LG.imp={name:f.name,bu
 async function lgCommit(btn){var I=LG.imp,uid=LG.subUid;if(!I||!I.m||!uid)return;if(!I.acct){note($('#lgImpNote'),'bad','이 거래내역이 어느 계좌 것인지 고르세요.');return}
   var R=lgRows(I.m,I.g,I.acct,uid),list=R.list.filter(function(x){return !LG.all[x.id]}),now=Date.now(),col=lgRef(uid).collection('fintx');if(!list.length){note($('#lgImpNote'),'','새로 넣을 거래가 없습니다(모두 이미 들어 있음).');return}
   btn.disabled=true;var done=0;
-  try{for(var i=0;i<list.length;i+=20){await Promise.all(list.slice(i,i+20).map(function(x){var d=Object.assign({},x,{shared:false,src:'file',at:now,by:ME||null});delete d.id;return col.doc(x.id).set(d)}));done=Math.min(list.length,i+20)}
+  try{for(var i=0;i<list.length;i+=20){await Promise.all(list.slice(i,i+20).map(function(x){var d=Object.assign({},x,{src:'file',at:now,by:ME||null});delete d.id;return col.doc(x.id).set(d)}));done=Math.min(list.length,i+20)}
     var bq=0;if(I.toBank&&canBank()){try{var g2=bkGuess(I.m);if(g2.head>=0){var R2=bkRows({m:I.m,head:g2.head,map:g2.map}),want=R2.list.filter(function(x){var a=lgAuto('in',x.name+' '+(x.memo||''),uid);return ['사건 보수','기타수입','상담료','실비 예수금'].indexOf(a.cat)>=0});
-        var prev=BK.parsed;BK.parsed={src:'법무사 장부 · '+I.name};try{var r2=await bkAdd(want,false);bq=r2.added}finally{BK.parsed=prev}}}catch(e){}}
+        var prev=BK.parsed;BK.parsed={src:'사무소 장부 · '+I.name};try{var r2=await bkAdd(want,false);bq=r2.added}finally{BK.parsed=prev}}}catch(e){}}
     LG.imp=null;wsToast('거래 '+done+'건을 넣었습니다'+(R.list.length-list.length?' (이미 있던 '+(R.list.length-list.length)+'건은 건너뜀)':'')+(bq?' · 입금 '+bq+'건은 입금 대기함에도':'')+'.')}
   catch(e){btn.disabled=false;note($('#lgImpNote'),'bad','넣다가 멈췄습니다('+done+'건 들어감). 다시 누르면 남은 것만 넣습니다.');return}lgRender(true)}
-function lgUp(t,patch){var uid=LG.subUid;if(!uid)return Promise.resolve();patch.edAt=Date.now();patch.edBy=ME||null;
-  var p=lgRef(uid).collection('fintx').doc(t.id).update(patch).catch(fail);
-  if(t.shared||patch.shared!==undefined){var nt=Object.assign({},t,patch),on=!!nt.shared&&!nt.del&&lgKind(nt)==='out';
-    C.db.collection('finshare').doc('e_'+uid+'_'+t.id).set({k:'exp',uid:uid,date:nt.date,amt:lgAmt(nt),cat:nt.cat||'',desc:String(nt.desc||'').slice(0,60),tx:t.id,del:!on,at:Date.now(),by:ME||null}).catch(function(){})}
-  return p}
+function lgUp(t,patch){var uid=LG.subUid;if(!uid)return Promise.resolve();patch.edAt=Date.now();patch.edBy=ME||null;return lgRef(uid).collection('fintx').doc(t.id).update(patch).catch(fail)}
 function lgAddSheet(){var uid=LG.subUid;if(!uid)return;var acs=lgAccts(),kind='out',dt=h('input',{type:'date','aria-label':'날짜'}),amt=moneyIn(null,{'aria-label':'금액(원)'}),ds=h('input',{type:'text',maxlength:'60',placeholder:'예) 사무용품 구입','aria-label':'내용'}),
-    ac=h('select',{'aria-label':'계좌'}),ct=h('select',{'aria-label':'분류'}),sh=h('input',{type:'checkbox'}),mm=h('input',{type:'text',maxlength:'80','aria-label':'메모'});dt.value=today();
+    ac=h('select',{'aria-label':'계좌'}),ct=h('select',{'aria-label':'분류'}),mm=h('input',{type:'text',maxlength:'80','aria-label':'메모'});dt.value=today();
   acs.forEach(function(a){ac.appendChild(h('option',{value:a.id,text:lgAcctName(a.id)}))});ac.value='cash';
   var seg=h('div',{class:'fsx-seg',role:'radiogroup','aria-label':'수입·지출'});[['out','지출'],['in','수입']].forEach(function(x){var r=h('input',{type:'radio',name:'lgKind',value:x[0]});r.checked=x[0]===kind;r.addEventListener('change',function(){kind=x[0];cats()});seg.appendChild(h('label',null,r,x[1]))});
-  function cats(){ct.textContent='';(kind==='in'?LG_IN:LG_OUT).forEach(function(c){ct.appendChild(h('option',{text:c}))});ct.value=kind==='in'?'기타수입':'기타지출';shw.hidden=kind!=='out'}
-  var shw=h('label',{class:'lg-chk'},sh,'공동경비 (두 법무사가 비율대로 나눔)');cats();
+  function cats(){ct.textContent='';(kind==='in'?LG_IN:LG_OUT).forEach(function(c){ct.appendChild(h('option',{text:c}))});ct.value=kind==='in'?'기타수입':'기타지출'}
+  cats();
   ds.addEventListener('change',function(){var a=lgAuto(kind,ds.value,uid);if(a.cat&&!/^기타/.test(a.cat))ct.value=a.cat});
-  wsSheet('현금·직접 입력 · '+nameOf(uid),[seg,h('div',{class:'ws-row2'},wsLab('날짜',dt),wsLab('금액(원)',amt)),wsLab('내용',ds),h('div',{class:'ws-row2'},wsLab('계좌',ac),wsLab('분류',ct)),shw,wsLab('메모',mm)],'넣기',function(){
+  wsSheet('현금·직접 입력',[seg,h('div',{class:'ws-row2'},wsLab('날짜',dt),wsLab('금액(원)',amt)),wsLab('내용',ds),h('div',{class:'ws-row2'},wsLab('계좌',ac),wsLab('분류',ct)),wsLab('메모',mm)],'넣기',function(){
     var a=numOf(amt.value);if(!dt.value)return '날짜를 고르세요.';if(!a)return '금액을 적어 주세요.';if(!ds.value.trim())return '내용을 적어 주세요.';
-    var id='h'+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36),d={acct:ac.value,date:dt.value,time:'',desc:ds.value.trim().slice(0,60),memo:mm.value.trim().slice(0,80),inA:kind==='in'?a:0,outA:kind==='out'?a:0,bal:null,cat:ct.value,caseId:null,shared:kind==='out'&&sh.checked,src:'hand',at:Date.now(),by:ME||null};
-    lgRef(uid).collection('fintx').doc(id).set(d).then(function(){if(d.shared)lgUp(Object.assign({id:id},d),{shared:true})}).catch(fail)})}
+    var id='h'+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36),d={acct:ac.value,date:dt.value,time:'',desc:ds.value.trim().slice(0,60),memo:mm.value.trim().slice(0,80),inA:kind==='in'?a:0,outA:kind==='out'?a:0,bal:null,cat:ct.value,caseId:null,src:'hand',at:Date.now(),by:ME||null};
+    lgRef(uid).collection('fintx').doc(id).set(d).catch(fail)})}
 function lgAcctSheet(a){var uid=LG.subUid;if(!uid)return;a=a||{};var f={};[['bank','은행','예) 부산은행'],['no','계좌번호','000-0000-0000-00'],['alias','별칭','예) 사업용 주거래']].forEach(function(x){var i=h('input',{type:'text',maxlength:'40',placeholder:x[2],'aria-label':x[1],'data-lgacct':x[0]});i.value=a[x[0]]||'';f[x[0]]=i});
   var od=h('input',{type:'date','aria-label':'기준일'}),ob=moneyIn(typeof a.open==='number'?a.open:null,{'aria-label':'기준일 잔액'});od.value=a.openDate||'';
   wsSheet(a.id?'계좌 고치기':'계좌 더하기',[h('div',{class:'ws-row2'},wsLab('은행',f.bank),wsLab('별칭',f.alias)),wsLab('계좌번호',f.no),h('div',{class:'ws-row2'},wsLab('기준일',od),wsLab('기준일 잔액(원)',ob)),
@@ -14879,25 +14779,23 @@ function lgRuleAdd(kind,kw,cat){var id='r'+Date.now().toString(36),u={rules:{}};
 function lgReapply(btn){var uid=LG.subUid,n=0;btn.disabled=true;LG.tx.filter(lgTodo).forEach(function(t){var a=lgAuto(lgKind(t),(t.desc||'')+' '+(t.memo||''),uid);if(a.cat&&a.cat!==t.cat){n++;var p={cat:a.cat};if(a.caseId&&!t.caseId)p.caseId=a.caseId;lgUp(t,p)}});
   wsToast(n?'「기타」로 남은 거래 '+n+'건의 분류를 다시 정했습니다.':'규칙으로 바꿀 거래가 없습니다.');setTimeout(function(){btn.disabled=false},800)}
 function lgCaseSheet(t){var q=h('input',{type:'search',placeholder:'의뢰인 이름','aria-label':'의뢰인 이름'}),sel=h('select',{size:'8','aria-label':'업무'}),uid=LG.subUid;
-  function fill(){var v=q.value.replace(/\s/g,'');sel.textContent='';sel.appendChild(h('option',{value:'',text:'(연결 안 함)'}));(S.casesAll||[]).filter(function(c){return c&&!c.pending&&(!v||String(c.client||'').replace(/\s/g,'').indexOf(v)>=0)}).sort(function(a,b){var ma=a.fs&&a.fs.lead===uid?0:1,mb=b.fs&&b.fs.lead===uid?0:1;return ma-mb||String(a.client||'').localeCompare(String(b.client||''),'ko')}).slice(0,60).forEach(function(c){sel.appendChild(h('option',{value:c.id,text:(c.client||'')+' · '+(c.title||'')}))});sel.value=t.caseId||''}
+  function fill(){var v=q.value.replace(/\s/g,'');sel.textContent='';sel.appendChild(h('option',{value:'',text:'(연결 안 함)'}));(S.casesAll||[]).filter(function(c){return c&&!c.pending&&(!v||String(c.client||'').replace(/\s/g,'').indexOf(v)>=0)}).sort(function(a,b){return String(a.client||'').localeCompare(String(b.client||''),'ko')}).slice(0,60).forEach(function(c){sel.appendChild(h('option',{value:c.id,text:(c.client||'')+' · '+(c.title||'')}))});sel.value=t.caseId||''}
   q.addEventListener('input',fill);q.value=String(t.desc||'').replace(/[^가-힣a-zA-Z]/g,'').slice(0,4);fill();if(!sel.options.length||sel.options.length===1){q.value='';fill()}
   wsSheet('업무 연결 · '+d8(t.date)+' '+wonFull(lgAmt(t)),[wsLab('찾기',q),sel,h('div',{class:'ws-note',style:'display:block',text:'업무에 연결해 두면 장부에서 그 업무로 바로 갈 수 있습니다. 수임료 입금 기록은 업무 창 「수임료」나 입금 대기함에서 따로 합니다.'})],'연결',function(){lgUp(t,{caseId:sel.value||null,cat:sel.value&&lgKind(t)==='in'?'사건 보수':t.cat})})}
-function lgSum(list){var S2={inc:0,exp:0,sh:0,todo:0,byIn:{},byOut:{},mon:[]};for(var i=0;i<12;i++)S2.mon.push({inc:0,exp:0});
+function lgSum(list){var S2={inc:0,exp:0,todo:0,byIn:{},byOut:{},mon:[]};for(var i=0;i<12;i++)S2.mon.push({inc:0,exp:0});
   list.forEach(function(t){var a=lgAmt(t),k=lgKind(t),mi=+t.date.slice(5,7)-1;if(lgTodo(t))S2.todo++;if(LG_SKIP.indexOf(t.cat)>=0)return;
-    if(k==='in'){S2.inc+=a;S2.byIn[t.cat||'기타수입']=(S2.byIn[t.cat||'기타수입']||0)+a;if(S2.mon[mi])S2.mon[mi].inc+=a}else{S2.exp+=a;S2.byOut[t.cat||'기타지출']=(S2.byOut[t.cat||'기타지출']||0)+a;if(S2.mon[mi])S2.mon[mi].exp+=a;if(t.shared)S2.sh+=a}});return S2}
-function lgMyShare(uid,P){var t=0;(S.casesAll||[]).forEach(function(c){if(!c||!c.fs||!c.fs.lead)return;var R=fsCalc(c,P.from,P.to),p=R.ppl[uid];if(p)t+=p.fee});return t}
+    if(k==='in'){S2.inc+=a;S2.byIn[t.cat||'기타수입']=(S2.byIn[t.cat||'기타수입']||0)+a;if(S2.mon[mi])S2.mon[mi].inc+=a}else{S2.exp+=a;S2.byOut[t.cat||'기타지출']=(S2.byOut[t.cat||'기타지출']||0)+a;if(S2.mon[mi])S2.mon[mi].exp+=a}});return S2}
 function lgBars(m,title){var ks=Object.keys(m).sort(function(a,b){return m[b]-m[a]}),mx=ks.length?m[ks[0]]:1,ul=h('ul',{class:'lg-bars'});
   ks.forEach(function(k){ul.appendChild(h('li',null,h('span',{class:'lg-bars__k',text:k}),h('span',{class:'lg-bars__b'},h('i',{style:'width:'+Math.max(2,Math.round(m[k]/mx*100))+'%'})),h('b',{text:wonFull(m[k])})))});
   if(!ks.length)ul.appendChild(h('li',{class:'sub',text:'없음'}));return h('div',{class:'lg-bars__w'},h('h4',{text:title}),ul)}
 function lgBusy(box){var ae=document.activeElement;if(!ae||!box.contains(ae))return false;if(ae.tagName==='SELECT'||ae.tagName==='TEXTAREA')return true;if(ae.tagName==='INPUT'){var t=(ae.type||'').toLowerCase();return !/^(checkbox|radio|button|file|submit)$/.test(t)}return false}
 document.addEventListener('focusout',function(e){var b=$('#lgBox');if(LG.later&&b&&b.contains(e.target))setTimeout(function(){if(!lgBusy(b))lgRender()},0)});
 function lgRender(force){var box=$('#lgBox');if(!box||!LG.on)return;if(!force&&lgBusy(box)){LG.later=true;return}LG.later=false;box.hidden=false;var sy=window.scrollY;box.textContent='';
-  var uid=lgWho();if(!uid){box.appendChild(h('div',{class:'note',text:canLedger()?'직원 관리에서 법무사(계급 「법무사」·「대표 법무사」)를 등록하면 법무사마다 장부를 씁니다.':'법무사와 대표만 볼 수 있습니다.'}));return}
-  LG.uid=uid;lgSub(uid);sxSub();
-  /* 머리: 누구 장부 · 기간 · 단추 */
+  var uid=lgWho();if(!uid){box.appendChild(h('div',{class:'note',text:'법무사와 대표만 볼 수 있습니다.'}));return}
+  LG.uid=uid;lgSub(uid);
+  /* 머리: 기간 · 단추 */
   var top=h('div',{class:'lg-top'});
-  if(DEV&&lwIds().length>1){var ws=h('select',{class:'inp',id:'lgWho','aria-label':'법무사'});lwIds().forEach(function(u){ws.appendChild(h('option',{value:u,text:nameOf(u)+' 법무사 장부'}))});ws.value=uid;ws.addEventListener('change',function(){LG.uid=ws.value;LG.f.acct='';lgRender(true)});top.appendChild(ws)}
-  else top.appendChild(h('h3',{class:'lg-who',text:nameOf(uid)+' 법무사 장부'}));
+  top.appendChild(h('h3',{class:'lg-who',text:'사무소 장부'}));
   var ys=h('select',{class:'inp',id:'lgY','aria-label':'연도'}),yset={};yset[new Date().getFullYear()]=1;yset[LG.y]=1;LG.tx.forEach(function(t){yset[+t.date.slice(0,4)]=1});Object.keys(yset).sort().reverse().forEach(function(y){ys.appendChild(h('option',{value:y,text:y+'년'}))});ys.value=String(LG.y);
   var ms=h('select',{class:'inp',id:'lgM','aria-label':'월'});ms.appendChild(h('option',{value:'0',text:'1년 전체'}));for(var i=1;i<=12;i++)ms.appendChild(h('option',{value:String(i),text:i+'월'}));ms.value=String(LG.m);
   ys.addEventListener('change',function(){LG.y=+ys.value;lgRender(true)});ms.addEventListener('change',function(){LG.m=+ms.value;lgRender(true)});
@@ -14907,13 +14805,14 @@ function lgRender(force){var box=$('#lgBox');if(!box||!LG.on)return;if(!force&&l
   top.appendChild(h('button',{class:'btn btn--sm btn--line',type:'button',id:'lgAddBtn',text:'+ 현금·직접 입력',onclick:lgAddSheet}));
   top.appendChild(h('button',{class:'btn btn--sm btn--line',type:'button',id:'lgRepBtn',text:'보고서 인쇄',onclick:function(){lgReport(uid)}}));
   top.appendChild(h('button',{class:'btn btn--sm btn--line',type:'button',id:'lgXlsBtn',text:'엑셀로 받기',onclick:function(e){lgXlsx(uid,e.currentTarget)}}));box.appendChild(top);
-  if(LG.err)box.appendChild(h('div',{class:'note note--bad',text:'이 장부를 읽지 못했습니다. 장부는 그 법무사 본인과 대표 개발자만 열 수 있습니다.'}));
+  if(LG.err)box.appendChild(h('div',{class:'note note--bad',text:'장부를 읽지 못했습니다. 잠시 후 다시 열어 주세요.'}));
   if(LG.got!==3){box.appendChild(h('p',{class:'sub',text:'장부를 불러오는 중…'}));return}
+  var mn=lgMigNote();if(mn)box.appendChild(mn);
   /* 은행 파일 미리보기 */
   if(LG.imp)box.appendChild(lgImpCard());
-  var P=lgPer(),inP=LG.tx.filter(function(t){return lgIn(t,P)}),Sx=lgSum(inP),share=lgMyShare(uid,P);
-  box.appendChild(h('div',{class:'lg-kpi'},lgTile('수입',wonFull(Sx.inc),P.lb+' · 이체·정산 송금 빼고'),lgTile('지출',wonFull(Sx.exp),'공동경비 '+wonFull(Sx.sh)+' 포함'),lgTile('순이익',wonFull(Sx.inc-Sx.exp),Sx.inc-Sx.exp<0?'적자':'',Sx.inc-Sx.exp<0?'bad':''),
-    lgTile('업무 몫 보수',wonFull(share),'업무 나누기 기준 · 공급가'),lgTile('분류 필요',Sx.todo+'건','「기타」로 남은 거래',Sx.todo?'warn':'')));
+  var P=lgPer(),inP=LG.tx.filter(function(t){return lgIn(t,P)}),Sx=lgSum(inP);
+  box.appendChild(h('div',{class:'lg-kpi'},lgTile('수입',wonFull(Sx.inc),P.lb+' · 계좌간 이체 빼고'),lgTile('지출',wonFull(Sx.exp),'법무사 구분 없이 사무소 공통'),lgTile('순이익',wonFull(Sx.inc-Sx.exp),Sx.inc-Sx.exp<0?'적자':'',Sx.inc-Sx.exp<0?'bad':''),
+    lgTile('사건 보수',wonFull(Sx.byIn['사건 보수']||0),'수입 가운데'),lgTile('분류 필요',Sx.todo+'건','「기타」로 남은 거래',Sx.todo?'warn':'')));
   var g=h('div',{class:'lg-grid'}),side=h('div',{class:'lg-col'}),main=h('div',{class:'lg-col'});g.appendChild(main);g.appendChild(side);box.appendChild(g);
   main.appendChild(lgTxCard(inP,P));
   var acc=h('section',{class:'card lg-card',id:'lgAccts'},h('div',{class:'s4-hd'},h('h4',{text:'계좌·현금 시재'}),h('span',{class:'s4-sp'}),h('button',{class:'btn btn--sm btn--line',type:'button',id:'lgAcctAdd',text:'+ 계좌',onclick:function(){lgAcctSheet(null)}})));
@@ -14922,7 +14821,7 @@ function lgRender(force){var box=$('#lgBox');if(!box||!LG.on)return;if(!force&&l
   side.appendChild(h('section',{class:'card lg-card'},lgBars(Sx.byIn,'수입 분류'),lgBars(Sx.byOut,'지출 분류')));
   if(!LG.m){var mt=h('tbody');Sx.mon.forEach(function(x,i){mt.appendChild(h('tr',{class:x.inc||x.exp?'':'is-0'},h('td',{text:(i+1)+'월'}),h('td',{class:'num',text:wonFull(x.inc)}),h('td',{class:'num',text:wonFull(x.exp)}),h('td',{class:'num'+(x.inc-x.exp<0?' is-bad':''),text:wonFull(x.inc-x.exp)})))});
     side.appendChild(h('section',{class:'card lg-card'},h('h4',{text:LG.y+'년 월별'}),h('table',{class:'tbl lg-mon'},h('thead',null,h('tr',null,h('th',{text:'월'}),h('th',{class:'num',text:'수입'}),h('th',{class:'num',text:'지출'}),h('th',{class:'num',text:'순이익'}))),mt)))}
-  side.appendChild(lgRuleCard(uid));side.appendChild(lgBizCard(uid));
+  side.appendChild(lgRuleCard(uid));side.appendChild(lgBizCard());
   window.scrollTo(0,sy)}
 function lgTile(t,v,s,k){return h('div',{class:'lg-tile'+(k?' is-'+k:'')},h('span',{text:t}),h('b',{text:v}),s?h('small',{text:s}):null)}
 function lgImpCard(){var I=LG.imp,uid=LG.subUid,c=h('section',{class:'card lg-imp',id:'lgImp'}),nt=h('div',{class:'note',role:'status',hidden:true,id:'lgImpNote'});
@@ -14941,21 +14840,20 @@ function lgImpCard(){var I=LG.imp,uid=LG.subUid,c=h('section',{class:'card lg-im
   c.appendChild(h('p',{class:'sub',text:'계좌번호처럼 긴 숫자는 지우고 넣습니다. 분류는 규칙으로 자동으로 정하고, 넣은 뒤 줄마다 고칠 수 있습니다.'}));c.appendChild(nt);return c}
 function lgTxCard(inP,P){var F=LG.f,c=h('section',{class:'card lg-card lg-tx',id:'lgTx'}),uid=LG.subUid;
   var fa=h('select',{class:'inp',id:'lgFAcct','aria-label':'계좌'});fa.appendChild(h('option',{value:'',text:'모든 계좌'}));lgAccts().forEach(function(a){fa.appendChild(h('option',{value:a.id,text:lgAcctName(a.id)}))});fa.value=F.acct;
-  var fc=h('select',{class:'inp',id:'lgFCat','aria-label':'분류'});[['','모든 분류'],['__todo','「기타」로 남은 거래'],['__sh','공동경비만'],['__in','수입만'],['__out','지출만']].concat(LG_IN.concat(LG_OUT).filter(function(x,i,a){return a.indexOf(x)===i}).map(function(x){return [x,x]})).forEach(function(x){fc.appendChild(h('option',{value:x[0],text:x[1]}))});fc.value=F.cat;
+  var fc=h('select',{class:'inp',id:'lgFCat','aria-label':'분류'});[['','모든 분류'],['__todo','「기타」로 남은 거래'],['__in','수입만'],['__out','지출만']].concat(LG_IN.concat(LG_OUT).filter(function(x,i,a){return a.indexOf(x)===i}).map(function(x){return [x,x]})).forEach(function(x){fc.appendChild(h('option',{value:x[0],text:x[1]}))});fc.value=F.cat;
   var fq=h('input',{class:'inp',type:'search',id:'lgFQ',placeholder:'내용·메모 찾기','aria-label':'내용·메모 찾기'});fq.value=F.q;
   fa.addEventListener('change',function(){F.acct=fa.value;LG.n=80;lgRender(true)});fc.addEventListener('change',function(){F.cat=fc.value;LG.n=80;lgRender(true)});fq.addEventListener('change',function(){F.q=fq.value.trim();LG.n=80;lgRender(true)});
-  var list=inP.filter(function(t){if(F.acct&&t.acct!==F.acct)return false;var k=lgKind(t);if(F.cat==='__todo'&&!lgTodo(t))return false;if(F.cat==='__sh'&&!t.shared)return false;if(F.cat==='__in'&&k!=='in')return false;if(F.cat==='__out'&&k!=='out')return false;
+  var list=inP.filter(function(t){if(F.acct&&t.acct!==F.acct)return false;var k=lgKind(t);if(F.cat==='__todo'&&!lgTodo(t))return false;if(F.cat==='__in'&&k!=='in')return false;if(F.cat==='__out'&&k!=='out')return false;
     if(F.cat&&F.cat.indexOf('__')!==0&&t.cat!==F.cat)return false;if(F.q&&((t.desc||'')+' '+(t.memo||'')).indexOf(F.q)<0)return false;return true}).sort(function(a,b){return (b.date+(b.time||'')).localeCompare(a.date+(a.time||''))||(b.at||0)-(a.at||0)});
   c.appendChild(h('div',{class:'s4-hd'},h('h4',{text:'거래 '+list.length+'건'}),h('span',{class:'sub',text:P.lb}),h('span',{class:'s4-sp'}),h('div',{class:'lg-f'},fa,fc,fq)));
   var tb=h('tbody');list.slice(0,LG.n).forEach(function(t){var k=lgKind(t),cs=t.caseId?(S.casesAll||[]).filter(function(x){return x.id===t.caseId})[0]:null;
     var sel=h('select',{class:'inp lg-cat','aria-label':'분류','data-lgcat':t.id});(k==='in'?LG_IN:LG_OUT).concat(t.cat&&(k==='in'?LG_IN:LG_OUT).indexOf(t.cat)<0?[t.cat]:[]).forEach(function(x){sel.appendChild(h('option',{text:x}))});sel.value=t.cat||(k==='in'?'기타수입':'기타지출');
     sel.addEventListener('change',function(){var p={cat:sel.value};if(sel.value==='사건 보수'&&!t.caseId){var m=lgCaseMatch(t.desc,uid);if(m)p.caseId=m.id}lgUp(t,p)});
-    var sh=k==='out'?h('input',{type:'checkbox','aria-label':'공동경비','data-lgsh':t.id}):null;if(sh){sh.checked=!!t.shared;sh.addEventListener('change',function(){lgUp(t,{shared:sh.checked})})}
-    tb.appendChild(h('tr',{'data-tx':t.id,class:(lgTodo(t)?'is-todo':'')+(LG_SKIP.indexOf(t.cat)>=0?' is-skip':'')},h('td',{class:'lg-d'},h('span',{text:d8(t.date).slice(5)+(t.time?' '+t.time:'')}),h('small',{class:'lg-a',text:lgAcctName(t.acct)})),
+    tb.appendChild(h('tr',{'data-tx':t.id,class:(lgTodo(t)?'is-todo':'')+(LG_SKIP.indexOf(t.cat)>=0?' is-skip':'')},h('td',{class:'lg-d'},h('span',{text:d8(t.date).slice(5)+(t.time?' '+t.time:'')}),h('small',{class:'lg-a',title:lgAcctName(t.acct),text:lgAcctName(t.acct)})),
       h('td',{class:'lg-desc'},h('span',{text:t.desc||'—'}),t.memo?h('small',{text:t.memo}):null,cs?h('button',{class:'lg-case',type:'button',text:'업무: '+(cs.client||''),onclick:function(){openCase(cs.id,'info')}}):null),
-      h('td',{class:'num lg-in',text:k==='in'?wonFull(lgAmt(t)):''}),h('td',{class:'num lg-out',text:k==='out'?wonFull(lgAmt(t)):''}),h('td',null,sel),h('td',{class:'lg-sh'},sh),
+      h('td',{class:'num lg-in',text:k==='in'?wonFull(lgAmt(t)):''}),h('td',{class:'num lg-out',text:k==='out'?wonFull(lgAmt(t)):''}),h('td',null,sel),
       h('td',{class:'lg-act'},h('button',{class:'btn btn--sm btn--line',type:'button','aria-label':'업무 연결','title':'업무 연결',text:'업무',onclick:function(){lgCaseSheet(t)}}),delBtn('지우기',function(){lgUp(t,{del:true})},'한 번 더'))))});
-  var tw=h('div',{class:'tblwrap'},h('table',{class:'tbl lg-t'},h('thead',null,h('tr',null,h('th',{text:'날짜 · 계좌'}),h('th',{text:'내용'}),h('th',{class:'num',text:'입금'}),h('th',{class:'num',text:'출금'}),h('th',{text:'분류'}),h('th',{text:'공동'}),h('th',{text:''}))),tb));c.appendChild(tw);
+  var tw=h('div',{class:'tblwrap'},h('table',{class:'tbl lg-t'},h('thead',null,h('tr',null,h('th',{text:'날짜 · 계좌'}),h('th',{text:'내용'}),h('th',{class:'num',text:'입금'}),h('th',{class:'num',text:'출금'}),h('th',{text:'분류'}),h('th',{text:''}))),tb));c.appendChild(tw);
   if(!list.length)c.appendChild(h('p',{class:'sub',text:LG.tx.length?'이 기간·조건에 맞는 거래가 없습니다.':'아직 거래가 없습니다. 「은행 거래내역 올리기」로 은행에서 받은 엑셀·CSV를 넣거나 「+ 현금·직접 입력」으로 적으세요.'}));
   if(list.length>LG.n)c.appendChild(h('button',{class:'btn btn--sm btn--line',type:'button',text:'더 보기 ('+(list.length-LG.n)+'건 남음)',onclick:function(){LG.n+=120;lgRender(true)}}));return c}
 function lgRuleCard(uid){var c=h('details',{class:'card lg-card lg-rules',id:'lgRules'}),own=lgRules().filter(function(r){return !r.def});c.open=!!LG.ruleOpen;c.addEventListener('toggle',function(){LG.ruleOpen=c.open});
@@ -14966,95 +14864,51 @@ function lgRuleCard(uid){var c=h('details',{class:'card lg-card lg-rules',id:'lg
   function cats(){ct.textContent='';(kd.value==='in'?LG_IN:LG_OUT).forEach(function(x){ct.appendChild(h('option',{text:x}))})}cats();kd.addEventListener('change',cats);
   c.appendChild(h('div',{class:'lg-rl__add'},kd,kw,ct,h('button',{class:'btn btn--sm',type:'button',text:'규칙 더하기',onclick:function(){var k=kw.value.trim();if(!k){kw.focus();return}lgRuleAdd(kd.value,k,ct.value).then(function(){wsToast('규칙을 더했습니다. 「규칙 다시 적용」으로 「기타」로 남은 거래에도 씁니다.')}).catch(fail)}})));
   c.appendChild(h('div',{class:'lg-rl__more'},h('button',{class:'btn btn--sm btn--line',type:'button',id:'lgReapply',text:'규칙 다시 적용 (「기타」로 남은 거래)',onclick:function(e){lgReapply(e.currentTarget)}}),
-    h('p',{class:'sub',text:'기본 규칙: 이자·수수료·관리비·임대료·급여·4대보험·통신비·카드·세금·인지·송달·등기·법무사회·주유 등. 내 이름이 적힌 거래는 계좌간 이체, 다른 법무사 이름은 정산 송금, 의뢰인 이름이 적힌 입금은 사건 보수로 봅니다.'})));return c}
-function lgBizCard(uid){var l=lbOf(uid),ok=lbCanEdit(uid),c=h('section',{class:'card lg-card',id:'lgBiz'},h('div',{class:'s4-hd'},h('h4',{text:'사업자 정보'}),h('span',{class:'s4-sp'}),ok?h('button',{class:'btn btn--sm btn--line',type:'button',id:'lgBizEdit',text:'고치기',onclick:function(){lbSheet(uid)}}):null));
+    h('p',{class:'sub',text:'기본 규칙: 이자·수수료·관리비·임대료·급여·4대보험·통신비·카드·세금·인지·송달·등기·법무사회·주유 등. 법무사 이름이 적힌 거래는 계좌간 이체, 의뢰인 이름이 적힌 입금은 사건 보수로 봅니다.'})));return c}
+function lgBizCard(){var l=lbOffice(),ok=lbCanEdit(),c=h('section',{class:'card lg-card',id:'lgBiz'},h('div',{class:'s4-hd'},h('h4',{text:'사업자 정보'}),h('span',{class:'s4-sp'}),ok?h('button',{class:'btn btn--sm btn--line',type:'button',id:'lgBizEdit',text:'고치기',onclick:function(){lbSheet()}}):null));
   var dl=h('dl',{class:'info lg-biz'});[['사무소',l.name],['대표자',l.ceo],['사업자번호',l.biz],['입금 계좌',l.account],['전화',l.tel]].forEach(function(r){if(r[1])dl.appendChild(h('div',null,h('dt',{text:r[0]}),h('dd',{text:r[1]})))});
-  if(!dl.children.length)c.appendChild(h('p',{class:'sub',text:'아직 없습니다. 적어 두면 이 법무사가 수임 법무사인 업무의 비용계산서·입금 계좌에 쓰입니다.'}));else c.appendChild(dl);
+  if(!dl.children.length)c.appendChild(h('p',{class:'sub',text:'아직 없습니다. 적어 두면 모든 업무의 비용계산서·영수증·입금 계좌에 쓰입니다.'}));else c.appendChild(dl);
   if(l.seal)c.appendChild(h('img',{class:'lb-seal lb-seal--sm',src:'/centum-intranet-test/_blob/'+l.seal,alt:'직인'}));return c}
-function lgReport(uid){var y=LG.y,P={from:y+'-01-01',to:y+'-12-31',lb:y+'년'},list=LG.tx.filter(function(t){return lgIn(t,P)}),Sx=lgSum(list),E=f2Esc,W=function(n){return (Math.round(n)||0).toLocaleString('ko-KR')},l=lbOf(uid),sx=sxBal(P.from,P.to),share=lgMyShare(uid,P);
+function lgReport(uid){var y=LG.y,P={from:y+'-01-01',to:y+'-12-31',lb:y+'년'},list=LG.tx.filter(function(t){return lgIn(t,P)}),Sx=lgSum(list),E=f2Esc,W=function(n){return (Math.round(n)||0).toLocaleString('ko-KR')},l=lbOffice(),on=l.name||f2Office().name||'사무소';
   var bars=function(m){return Object.keys(m).sort(function(a,b){return m[b]-m[a]}).map(function(k){return '<tr><td>'+E(k)+'</td><td class="r">'+W(m[k])+'</td></tr>'}).join('')||'<tr><td colspan="2">없음</td></tr>'};
-  var html='<!doctype html><html><head><meta charset="utf-8"><title>'+E(nameOf(uid))+' 법무사 '+y+'년 수입·지출</title><style>body{font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;font-size:10.5pt;color:#111;margin:28px 34px}h1{font-size:17pt;margin:0 0 4px}h2{font-size:11.5pt;margin:20px 0 6px;border-bottom:1px solid #999;padding-bottom:3px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #bbb;padding:4px 8px;text-align:left}th{background:#f3f3f3}.r{text-align:right}.k td{font-weight:700}.two{display:flex;gap:16px}.two>div{flex:1}small{color:#666}</style></head><body>'+
-    '<h1>'+E(l.name||nameOf(uid)+' 법무사')+' · '+y+'년 수입·지출 보고서</h1><small>뽑은 때 '+E(fmtDate(Date.now()))+' · 계좌간 이체·정산 송금은 빼고 셈'+(l.biz?' · 사업자등록번호 '+E(l.biz):'')+'</small>'+
-    '<h2>요약</h2><table><tr><th>수입</th><th>지출</th><th>순이익</th><th>공동경비(낸 금액)</th><th>업무 몫 보수(공급가)</th></tr><tr class="k"><td class="r">'+W(Sx.inc)+'</td><td class="r">'+W(Sx.exp)+'</td><td class="r">'+W(Sx.inc-Sx.exp)+'</td><td class="r">'+W(Sx.sh)+'</td><td class="r">'+W(share)+'</td></tr></table>'+
+  var html='<!doctype html><html><head><meta charset="utf-8"><title>'+E(on)+' '+y+'년 수입·지출</title><style>body{font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;font-size:10.5pt;color:#111;margin:28px 34px}h1{font-size:17pt;margin:0 0 4px}h2{font-size:11.5pt;margin:20px 0 6px;border-bottom:1px solid #999;padding-bottom:3px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #bbb;padding:4px 8px;text-align:left}th{background:#f3f3f3}.r{text-align:right}.k td{font-weight:700}.two{display:flex;gap:16px}.two>div{flex:1}small{color:#666}</style></head><body>'+
+    '<h1>'+E(on)+' · '+y+'년 수입·지출 보고서</h1><small>뽑은 때 '+E(fmtDate(Date.now()))+' · 계좌간 이체는 빼고 셈'+(l.biz?' · 사업자등록번호 '+E(l.biz):'')+'</small>'+
+    '<h2>요약</h2><table><tr><th>수입</th><th>지출</th><th>순이익</th><th>사건 보수(수입 가운데)</th></tr><tr class="k"><td class="r">'+W(Sx.inc)+'</td><td class="r">'+W(Sx.exp)+'</td><td class="r">'+W(Sx.inc-Sx.exp)+'</td><td class="r">'+W(Sx.byIn['사건 보수']||0)+'</td></tr></table>'+
     '<h2>월별</h2><table><tr><th>월</th><th class="r">수입</th><th class="r">지출</th><th class="r">순이익</th></tr>'+Sx.mon.map(function(x,i){return '<tr><td>'+(i+1)+'월</td><td class="r">'+W(x.inc)+'</td><td class="r">'+W(x.exp)+'</td><td class="r">'+W(x.inc-x.exp)+'</td></tr>'}).join('')+'</table>'+
     '<div class="two"><div><h2>수입 분류</h2><table>'+bars(Sx.byIn)+'</table></div><div><h2>지출 분류</h2><table>'+bars(Sx.byOut)+'</table></div></div>'+
-    '<h2>공동경비 정산 ('+y+'년)</h2><table><tr><th>법무사</th><th class="r">낸 공동경비</th><th class="r">부담할 금액</th></tr>'+Object.keys(sx.paid).map(function(u){return '<tr><td>'+E(nameOf(u))+'</td><td class="r">'+W(sx.paid[u])+'</td><td class="r">'+W(sx.burden[u])+'</td></tr>'}).join('')+'</table>'+
     '</body></html>';f2Print(html)}
 async function lgXlsx(uid,btn){if(!C||!C.downloads){wsToast('이 화면에서는 파일을 내려받을 수 없습니다.');return}var P=lgPer(),list=LG.tx.filter(function(t){return lgIn(t,P)}).sort(function(a,b){return (a.date+(a.time||'')).localeCompare(b.date+(b.time||''))}),Sx=lgSum(list),T=function(v){return {v:v,s:2}},N=function(v){return {v:Math.round(v)||0,s:3}},H=function(v){return {v:v,s:1}};
-  var s1=[[{v:nameOf(uid)+' 법무사 장부 · '+P.lb,s:4}],[H('날짜'),H('시각'),H('계좌'),H('내용'),H('메모'),H('입금'),H('출금'),H('분류'),H('공동경비'),H('업무')]];
-  list.forEach(function(t){var cs=t.caseId?(S.casesAll||[]).filter(function(x){return x.id===t.caseId})[0]:null;s1.push([T(t.date),T(t.time||''),T(lgAcctName(t.acct)),T(t.desc||''),T(t.memo||''),N(+t.inA||0),N(+t.outA||0),T(t.cat||''),T(t.shared?'예':''),T(cs?(cs.client||'')+' · '+(cs.title||''):'')])});
+  var s1=[[{v:'사무소 장부 · '+P.lb,s:4}],[H('날짜'),H('시각'),H('계좌'),H('내용'),H('메모'),H('입금'),H('출금'),H('분류'),H('업무')]];
+  list.forEach(function(t){var cs=t.caseId?(S.casesAll||[]).filter(function(x){return x.id===t.caseId})[0]:null;s1.push([T(t.date),T(t.time||''),T(lgAcctName(t.acct)),T(t.desc||''),T(t.memo||''),N(+t.inA||0),N(+t.outA||0),T(t.cat||''),T(cs?(cs.client||'')+' · '+(cs.title||''):'')])});
   var s2=[[H('월'),H('수입'),H('지출'),H('순이익')]];Sx.mon.forEach(function(x,i){s2.push([T((i+1)+'월'),N(x.inc),N(x.exp),N(x.inc-x.exp)])});
   var s3=[[H('구분'),H('분류'),H('금액')]];Object.keys(Sx.byIn).forEach(function(k){s3.push([T('수입'),T(k),N(Sx.byIn[k])])});Object.keys(Sx.byOut).forEach(function(k){s3.push([T('지출'),T(k),N(Sx.byOut[k])])});
-  btn.disabled=true;try{await C.downloads.save({filename:nameOf(uid)+'_장부_'+P.lb.replace(/\s/g,'')+'.xlsx',data:xlsxBlob([{name:'거래',rows:s1},{name:'월별',rows:s2},{name:'분류별',rows:s3}])})}catch(e){if(!e||e.code!=='declined')wsToast('파일을 내려받지 못했습니다.')}btn.disabled=false}
-/* ═══ 정산: 공동경비 + 업무 몫 − 정산 송금 ═══ */
-var SX={on:false,unsub:null,ready:false,y:new Date().getFullYear(),m:-1,t:null};S.fsh=[];
-function sxSub(){if(SX.unsub||!C||!C.db||!canLedger())return;SX.unsub=C.db.collection('finshare').onSnapshot(function(s){S.fsh=rows(s);SX.ready=true;sxSoon()},function(){SX.ready=true;sxSoon()})}
-function sxSoon(){clearTimeout(SX.t);SX.t=setTimeout(function(){if(SX.on)sxRender();if(LG.on)lgRender()},120)}
-function sxCfg(){return S.fsh.filter(function(x){return x.id==='cfg'})[0]||{}}
-function sxRatio(){var L=lwIds(),r=obj(sxCfg().ratio),out={},tot=0;L.forEach(function(u){out[u]=n0(r[u]);tot+=out[u]});if(!tot)L.forEach(function(u){out[u]=Math.round(100/L.length)});return out}
-function sxDocs(k,from,to){return S.fsh.filter(function(x){return x.k===k&&!x.del&&n0(x.amt)&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||'')&&(!from||x.date>=from)&&(!to||x.date<=to)})}
-function sxBal(from,to){var L=lwIds(),bal={},paid={},burden={},ratio=sxRatio(),tot=0,rs=0;L.forEach(function(u){bal[u]=0;paid[u]=0});
-  sxDocs('exp',from,to).forEach(function(e){if(paid[e.uid]===undefined){paid[e.uid]=0;bal[e.uid]=0}paid[e.uid]+=n0(e.amt);tot+=n0(e.amt)});Object.keys(ratio).forEach(function(u){rs+=ratio[u]});
-  Object.keys(paid).forEach(function(u){burden[u]=rs?Math.round(tot*(ratio[u]||0)/rs):0;bal[u]+=paid[u]-burden[u]});
-  var cs=(S.casesAll||[]).filter(function(c){return c&&!c.pending&&c.fs&&c.fs.lead}).map(function(c){return {c:c,R:fsCalc(c,from,to)}}).filter(function(x){return Object.keys(x.R.owe).length});
-  cs.forEach(function(x){Object.keys(x.R.owe).forEach(function(u){var a=x.R.owe[u];bal[u]=(bal[u]||0)+a;bal[x.R.lead]=(bal[x.R.lead]||0)-a})});
-  sxDocs('pay',from,to).forEach(function(p){bal[p.from]=(bal[p.from]||0)+n0(p.amt);bal[p.to]=(bal[p.to]||0)-n0(p.amt)});
-  return {bal:bal,paid:paid,burden:burden,tot:tot,ratio:ratio,cases:cs}}
-function sxMoves(bal){var pos=[],neg=[],out=[];Object.keys(bal).forEach(function(u){var v=Math.round(bal[u]);if(v>0)pos.push([u,v]);else if(v<0)neg.push([u,-v])});pos.sort(function(a,b){return b[1]-a[1]});neg.sort(function(a,b){return b[1]-a[1]});
-  while(pos.length&&neg.length){var a=Math.min(pos[0][1],neg[0][1]);out.push({from:neg[0][0],to:pos[0][0],amt:a});pos[0][1]-=a;neg[0][1]-=a;if(!pos[0][1])pos.shift();if(!neg[0][1])neg.shift()}return out}
-function sxPer(){if(SX.m<0)return {from:'',to:'',lb:'전체 기간'};var y=SX.y,m=SX.m;return {from:y+'-'+(m?String(m).padStart(2,'0'):'01')+'-01',to:y+'-'+(m?String(m).padStart(2,'0'):'12')+'-31',lb:y+'년'+(m?' '+m+'월':'')}}
-function sxPaySheet(mv){var L=lwIds(),fr=h('select',{'aria-label':'보낸 사람'}),to=h('select',{'aria-label':'받은 사람'}),amt=moneyIn(mv?mv.amt:null,{'aria-label':'금액(원)'}),dt=h('input',{type:'date','aria-label':'날짜'}),mm=h('input',{type:'text',maxlength:'80','aria-label':'메모',placeholder:'예) 10월분 정산'});
-  L.forEach(function(u){fr.appendChild(h('option',{value:u,text:nameOf(u)}));to.appendChild(h('option',{value:u,text:nameOf(u)}))});if(mv){fr.value=mv.from;to.value=mv.to}else if(L.length>1){to.value=L[1]}dt.value=today();
-  wsSheet('정산 송금 기록',[h('div',{class:'ws-row2'},wsLab('보낸 사람',fr),wsLab('받은 사람',to)),h('div',{class:'ws-row2'},wsLab('금액(원)',amt),wsLab('보낸 날',dt)),wsLab('메모',mm),h('div',{class:'ws-note',style:'display:block',text:'실제로 보낸 다음에 적어 주세요. 정산할 금액에서 그만큼 빠집니다. 장부에 그 송금이 들어오면 분류를 「정산 송금」으로 두면 수입·지출에서 빠집니다.'})],'기록',function(){
-    var a=numOf(amt.value);if(fr.value===to.value)return '보낸 사람과 받은 사람이 같습니다.';if(!a)return '금액을 적어 주세요.';if(!dt.value)return '날짜를 고르세요.';
-    C.db.collection('finshare').doc('p'+Date.now().toString(36)).set({k:'pay',from:fr.value,to:to.value,amt:a,date:dt.value,memo:mm.value.trim(),at:Date.now(),by:ME||null,del:false}).then(function(){wsToast('정산 송금을 기록했습니다.')}).catch(fail)})}
-function sxExpSheet(){var L=DEV?lwIds():[ME],who=h('select',{'aria-label':'낸 법무사'}),amt=moneyIn(null,{'aria-label':'금액(원)'}),dt=h('input',{type:'date','aria-label':'날짜'}),ct=h('select',{'aria-label':'분류'}),ds=h('input',{type:'text',maxlength:'60','aria-label':'내용',placeholder:'예) 10월 사무실 임대료'});
-  L.forEach(function(u){who.appendChild(h('option',{value:u,text:nameOf(u)}))});LG_OUT.filter(function(x){return LG_SKIP.indexOf(x)<0}).forEach(function(x){ct.appendChild(h('option',{text:x}))});ct.value='임대료';dt.value=today();
-  wsSheet('공동경비 직접 넣기',[h('div',{class:'ws-row2'},wsLab('낸 법무사',who),wsLab('날짜',dt)),h('div',{class:'ws-row2'},wsLab('금액(원)',amt),wsLab('분류',ct)),wsLab('내용',ds),h('div',{class:'ws-note',style:'display:block',text:'장부에 있는 지출은 장부에서 「공동」 칸을 체크하면 여기 저절로 들어옵니다. 장부에 없는 것만 여기서 넣으세요.'})],'넣기',function(){
-    var a=numOf(amt.value);if(!a)return '금액을 적어 주세요.';if(!ds.value.trim())return '내용을 적어 주세요.';
-    C.db.collection('finshare').doc('x'+Date.now().toString(36)).set({k:'exp',uid:who.value,date:dt.value||today(),amt:a,cat:ct.value,desc:ds.value.trim(),tx:null,at:Date.now(),by:ME||null,del:false}).then(function(){wsToast('공동경비를 넣었습니다.')}).catch(fail)})}
-function sxRatioSheet(){var L=lwIds(),r=sxRatio(),ins={};if(L.length<2){wsToast('법무사가 두 명 이상이어야 나눌 수 있습니다.');return}
-  var box=h('div',{class:'fsx-ratio'});L.forEach(function(u,i){var inp=h('input',{type:'number',min:'0',max:'100',step:'1','aria-label':nameOf(u)+' 비율(%)','data-sxr':u});inp.value=String(r[u]||0);inp.addEventListener('input',function(){if(L.length===2){ins[L[1-i]].value=String(100-Math.max(0,Math.min(100,parseInt(inp.value,10)||0)))}});ins[u]=inp;box.appendChild(h('label',null,h('span',{text:nameOf(u)}),inp,'%'))});
-  wsSheet('공동경비 분담 비율',[box,h('div',{class:'ws-note',style:'display:block',text:'임대료·관리비처럼 함께 쓰는 비용을 이 비율로 나눕니다. 바꾸면 지난 공동경비에도 같은 비율이 적용됩니다.'})],'저장',function(){var o={},t=0;L.forEach(function(u){var n=Math.max(0,Math.min(100,parseInt(ins[u].value,10)||0));o[u]=n;t+=n});if(t!==100)return '합이 100이 되게 적어 주세요(지금 '+t+').';
-    C.db.collection('finshare').doc('cfg').set({ratio:o,at:Date.now(),by:ME||null}).then(function(){wsToast('분담 비율을 저장했습니다.')}).catch(fail)})}
-function sxRender(force){var box=$('#sxBox');if(!box||!SX.on)return;if(!force&&lgBusy(box))return;box.hidden=false;box.textContent='';sxSub();
-  if(!canLedger()){box.appendChild(h('div',{class:'note',text:'법무사와 대표만 볼 수 있습니다.'}));return}var L=lwIds();
-  if(L.length<2)box.appendChild(h('div',{class:'note',text:'법무사가 두 명 이상 등록되어야 정산할 금액이 생깁니다. 직원 관리에서 계급을 「법무사」·「대표 법무사」로 정해 주세요.'}));
-  if(!SX.ready){box.appendChild(h('p',{class:'sub',text:'불러오는 중…'}));return}
-  var all=sxBal('',''),mv=sxMoves(all.bal);
-  var res=h('section',{class:'card sx-res',id:'sxRes'},h('div',{class:'s4-hd'},h('h4',{text:'지금까지 정산할 금액'}),h('span',{class:'sub',text:'공동경비 + 업무 몫 − 정산 송금 · 전체 기간'}),h('span',{class:'s4-sp'}),h('button',{class:'btn btn--sm btn--line',type:'button',id:'sxPayAdd',text:'정산 송금 기록',onclick:function(){sxPaySheet(mv[0]||null)}})));
-  if(mv.length)mv.forEach(function(m){res.appendChild(h('p',{class:'sx-mv'},h('b',{text:nameOf(m.from)}),' → ',h('b',{text:nameOf(m.to)}),h('strong',{text:wonFull(m.amt)})))});else res.appendChild(h('p',{class:'sx-mv sx-mv--0',text:'정산할 금액이 없습니다.'}));
-  box.appendChild(res);
-  /* 기간 */
-  var ys=h('select',{class:'inp',id:'sxY','aria-label':'연도'}),cy=new Date().getFullYear();for(var y=cy;y>=cy-4;y--)ys.appendChild(h('option',{value:String(y),text:y+'년'}));ys.value=String(SX.y);
-  var ms=h('select',{class:'inp',id:'sxM','aria-label':'기간'});ms.appendChild(h('option',{value:'-1',text:'전체 기간'}));ms.appendChild(h('option',{value:'0',text:'1년 전체'}));for(var i=1;i<=12;i++)ms.appendChild(h('option',{value:String(i),text:i+'월'}));ms.value=String(SX.m);
-  ys.addEventListener('change',function(){SX.y=+ys.value;if(SX.m<0)SX.m=0;sxRender(true)});ms.addEventListener('change',function(){SX.m=+ms.value;sxRender(true)});ys.disabled=SX.m<0;
-  var P=sxPer(),B=sxBal(P.from,P.to);box.appendChild(h('div',{class:'lg-top sx-top'},h('h3',{class:'lg-who',text:'기간별 내역'}),h('div',{class:'lg-per'},ms,ys)));
-  /* 공동경비 */
-  var rtxt=Object.keys(B.ratio).map(function(u){return nameOf(u)+' '+B.ratio[u]+'%'}).join(' · '),ex=h('section',{class:'card lg-card',id:'sxExp'},h('div',{class:'s4-hd'},h('h4',{text:'공동경비 '+wonFull(B.tot)}),h('span',{class:'sub',text:'분담 '+(rtxt||'—')}),h('span',{class:'s4-sp'}),
-    OWNER||DEV?h('button',{class:'btn btn--sm btn--line',type:'button',id:'sxRatioBtn',text:'비율 바꾸기',onclick:sxRatioSheet}):null,isLw(ME)||DEV?h('button',{class:'btn btn--sm btn--line',type:'button',id:'sxExpAdd',text:'+ 직접 넣기',onclick:sxExpSheet}):null));
-  var et=h('tbody');Object.keys(B.paid).forEach(function(u){var d=B.paid[u]-B.burden[u];et.appendChild(h('tr',{'data-sxu':u},h('td',{text:nameOf(u)}),h('td',{class:'num',text:wonFull(B.paid[u])}),h('td',{class:'num',text:wonFull(B.burden[u])}),h('td',{class:'num'+(d<0?' is-bad':''),text:(d>0?'+':'')+wonFull(d)})))});
-  ex.appendChild(h('table',{class:'tbl sx-t'},h('thead',null,h('tr',null,h('th',{text:'법무사'}),h('th',{class:'num',text:'낸 금액'}),h('th',{class:'num',text:'부담할 금액'}),h('th',{class:'num',text:'차이'}))),et));
-  var el=sxDocs('exp',P.from,P.to).sort(function(a,b){return b.date.localeCompare(a.date)}),eu=h('ul',{class:'sx-list'});
-  el.slice(0,40).forEach(function(e){eu.appendChild(h('li',null,h('span',{class:'sub',text:d8(e.date).slice(2)}),h('span',{text:nameOf(e.uid)+' · '+(e.cat||'')+(e.desc?' · '+e.desc:'')}),h('b',{text:wonFull(e.amt)}),!e.tx&&(e.by===ME||OWNER||DEV)?delBtn('빼기',function(){C.db.collection('finshare').doc(e.id).update({del:true}).catch(fail)},'한 번 더'):h('span',{class:'sub',text:e.tx?'장부':''})))});
-  if(!el.length)eu.appendChild(h('li',{class:'sub',text:'이 기간 공동경비가 없습니다. 장부의 지출 줄에서 「공동」을 체크하거나 「+ 직접 넣기」로 넣으세요.'}));ex.appendChild(eu);box.appendChild(ex);
-  /* 업무 몫 */
-  var ct=h('tbody'),tot={};B.cases.sort(function(a,b){return String(a.c.client||'').localeCompare(String(b.c.client||''),'ko')}).forEach(function(x){var R=x.R,v=fsCur(fsOf(x.c));Object.keys(R.owe).forEach(function(u){var p=R.ppl[u];tot[R.lead+'>'+u]=(tot[R.lead+'>'+u]||0)+R.owe[u];
-      ct.appendChild(h('tr',{'data-sxc':x.c.id},h('td',null,h('button',{class:'lg-case',type:'button',text:(x.c.client||'')+' · '+(x.c.title||''),onclick:function(){openCase(x.c.id,'info')}})),h('td',{text:nameOf(R.lead)}),h('td',{class:'sub',text:fsModeTxt(v,R.lead)}),h('td',{class:'num',text:wonFull(R.got)}),
-        h('td',{text:nameOf(u)}),h('td',{class:'num',text:p.fee?wonFull(p.fee):'—'}),h('td',{class:'num',text:p.cost?wonFull(p.cost):'—'}),h('td',{class:'num sx-owe',text:wonFull(R.owe[u])})))})});
-  var cw=h('section',{class:'card lg-card',id:'sxCase'},h('div',{class:'s4-hd'},h('h4',{text:'업무 몫 (수임 법무사가 넘겨줄 금액)'}),h('span',{class:'sub',text:Object.keys(tot).map(function(k){var p=k.split('>');return nameOf(p[0])+' → '+nameOf(p[1])+' '+wonFull(tot[k])}).join(' · ')||'없음'})));
-  if(ct.children.length)cw.appendChild(h('div',{class:'tblwrap'},h('table',{class:'tbl sx-t'},h('thead',null,h('tr',null,h('th',{text:'업무'}),h('th',{text:'수임'}),h('th',{text:'나누기'}),h('th',{class:'num',text:'받은 보수(공급가)'}),h('th',{text:'몫 받을 사람'}),h('th',{class:'num',text:'보수 몫'}),h('th',{class:'num',text:'대신 낸 실비'}),h('th',{class:'num',text:'넘겨줄 금액'}))),ct)));
-  else cw.appendChild(h('p',{class:'sub',text:'이 기간에 다른 법무사 몫이 생긴 업무가 없습니다. 업무 창 「기본 정보」의 「수임 법무사 · 비용 나누기」에서 나누기를 정하면 여기에 모입니다.'}));box.appendChild(cw);
-  /* 정산 송금 기록 */
-  var pl=sxDocs('pay',P.from,P.to).sort(function(a,b){return b.date.localeCompare(a.date)}),pu=h('ul',{class:'sx-list'});
-  pl.forEach(function(p){pu.appendChild(h('li',null,h('span',{class:'sub',text:d8(p.date).slice(2)}),h('span',{text:nameOf(p.from)+' → '+nameOf(p.to)+(p.memo?' · '+p.memo:'')}),h('b',{text:wonFull(p.amt)}),p.by===ME||OWNER||DEV?delBtn('빼기',function(){C.db.collection('finshare').doc(p.id).update({del:true}).catch(fail)},'한 번 더'):null))});
-  if(!pl.length)pu.appendChild(h('li',{class:'sub',text:'이 기간에 기록한 정산 송금이 없습니다.'}));box.appendChild(h('section',{class:'card lg-card',id:'sxPays'},h('div',{class:'s4-hd'},h('h4',{text:'정산 송금 기록'})),pu))}
-/* 할부 관리: 수임 법무사로 거르기 */
-function insLwSel(){var L=lwIds();if(!L.length)return null;var s=h('select',{class:'inp',id:'insLw','aria-label':'수임 법무사로 거르기'});s.appendChild(h('option',{value:'',text:'모든 수임 법무사'}));L.forEach(function(u){s.appendChild(h('option',{value:u,text:'수임 '+nameOf(u)}))});s.appendChild(h('option',{value:'-',text:'수임 법무사 미정'}));
-  s.value=INS.lw||'';s.addEventListener('change',function(){INS.lw=s.value;INS.open=null;renderInst(true)});return s}
-function insLwOk(x){var ld=x&&x.c&&x.c.fs&&x.c.fs.lead||'';return !INS.lw||(INS.lw==='-'?!ld:ld===INS.lw)}
-function expView(t){if(t==='dk'&&!DEV)t='fin';if(t==='bank'&&!canBank())t='fin';if(t==='inst'&&!canInst())t='fin';if((t==='lg'||t==='sx')&&!canLedger())t='fin';DK.on=t==='dk';BK.on=t==='bank';INS.on=t==='inst';LG.on=t==='lg';SX.on=t==='sx';var tb=$('#tab-exp');tb.classList.toggle('exp--dk',DK.on);tb.classList.toggle('exp--bk',BK.on);tb.classList.toggle('exp--in',INS.on);tb.classList.toggle('exp--lg',LG.on);tb.classList.toggle('exp--sx',SX.on);
-  var sw=$('#expSwitch');if(sw)dTabSel(sw,t);$('#exH2').textContent=DK.on?'전자사건부':BK.on?'입금 대기함':INS.on?'할부 관리':LG.on?'법무사 장부':SX.on?'정산':(DEV?'수입·지출':'비용 올리기');if(LG.on)lgRender(true);if(SX.on)sxRender(true);if(DK.on)renderDocket(true);if(BK.on)renderBank(true);if(INS.on){INS.open=null;renderInst(true);insDunRun()}}
+  btn.disabled=true;try{await C.downloads.save({filename:'사무소_장부_'+P.lb.replace(/\s/g,'')+'.xlsx',data:xlsxBlob([{name:'거래',rows:s1},{name:'월별',rows:s2},{name:'분류별',rows:s3}])})}catch(e){if(!e||e.code!=='declined')wsToast('파일을 내려받지 못했습니다.')}btn.disabled=false}
+/* ── 예전 법무사별 장부 → 사무소 장부로 한 번 옮겨 적기(v217). 읽을 수 있는 사람이 옮긴다: 대표 개발자는 모든 법무사 것, 법무사는 자기 것. 옮긴 표시는 finbook/main.mig[법무사]. 예전 자료(staffreq/<법무사>/…, finshare)는 지우지 않는다 ── */
+var LGM={busy:false,msg:'',bad:false,t:null,tried:{}};
+function lgMigSrc(){var m=obj(LG.meta&&LG.meta.mig),L=lwIds();return {todo:(DEV?L:L.filter(function(u){return u===ME})).filter(function(u){return !m[u]&&!LGM.tried[u]}),left:L.filter(function(u){return !m[u]})}}
+function lgMigSoon(){clearTimeout(LGM.t);LGM.t=setTimeout(function(){lgMig().catch(function(){})},400)}
+function lgMigNote(){if(LGM.msg)return h('div',{class:'note'+(LGM.bad?' note--bad':''),id:'lgMigNt',role:'status',text:LGM.msg});var s=LG.metaOk?lgMigSrc():{left:[]};
+  if(s.left.length&&!LGM.busy)return h('div',{class:'note',id:'lgMigNt',role:'status',text:s.left.map(function(u){return nameOf(u)}).join(' · ')+' 법무사의 예전 장부는 아직 옮기지 않았습니다. 본인이나 대표 개발자가 이 장부를 한 번 열면 자동으로 옮겨집니다.'});return null}
+async function lgMig(){if(LGM.busy||!LG.on||!LG.metaOk||!canLedger()||!C||!C.db)return;lbMig().catch(function(){});var src=lgMigSrc().todo;if(!src.length)return;LGM.busy=true;LGM.bad=false;
+  try{var fsh=null;
+    for(var i=0;i<src.length;i++){var uid=src[i],nm=nameOf(uid),old=C.db.collection('staffreq').doc(uid);LGM.tried[uid]=1;LGM.msg=nm+' 법무사의 예전 장부를 사무소 장부로 옮기는 중…';lgRender();
+      var cs=await old.collection('fincfg').doc('main').get(),cfg=cs.exists?cs.data():{},ts=rows(await old.collection('fintx').get());
+      /* 현금 시재를 따로 적어 둔 장부는 그 법무사 이름의 현금 시재로(잔액이 섞이지 않게), 아니면 사무소 현금 시재 하나로 */
+      var am=obj(cfg.acct),u={acct:{},rules:{}},cashId=am.cash&&typeof am.cash==='object'&&!am.cash.del?'cash_'+uid:'cash';
+      Object.keys(am).forEach(function(id){var a=am[id];if(!a||typeof a!=='object')return;var al=String(a.alias||(a.cash?'현금 시재':a.bank||'계좌'));u.acct[id==='cash'?cashId:id]=Object.assign({},a,{alias:al.indexOf(nm)>=0?al:al+' · '+nm,from:uid})});
+      var rm=obj(cfg.rules);Object.keys(rm).forEach(function(id){var r=rm[id];if(r&&typeof r==='object')u.rules[id]=Object.assign({},r,r.cat==='정산 송금'?{cat:'계좌간 이체'}:{})});
+      var docs=ts.map(function(t){var d=Object.assign({},t,{from:uid,acct:t.acct==='cash'?cashId:t.acct});delete d.id;if(d.cat==='정산 송금')d.cat='계좌간 이체';return [t.id,d]});
+      /* 정산에 직접 넣었던 공동경비(장부에는 없던 지출)도 지출 한 줄로 */
+      if(fsh===null){try{fsh=rows(await C.db.collection('finshare').get())}catch(e){fsh=[]}}
+      fsh.forEach(function(x){if(x&&x.k==='exp'&&!x.tx&&!x.del&&x.uid===uid&&n0(x.amt)>0&&/^\d{4}-\d{2}-\d{2}$/.test(x.date||''))docs.push(['s_'+x.id,{acct:'',date:x.date,time:'',desc:String(x.desc||'공동경비').slice(0,60),memo:'예전 정산에 직접 넣은 공동경비',inA:0,outA:n0(x.amt),bal:null,cat:LG_OUT.indexOf(x.cat)>=0?x.cat:'기타지출',caseId:null,src:'hand',from:uid,at:x.at||Date.now(),by:x.by||null}])});
+      var col=lgRef().collection('fintx');
+      for(var k=0;k<docs.length;k+=20){await Promise.all(docs.slice(k,k+20).map(function(x){return col.doc(x[0]).set(x[1])}));LGM.msg=nm+' 법무사의 예전 장부를 옮기는 중… '+Math.min(docs.length,k+20)+'/'+docs.length;var nt=$('#lgMigNt');if(nt)nt.textContent=LGM.msg}
+      if(Object.keys(u.acct).length||Object.keys(u.rules).length)await lgCfgW(u);
+      var mk={mig:{}};mk.mig[uid]={at:Date.now(),by:ME||null,n:docs.length};var ref=lgRef(),sn=await ref.get();await (sn.exists?ref.update(mk):ref.set(mk))}
+    LGM.msg=''}catch(e){LGM.msg='예전 장부를 옮기다 멈췄습니다. 장부를 다시 열면 이어서 옮깁니다.';LGM.bad=true}
+  LGM.busy=false;lgRender()}
+function expView(t){if(t==='dk'&&!DEV)t='fin';if(t==='bank'&&!canBank())t='fin';if(t==='inst'&&!canInst())t='fin';if(t==='sx')t='lg';if(t==='lg'&&!canLedger())t='fin';DK.on=t==='dk';BK.on=t==='bank';INS.on=t==='inst';LG.on=t==='lg';var tb=$('#tab-exp');tb.classList.toggle('exp--dk',DK.on);tb.classList.toggle('exp--bk',BK.on);tb.classList.toggle('exp--in',INS.on);tb.classList.toggle('exp--lg',LG.on);
+  var sw=$('#expSwitch');if(sw)dTabSel(sw,t);$('#exH2').textContent=DK.on?'전자사건부':BK.on?'입금 대기함':INS.on?'할부 관리':LG.on?'사무소 장부':(DEV?'수입·지출':'비용 올리기');if(LG.on)lgRender(true);if(DK.on)renderDocket(true);if(BK.on)renderBank(true);if(INS.on){INS.open=null;renderInst(true);insDunRun()}}
 /* ── 글자·숫자·날짜 ── */
 function bkHash(s){var x=0x811c9dc5;for(var i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)>>>0}return x.toString(36)}
 function bkNum(v){if(typeof v==='number')return isFinite(v)?Math.round(v):0;var s=String(v==null?'':v).replace(/[,\s원₩]/g,'');if(!/^-?\d+(\.\d+)?$/.test(s))return 0;return Math.round(+s)}
