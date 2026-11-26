@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 임시 아이콘: 검은 바탕 위 살구색 C. 사무소 로고(img/mark.webp)로 바꿀 것 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#F4BE9A"
+        android:strokeWidth="7"
+        android:strokeLineCap="round"
+        android:pathData="M66,40 A18,18 0 1,0 66,68" />
+</vector>

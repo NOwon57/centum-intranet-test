@@ -1,0 +1,12 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+# Firebase 설정 파일과 서명 키는 저장소에 올리지 않는다
+app/google-services.json
+*.jks
+*.keystore

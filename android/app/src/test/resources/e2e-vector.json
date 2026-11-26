@@ -1,0 +1,113 @@
+{
+  "A": {
+    "uid": "aaaaaaaa-0000-4000-8000-000000000001",
+    "priv": {
+      "key_ops": [
+        "deriveKey"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "66uXYISJi8KKySbRwVnCHWOLL6e5TA1a9YsPJ-TPDgo",
+      "y": "D9sBmCRrkZ28_OqNftrbw0IpoHeVh9Fgdfc-1Kke3f4",
+      "crv": "P-256",
+      "d": "nH3YrI2xe1kaFkqOS4_HWLUSbG2HZzylPohcEUhcvnQ"
+    },
+    "pub": {
+      "key_ops": [],
+      "ext": true,
+      "kty": "EC",
+      "x": "66uXYISJi8KKySbRwVnCHWOLL6e5TA1a9YsPJ-TPDgo",
+      "y": "D9sBmCRrkZ28_OqNftrbw0IpoHeVh9Fgdfc-1Kke3f4",
+      "crv": "P-256"
+    },
+    "spriv": {
+      "key_ops": [
+        "sign"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "YTuRgtaKWNoqWCBFoHFxmoIHRkvnYXXMcXYiIJinc3o",
+      "y": "IB1RAVEO7JSCK8l3peV94U4OieBpt0fCle2ql7SWFLs",
+      "crv": "P-256",
+      "d": "cAVFjLz-9HW4uGxC1GWmOh6g7a1ZmjZ4B-J8cBBFpWY"
+    },
+    "spub": {
+      "key_ops": [
+        "verify"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "YTuRgtaKWNoqWCBFoHFxmoIHRkvnYXXMcXYiIJinc3o",
+      "y": "IB1RAVEO7JSCK8l3peV94U4OieBpt0fCle2ql7SWFLs",
+      "crv": "P-256"
+    }
+  },
+  "B": {
+    "uid": "bbbbbbbb-0000-4000-8000-000000000002",
+    "priv": {
+      "key_ops": [
+        "deriveKey"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "dky7H6g4VTbkKqiY871fVHCaK5PtTpFN8hAG8uC1IKQ",
+      "y": "_S5X_h2PLuTtQaPI7PIy8HfsPtDpjoS-UCrkph_pbAk",
+      "crv": "P-256",
+      "d": "pMSu3Zbo075wZwC3XgJRButyGJ5JLXwOsOVwzPr-SIQ"
+    },
+    "pub": {
+      "key_ops": [],
+      "ext": true,
+      "kty": "EC",
+      "x": "dky7H6g4VTbkKqiY871fVHCaK5PtTpFN8hAG8uC1IKQ",
+      "y": "_S5X_h2PLuTtQaPI7PIy8HfsPtDpjoS-UCrkph_pbAk",
+      "crv": "P-256"
+    },
+    "spriv": {
+      "key_ops": [
+        "sign"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "JwdEduU2Ei2CBA_4sujeiOaEr3i1PJMXy_t37FKOIZU",
+      "y": "zKucP_N8NkAq0vIAzvhfiQlHCS890MZ5w_4kz4ZyH34",
+      "crv": "P-256",
+      "d": "BONBkojjbGpO9c3QwqFMC2MeihCTKL_EgGKiwPCIX-k"
+    },
+    "spub": {
+      "key_ops": [
+        "verify"
+      ],
+      "ext": true,
+      "kty": "EC",
+      "x": "JwdEduU2Ei2CBA_4sujeiOaEr3i1PJMXy_t37FKOIZU",
+      "y": "zKucP_N8NkAq0vIAzvhfiQlHCS890MZ5w_4kz4ZyH34",
+      "crv": "P-256"
+    }
+  },
+  "dm": {
+    "cid": "aaaaaaaa-0000-4000-8000-000000000001:bbbbbbbb-0000-4000-8000-000000000002",
+    "m": {
+      "from": "aaaaaaaa-0000-4000-8000-000000000001",
+      "at": 1764100000123,
+      "iv": "1sD++iaCMuQTCJWN",
+      "ct": "6AxSP+TIqAoX17K4uEffNxADAI83u/zrdiwuUKVIykHq1g7UMGaAM+razW2CYEZtgVGBlHZNvoThnntXrKPYEbGvmX6t44zLujSzfGk/I/cAtT4yR2MOkfknsXGKKZdep3y2OO1ciT2Tly/5SA==",
+      "sg": "3DvSU0s9xA5/ufBIvjPHdMkCCNMKH9emvH40aBM/60m57EUDwmDlHAYDhfUxYAATgRoWaB4orAAN5xLKQ5j8uA=="
+    }
+  },
+  "room": {
+    "cid": "aaaaaaaa-0000-4000-8000-000000000001:roomid0000000000001",
+    "wrapped": {
+      "iv": "0LzIO8aQBWwtEF32",
+      "ct": "MW4lOKxkNZFtZ0P/J/cCL8nl1qDAZXpcf+uy3sepcJe5dHsmYz9CvR3Pdf4z8U0n"
+    },
+    "m": {
+      "from": "aaaaaaaa-0000-4000-8000-000000000001",
+      "at": 1764100000456,
+      "kv": 1,
+      "iv": "851y+CYTr2Y9AHJz",
+      "ct": "MRSpADcylfDd7/Jl/NIRIvVw1nUnp2CTLKBdChBFlotP6XTLXt4muxoRSTsyAgfAid0Sxt4lx4ZGSPqID8OP+dWoRFDBwD1QuapcY0m5TtdYVdre8BuF6GBCv8P1F61C2UpmC6qd+TAWcTvdJirB0QRvB93630nQEiUADomdjpQJUGp3/7wilnWdkw==",
+      "sg": "rnLGcX/GhtI/UihljfMqGUa1nxsJOviEIEzzGOcuFRZI+yD4hQwN38Ueut3QERYMV7z1i47kAgjFPHDG1Xz4Qw=="
+    }
+  }
+}
