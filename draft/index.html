@@ -7592,8 +7592,7 @@ function mtDocHtml(m){var E=function(s){return String(s==null?'':s).replace(/[&<
   b+='<h2>안건과 내용</h2>'+(ag.length?ag.map(function(a,i){return '<h3>'+(i+1)+'. '+E(a.t)+(a.who&&S.staff[a.who]?' <small>(담당 '+E(nameOf(a.who))+')</small>':'')+'</h3><p>'+E(a.x||'(내용 없음)').replace(/\n/g,'<br>')+'</p>'}).join(''):'<p>(안건 없음)</p>');
   b+='<h2>결정 사항</h2><p>'+E(m.dec&&m.dec.x||'(없음)').replace(/\n/g,'<br>')+'</p>';
   b+='<h2>할 일</h2>'+(td.length?'<table class="t"><tr><th>할 일</th><th>담당</th><th>기한</th></tr>'+td.map(function(t){return '<tr><td>'+E(t.t)+'</td><td>'+E(S.staff[t.who]?nameOf(t.who):'')+'</td><td>'+E(t.due||'')+'</td></tr>'}).join('')+'</table>':'<p>(없음)</p>');
-  return '<html><head><meta charset="utf-8"><title>'+E(m.title)+'</title><style>body{font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;font-size:11pt;line-height:1.6;color:#111;margin:24px}h1{font-size:18pt;margin:0 0 4px}.o{color:#8a6a2a;font-size:10pt;letter-spacing:.1em;margin-bottom:14px}h2{font-size:13pt;border-bottom:1px solid #c9a264;padding-bottom:3px;margin-top:20px}h3{font-size:11.5pt;margin:12px 0 2px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:5px 8px;text-align:left;vertical-align:top}.i th{width:110px;background:#f6f1e7}.t th{background:#f6f1e7}</style></head><body><div class="o">센텀 법무사 사무소 · 회의록</div>'+b+'<a href="../" style="position:fixed;left:12px;top:84px;z-index:9999;background:#c9a264;color:#15120f;font:600 13px/1.2 sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">시안 v220 · 지금 사이트 보기 →</a>
-</body></html>'}
+  return '<html><head><meta charset="utf-8"><title>'+E(m.title)+'</title><style>body{font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;font-size:11pt;line-height:1.6;color:#111;margin:24px}h1{font-size:18pt;margin:0 0 4px}.o{color:#8a6a2a;font-size:10pt;letter-spacing:.1em;margin-bottom:14px}h2{font-size:13pt;border-bottom:1px solid #c9a264;padding-bottom:3px;margin-top:20px}h3{font-size:11.5pt;margin:12px 0 2px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccc;padding:5px 8px;text-align:left;vertical-align:top}.i th{width:110px;background:#f6f1e7}.t th{background:#f6f1e7}</style></head><body><div class="o">센텀 법무사 사무소 · 회의록</div>'+b+'</body></html>'}
 function mtFile(m){return '회의록_'+m.date.replace(/-/g,'')+'_'+m.title.replace(/[\\/:*?"<>|\s]+/g,'_').slice(0,30)}
 function mtWord(m,btn){if(!C||!C.downloads){wsToast('이 화면에서는 내려받을 수 없습니다.');return}btn.disabled=true;
   C.downloads.save({filename:mtFile(m)+'.doc',data:new Blob(['﻿'+mtDocHtml(m)],{type:'application/msword'})}).catch(function(){}).then(function(){btn.disabled=false})}
@@ -15430,4 +15429,4 @@ if(takeLink())show('client');else if(takeGo())show('intra');else if(location.has
 </script>
 
 
-</body></html>
+<a href="../" style="position:fixed;left:12px;top:84px;z-index:9999;background:#c9a264;color:#15120f;font:600 13px/1.2 sans-serif;padding:7px 12px;border-radius:999px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)">시안 v220 · 지금 사이트 보기 →</a></body></html>
