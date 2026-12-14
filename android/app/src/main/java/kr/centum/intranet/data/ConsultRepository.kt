@@ -28,7 +28,19 @@ data class Consult(
     val group: ConsultGroup,
     val late: Boolean,
     val sheet: JsonObject?,
+    val email: String = "",
+    /** 어떻게 알고 왔는지(웹 REF) 또는 「직원이 직접 추가」 */
+    val via: String = "",
+    /** 연락 희망(웹 DPREF_N + 시간): 「평일 오후 2시」처럼 */
+    val pref: String = "",
 )
+
+/** 웹 REF: 상담 신청서의 「어떻게 알고 오셨나요」 */
+private val REF_LABEL = mapOf(
+    "naver" to "네이버", "youtube" to "유튜브", "insta" to "인스타그램", "threads" to "쓰레드",
+    "friend" to "지인 소개", "poster" to "포스터", "card" to "명함", "etc" to "기타",
+)
+private val DAY_PREF = mapOf("any" to "날짜 상관없음", "weekday" to "평일", "weekend" to "주말")
 
 /** 상담 기록지(sheet)의 채무·재산·소득 요약. 금액은 원 단위 정수. */
 data class SheetSummary(val debt: Long, val assets: Long, val monthlyIncome: Long, val available: Long, val months: Long?) {
@@ -81,6 +93,9 @@ class ConsultRepository(private val docs: DocStore) {
             group = group,
             late = group == ConsultGroup.NEW && at > 0 && now - at > 24 * 3600_000L, // 웹 csLateNew
             sheet = obj("sheet"),
+            email = str("email") ?: "",
+            via = if (str("source") == "staff") listOfNotNull("직원이 직접 추가", str("channel")).joinToString(" · ") else REF_LABEL[str("ref")] ?: "",
+            pref = listOfNotNull(str("date")?.replace('-', '.') ?: DAY_PREF[str("dayPref")], str("time")).filter { it.isNotBlank() }.joinToString(" "),
         )
     }
 }

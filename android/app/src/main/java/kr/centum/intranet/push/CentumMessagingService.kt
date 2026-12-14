@@ -1,5 +1,6 @@
 package kr.centum.intranet.push
 
+import android.net.Uri
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import kotlinx.coroutines.CoroutineScope
@@ -24,6 +25,14 @@ class CentumMessagingService : FirebaseMessagingService() {
     override fun onMessageReceived(msg: RemoteMessage) {
         val d = msg.data
         val kind = AlertKind.of(d["kind"])
+        // 대화 알림: 지금 보고 있는 대화이거나 알림을 끈 채널이면 띄우지 않는다
+        val route = d["route"].orEmpty()
+        if (route.startsWith("chat/")) {
+            val key = Uri.decode(route.removePrefix("chat/"))
+            val prefs = (application as CentumApp).graph.chatPrefs
+            if (key == prefs.openChat) return
+            if (key.startsWith("#") && key.substring(1) in prefs.muted.value) return
+        }
         Notifications.show(
             this,
             kind,

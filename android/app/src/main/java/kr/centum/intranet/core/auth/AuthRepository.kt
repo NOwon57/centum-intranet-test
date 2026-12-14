@@ -7,8 +7,7 @@ import io.github.jan.supabase.auth.status.SessionStatus
 import io.github.jan.supabase.postgrest.from
 import io.github.jan.supabase.postgrest.query.Columns
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.flow
 import kotlinx.serialization.Serializable
 import kr.centum.intranet.core.Server
 import kr.centum.intranet.core.data.DocStore
@@ -29,16 +28,29 @@ class AuthRepository(private val client: SupabaseClient, private val docs: DocSt
     @Serializable private data class Profile(val id: String, val name: String? = null, val login: String? = null)
     @Serializable private data class Owner(val user_id: String)
 
-    /** 세션 상태가 바뀔 때마다 직원 승인 여부까지 확인해서 알려 준다 */
-    val state: Flow<AuthState> = client.auth.sessionStatus
-        .map { st ->
-            when (st) {
-                is SessionStatus.Initializing -> AuthState.Loading
-                is SessionStatus.NotAuthenticated, is SessionStatus.RefreshFailure -> AuthState.SignedOut
-                is SessionStatus.Authenticated -> resolve(st.session.user?.id)
+    /**
+     * 세션 상태가 바뀔 때마다 직원 승인 여부까지 확인해서 알려 준다.
+     * 앱이 뒤로 갔다가 다시 앞으로 오면(파일 고르기·PDF 보기에서 돌아올 때 등) 라이브러리가 세션을 다시 읽으며
+     * 「확인 중」을 거쳐 같은 로그인을 다시 알린다. 그때마다 Loading으로 바꾸면 화면 전체가 새로 그려져
+     * 보던 대화가 닫히고 고른 파일이 사라진다. 그래서 이미 로그인한 같은 사람이면 화면 상태를 그대로 둔다.
+     */
+    val state: Flow<AuthState> = flow {
+        var last: AuthState = AuthState.Loading
+        client.auth.sessionStatus.collect { st ->
+            val l = last
+            val next = when (st) {
+                is SessionStatus.Initializing -> l // 다시 읽는 중: 지금 화면 유지(처음이면 Loading 그대로)
+                is SessionStatus.NotAuthenticated -> AuthState.SignedOut
+                // 세션 갱신이 네트워크 문제로 실패: 세션은 남아 있고 라이브러리가 다시 시도한다. 처음 켤 때만 로그인 화면으로.
+                is SessionStatus.RefreshFailure -> if (l is AuthState.Loading) AuthState.SignedOut else l
+                is SessionStatus.Authenticated -> {
+                    val uid = st.session.user?.id
+                    if (l is AuthState.SignedIn && l.me.uid == uid) l else resolve(uid) // 승인 대기 중이면 다시 확인한다
+                }
             }
+            if (next != l) { last = next; emit(next) }
         }
-        .distinctUntilChanged()
+    }
 
     private suspend fun resolve(uid: String?): AuthState {
         if (uid == null) return AuthState.SignedOut

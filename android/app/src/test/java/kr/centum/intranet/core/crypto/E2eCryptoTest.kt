@@ -59,4 +59,34 @@ class E2eCryptoTest {
         java.io.File("build").mkdirs()
         java.io.File("build/e2e-app-message.json").writeText(m.toString())
     }
+
+    @Test fun `keys made by the app work with keys made in the browser`() {
+        val doc = E2eCrypto.fillKeyDoc(JsonObject(emptyMap()), now = 1L)
+        // WebCrypto exportKey('jwk') 모양: 개인 키에 d, 32바이트 좌표(base64url 43자)
+        assertEquals(43, doc.obj("priv")!!.str("d")!!.length)
+        assertEquals(43, doc.obj("pub")!!.str("x")!!.length)
+        assertEquals(null, doc.obj("pub")!!.str("d"))
+        val mine = E2eCrypto.pairKey(E2eCrypto.privateKeyFromJwk(doc.obj("priv")!!), E2eCrypto.publicKeyFromJwk(a.obj("pub")!!))
+        val theirs = E2eCrypto.pairKey(E2eCrypto.privateKeyFromJwk(a.obj("priv")!!), E2eCrypto.publicKeyFromJwk(E2eCrypto.pubJwk(doc.obj("pub")!!)))
+        val m = E2eCrypto.seal(mine, E2eCrypto.privateKeyFromJwk(doc.obj("spriv")!!), "newuser", "dm", "a:newuser", buildJsonObject { put("t", "새 키") })
+        assertEquals("새 키", E2eCrypto.open(theirs, E2eCrypto.publicKeyFromJwk(doc.obj("spub")!!), "dm", "a:newuser", m).text)
+    }
+
+    @Test fun `a key document that already has keys is never changed`() {
+        val keep = E2eCrypto.fillKeyDoc(JsonObject(emptyMap()), now = 1L)
+        assertEquals(keep, E2eCrypto.fillKeyDoc(keep, now = 2L))
+    }
+
+    @Test fun `reactions are signed as dmrx and cannot pass as messages`() {
+        val kb = E2eCrypto.pairKey(E2eCrypto.privateKeyFromJwk(b.obj("priv")!!), E2eCrypto.publicKeyFromJwk(a.obj("pub")!!))
+        val ka = E2eCrypto.pairKey(E2eCrypto.privateKeyFromJwk(a.obj("priv")!!), E2eCrypto.publicKeyFromJwk(b.obj("pub")!!))
+        val cid = v.obj("dm")!!.str("cid")!!
+        val rx = E2eCrypto.seal(kb, E2eCrypto.privateKeyFromJwk(b.obj("spriv")!!), b.str("uid")!!, "dmrx", cid,
+            buildJsonObject { put("x", "👍"); put("m", "msg1") })
+        val o = E2eCrypto.openRx(ka, E2eCrypto.publicKeyFromJwk(b.obj("spub")!!), "dm", cid, rx)
+        assertEquals("👍", o.str("x")); assertEquals("msg1", o.str("m"))
+        assertThrows(E2eCrypto.BadMessage::class.java) {
+            E2eCrypto.open(ka, E2eCrypto.publicKeyFromJwk(b.obj("spub")!!), "dm", cid, rx)
+        }
+    }
 }
