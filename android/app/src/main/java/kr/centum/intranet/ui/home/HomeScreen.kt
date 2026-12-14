@@ -31,7 +31,7 @@ import kr.centum.intranet.ui.theme.Centum
 fun HomeScreen(vm: OfficeViewModel, me: Me, go: (String) -> Unit) {
     val consults by vm.consults.collectAsStateWithLifecycle()
     val tasks by vm.tasks.collectAsStateWithLifecycle()
-    val convs by vm.conversations.collectAsStateWithLifecycle()
+    val chats by vm.chats.collectAsStateWithLifecycle()
     val today = LocalDate.now().toString()
 
     val newC = consults.filter { it.group == ConsultGroup.NEW }
@@ -39,7 +39,7 @@ fun HomeScreen(vm: OfficeViewModel, me: Me, go: (String) -> Unit) {
     val myTurn = tasks.filter { it.myTurn(me.uid) }
     val dueSoon = myTurn.filter { it.due.isNotEmpty() && it.due <= LocalDate.now().plusDays(1).toString() }
     val approve = tasks.filter { it.toApprove(me.uid) }
-    val unread = convs.count { it.unread }
+    val unread = chats?.people?.count { it.unread } ?: 0
 
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("${me.name}님, 오늘 챙길 일", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)

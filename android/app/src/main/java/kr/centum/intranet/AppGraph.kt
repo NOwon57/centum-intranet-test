@@ -16,6 +16,7 @@ import kr.centum.intranet.core.auth.AuthRepository
 import kr.centum.intranet.core.data.DocStore
 import kr.centum.intranet.data.ConsultRepository
 import kr.centum.intranet.data.MessengerRepository
+import kr.centum.intranet.data.StaffRepository
 import kr.centum.intranet.data.TaskRepository
 import kr.centum.intranet.push.PushTokens
 
@@ -37,4 +38,5 @@ class AppGraph(ctx: Context) {
     val consults = ConsultRepository(docs)
     val tasks = TaskRepository(docs)
     val messenger = MessengerRepository(docs)
+    val staff = StaffRepository(supabase, docs)
 }
