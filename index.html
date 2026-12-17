@@ -9195,7 +9195,7 @@ document.addEventListener('keydown',function(e){if($('#app').hidden)return;
 
 /* ── 의뢰인 업무 수정 기록과 복구: cases/<id>/edits/<자동 id> = {at,by,f(항목),from,to,kind:edit|restore} ── */
 var CI_F=[['kind','구분','sel'],['court','법원','text'],['no','사건번호','text'],['recv','접수일','date'],['officer','회생위원/관재인','text'],['prohib','금지명령','date'],['bankr','파산선고기일','date'],['defer','유예금 납부','date'],['comm','개시결정','date'],['appr','인가결정','date'],['memo','사건 메모','area']],CI_KINDS=['개인회생','개인파산','상속재산파산','기타'];
-var CE_F={st4:'진행 단계',step:'진행 단계',ciKind:'구분',ciCourt:'법원',ciNo:'사건번호',ciRecv:'접수일',ciOfficer:'회생위원/관재인',ciProhib:'금지명령',ciBankr:'파산선고기일',ciDefer:'유예금 납부',ciComm:'개시결정',ciAppr:'인가결정',ciMemo:'사건 메모',title:'업무명',type:'업무 유형',due:'기한',phone:'연락처',email:'이메일',owners:'담당자',stage:'진행 단계',f2:'수임료',feeAmount:'수임료',feeAccount:'입금 계좌',feePaid:'입금 확인',memo:'내부 메모',clientNote:'의뢰인 안내 문구',sheet:'상담 내용',call:'통화 기록',fs:'비용 나누기'},CE_FACT={f2:'를',memo:'를',sheet:'을',call:'을',fs:'를'};
+var CE_F={st4:'진행 단계',step:'진행 단계',ciKind:'구분',ciCourt:'법원',ciNo:'사건번호',ciRecv:'접수일',ciOfficer:'회생위원/관재인',ciProhib:'금지명령',ciBankr:'파산선고기일',ciDefer:'유예금 납부',ciComm:'개시결정',ciAppr:'인가결정',ciMemo:'사건 메모',title:'업무명',type:'업무 유형',due:'기한',phone:'연락처',email:'이메일',owners:'담당자',stage:'진행 단계',f2:'수임료',feeAmount:'수임료',feeAccount:'입금 계좌',feePaid:'입금 확인',memo:'내부 메모',clientNote:'의뢰인 안내 문구',sheet:'상담 내용',call:'통화 기록',fs:'비용 나누기',ds:'정리표 받음'},CE_FACT={f2:'를',memo:'를',sheet:'을',call:'을',fs:'를'};
 function ceCur(c,f){if(f==='st4')return st4Of(c);if(f==='step')return stepOf(c);if(/^ci[A-Z]/.test(f))return ciOf(c)[f.charAt(2).toLowerCase()+f.slice(3)]||'';var fe=feeOf(c.fee);return f==='owners'?{owners:caseOwners(c),ownerEtc:caseOwnerEtc(c),owner:c.owner||''}:f==='stage'?(c.stage|0):f==='feeAmount'?fe.amount:f==='feeAccount'?fe.account:f==='feePaid'?!!fe.paid:f==='type'?(c.type||CASE_TYPES[0]):(c[f]||'')}
 function ceText(f,v){if(f==='st4')return typeof v==='number'&&v>=1&&v<=4?v+' '+s4Name(v):'없음';if(f==='step')return typeof v==='number'?stepName(v):'없음';if(f==='owners')return (v&&v.owner)||'없음';if(f==='stage')return STAGES[Math.max(0,Math.min(3,v|0))];if(f==='feeAmount')return typeof v==='number'?wonFull(v):'없음';if(f==='feePaid')return v?'확인':'미확인';
   if(f==='due'||/^ci(Recv|Prohib|Bankr|Defer|Comm|Appr)$/.test(f))return v?String(v).replace(/-/g,'.'):'없음';return v?String(v):'없음'}
@@ -9209,9 +9209,9 @@ function drawCaseLog(){var box=$('#cdLog'),c=curCase();box.hidden=!D.logOpen;if(
   box.appendChild(h('h3',{text:'수정 기록'}));box.appendChild(h('p',{class:'sub',text:'누가 언제 무엇을 고쳤는지 최근 순으로 보여 줍니다. 「이전 값으로 복구」는 그 항목만 되돌리고, 복구한 것도 기록에 남습니다.'}));
   var ul=h('ul',{class:'celog'});
   (D.log||[]).forEach(function(e){if(!CE_F[e.f])return;var li=h('li',{'data-f':e.f}),memo=!!CE_FACT[e.f],cur=memo?null:ceCur(c,e.f),same=memo||ceSame(e.f,cur,e.from),moved=!memo&&!ceSame(e.f,cur,e.to);
-    li.appendChild(h('div',{class:'celog__t'},h('b',{text:CE_F[e.f]}),e.f==='f2'?h('span',{text:': '+String(e.to||'')}):memo?h('span',{text:CE_FACT[e.f]+' 고쳤습니다'}):h('span',{text:': '+ceText(e.f,e.from)+' → '+ceText(e.f,e.to)}),e.kind==='restore'?h('span',{class:'pill',style:'margin-left:6px',text:'복구'}):null));
+    li.appendChild(h('div',{class:'celog__t'},h('b',{text:CE_F[e.f]}),e.f==='f2'||e.f==='ds'?h('span',{text:': '+String(e.to||'')}):memo?h('span',{text:CE_FACT[e.f]+' 고쳤습니다'}):h('span',{text:': '+ceText(e.f,e.from)+' → '+ceText(e.f,e.to)}),e.kind==='restore'?h('span',{class:'pill',style:'margin-left:6px',text:'복구'}):null));
     li.appendChild(h('div',{class:'frow__meta',text:fmtDate(e.at||0)+' '+fmtTime(e.at||0)+' · '+(e.by&&S.staff[e.by]?nameOf(e.by):'직원')}));
-    if(!memo&&!same&&!(c.fee2&&/^fee/.test(e.f))){var arm=false,nt=h('div',{class:'frow__meta celog__n',hidden:true}),b=h('button',{class:'btn btn--sm btn--line',type:'button',text:'이전 값으로 복구',onclick:function(){
+    if(!memo&&!same&&e.f!=='ds'&&!(c.fee2&&/^fee/.test(e.f))){var arm=false,nt=h('div',{class:'frow__meta celog__n',hidden:true}),b=h('button',{class:'btn btn--sm btn--line',type:'button',text:'이전 값으로 복구',onclick:function(){
         if(!arm&&(moved||e.f==='feePaid')){arm=true;b.textContent='한 번 더 누르면 복구합니다';nt.hidden=false;nt.textContent=(moved?'그 뒤에 또 바뀌었습니다(현재: '+ceText(e.f,cur)+'). 복구하면 현재 값을 덮어씁니다. ':'')+(e.f==='feePaid'?'입금 확인을 되돌리면 수입·지출의 수입 내역도 함께 바뀝니다.':'');setTimeout(function(){arm=false;b.textContent='이전 값으로 복구'},6000);return}
         b.disabled=true;caseRestore(c,e).catch(function(){nt.hidden=false;nt.textContent='복구하지 못했습니다. 잠시 후 다시 시도해 주세요.';b.disabled=false})}});
       li.appendChild(h('div',{class:'celog__a'},b,nt))}
@@ -10323,6 +10323,7 @@ function drawCaseHead(){
   var rb=canEditCase(c);if(rb){var rbn=crRoomBtn(c);rbn.classList.add('sp');mv.appendChild(rbn)}else if(CR.pane===c.id)crPaneClose();
   if(key)mv.appendChild(h('button',{class:'btn btn--sm btn--line'+(rb?'':' sp'),type:'button',text:'알림톡 보내기',onclick:function(){cdTab('alim');$('#cdTpl').focus()}}));
   mv.appendChild(h('button',{class:'btn btn--sm btn--line'+(key||rb?'':' sp'),type:'button',id:'cdCopyLink',text:'링크 복사',title:'메신저·메모에 붙여 넣으면 이 업무로 가는 칩이 됩니다',onclick:function(e){rtCopy(rtGoUrl('c',c.id),e.currentTarget)}}));
+  mv.appendChild(h('button',{class:'btn btn--sm btn--line',type:'button',id:'cdDossier','data-ro-ok':'1',text:'정리표 받기',title:'인적사항·수임 계약·수임료·수임 영수증·보정 내역을 A4 한 문서로(PDF 또는 Word). 주민등록번호가 전체로 들어갑니다',onclick:function(){dsSheet(caseRow(c.id)||c)}})); /* v223 */
   cdFoldActs(mv);
   var tyS=h('span',{class:'case__type',text:(c.type||'개인회생 신청')+' · 현재 단계: '+stageLabel(c)}),ttl=h('h2',{id:'cdTitle',text:c.title||'(제목 없음)'});hd.classList.toggle('cd4h',six); /* v184 */
   if(six){hd.appendChild(h('div',{class:'cd4-top'},h('div',{class:'cd4-tl'},tyS,ttl,s4HeadSub(c)),mv));hd.appendChild(h('div',{class:'cd4-row'},steps,nav));s4HdSel()}
@@ -13342,6 +13343,113 @@ function s4RcpHtml(c,ps){var E=f2Esc,W=function(n){return (Math.round(n)||0).toL
     '<p class="say">위 금액을 정히 영수합니다.</p><p class="day">'+td.slice(0,4)+'년 '+(+td.slice(5,7))+'월 '+(+td.slice(8,10))+'일</p>'+
     '<div class="foot"><b>'+E(o.name||'')+'</b>'+(o.ceo?' 대표 '+E(o.ceo):'')+(o.sign&&/^[0-9a-f]{32}$/.test(o.sign)?'<img class="sign" src="'+location.origin+'/centum-intranet-test/_blob/'+o.sign+'" alt="서명">':'')+(o.seal&&/^[0-9a-f]{32}$/.test(o.seal)?'<img class="seal" src="'+location.origin+'/centum-intranet-test/_blob/'+o.seal+'" alt="직인">':'')+'<br>'+(o.addr?E(o.addr)+'<br>':'')+(o.tel?'전화 '+E(o.tel):'')+(o.biz?' · 사업자등록번호 '+E(o.biz):'')+'</div></body></html>'}
 function s4Receipt(c,ps){if(!ps.length){wsToast('출력할 입금이 없습니다.');return}D.s4rcp=s4RcpHtml(c,ps);f2Print(D.s4rcp)}
+
+/* ══ v223: 의뢰인 업무 정리표 ══
+   한 의뢰인의 인적사항 · 수임 계약·수임료 · 수임 영수증(입금 건별) · 보정 내역(+ 고르면 진행 메모)을 A4 한 문서로 정리해 PDF(인쇄 창) 또는 Word(.docx)로 받는다.
+   사용자 결정(2026-12-17): 주민등록번호는 전체 표시 → 받을 때마다 수정 기록에 「정리표 받음: PDF · 주민등록번호 전체 포함」으로 남긴다. 받는 사람은 업무 창을 열 수 있는 직원(canViewCase). */
+function dsBlobUrl(id){return id&&/^[0-9a-f]{32}$/.test(id)?'/centum-intranet-test/_blob/'+id:''} /* 상대 주소(fetch·화면 모두 이 모양을 받는다) */
+function dsRrn(v){var d=String(v||'').replace(/\D/g,'');return d.length===13?d.slice(0,6)+'-'+d.slice(6):String(v||'')}
+function dsData(c,opt){opt=opt||{};var o=f2OfficeFor(c),ci=ciOf(c),F=fee2Of(c),pi=piOf(c),sh=obj(c.sheet),td=today(),code=c.access&&c.access.code||'',W=function(n){return (Math.round(n)||0).toLocaleString('ko-KR')+'원'};
+  var pays=F.pays.filter(function(q){return !q.refund}).map(function(q){return {no:'R'+String(q.date||td).replace(/-/g,'')+'-'+String(code||c.id||'').slice(0,8)+'-'+String(q.id).slice(-4),date:q.date,amt:q.amt,method:q.method||'',memo:q.memo?String(q.memo).slice(0,60):''}});
+  var fx=is16(c)?fxList(c).map(function(r){var dn=fxIsD(r.date),dd=fxDay(r.fix);return {n:(r.n||1)+'차',fix:r.fix||'',m:rtText(r.m||'').trim(),date:dn?r.date:'',st:dn?'제출':dd===null?'진행 중':dd<0?'기한 지남':dd<=3?'기한 임박':'진행 중'}}):[];
+  var mm=rtText(obj(pn4(c,'all').memo).h||'').trim();
+  return {o:o,W:W,td:td,code:code,title:c.title||'',owner:c.owner||'',court:[ci.court,ci.no].filter(Boolean).join(' '),
+    p:{name:c.client||'',rrn:dsRrn(pi.rrn),birth:fxIsD(sh.birth)?sh.birth:'',job:typeof sh.job==='string'?sh.job:'',phone:c.phone||'',email:c.email||'',addr:pi.addr,addr2:pi.same?(pi.addr?'주민등록상 주소와 같음':''):pi.addr2},
+    fee:{date:fxIsD(obj(c.rt).date)?c.rt.date:'',items:F.items.map(function(x){return {t:x.t,amt:x.amt,vat:f2Vat(x)}}),total:F.total,paid:F.paid,remain:F.remain,account:F.account||o.account||''},
+    pays:pays,fx:fx,memo:opt.memo?mm:''}}
+function dsHtml(c,opt){var d=dsData(c,opt),E=f2Esc,W=d.W,o=d.o,p=d.p,f=d.fee,no=0,seal=dsBlobUrl(o.seal),sign=dsBlobUrl(o.sign);
+  var SEAL=seal?'<img class="stamp" src="'+location.origin+seal+'" alt="직인">':'',SIGN=sign?'<img class="sign" src="'+location.origin+sign+'" alt="서명">':'';
+  function sec(t,sub,body){no++;return '<section class="sec"><h2 class="s"><span>'+no+'. '+E(t)+'</span>'+(sub?'<small>'+E(sub)+'</small>':'')+'</h2>'+body+'</section>'}
+  var h='<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>의뢰인 업무 정리표 '+E(p.name)+'</title><style>'+
+    'body{background:#fff;color:#111;margin:0;font:10.5pt/1.55 "Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif}.paper{width:176mm;margin:0 auto;padding:10mm 0}'+
+    'h1{font:700 20pt/1.3 "Nanum Myeongjo","나눔명조",Batang,"바탕",AppleMyungjo,"Noto Serif KR",serif;letter-spacing:.14em;text-align:center;margin:0 0 3mm}.rule{border:0;border-top:2px solid #111;border-bottom:1px solid #111;height:3px;margin:0 0 5mm}'+
+    'table{border-collapse:collapse;width:100%}.hd{font-size:9.5pt;margin-bottom:6mm}.hd th,.hd td{border:1px solid #111;padding:1.6mm 2.5mm;text-align:left;vertical-align:middle}.hd th{background:#efefef;font-weight:500;width:22mm;white-space:nowrap}.hd td{font-weight:500}'+
+    'h2.s{font:700 12pt/1.3 "Nanum Myeongjo","나눔명조",Batang,"바탕",AppleMyungjo,serif;margin:6mm 0 2mm;padding-bottom:1mm;border-bottom:1px solid #111;display:flex;justify-content:space-between;align-items:baseline;gap:4mm}h2.s small{font:400 8.5pt "Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#555}.sec{break-inside:avoid}'+
+    '.kv{font-size:9.8pt}.kv th,.kv td{border:1px solid #333;padding:1.6mm 2.5mm;text-align:left;vertical-align:top}.kv th{background:#f3f3f3;font-weight:500;width:26mm;white-space:nowrap}'+
+    '.t{font-size:9.5pt}.t th,.t td{border:1px solid #333;padding:1.5mm 2.2mm;text-align:left;vertical-align:top}.t thead th{background:#f3f3f3;font-weight:500;text-align:center}.t .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.t .c{text-align:center;white-space:nowrap}.t tfoot td{font-weight:700;background:#fafafa}.t .e{color:#555;text-align:center}'+
+    '.sum{font-size:9.8pt;margin-top:2mm}.sum th,.sum td{border:1px solid #333;padding:1.6mm 2.5mm}.sum th{background:#f3f3f3;font-weight:500;width:26mm;white-space:nowrap}.sum td{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}.sum td.l{text-align:left;font-weight:500}'+
+    '.rcp{border:1px solid #111;padding:3mm 4mm 2.5mm;margin-top:3mm;break-inside:avoid}.rcp .tt{display:flex;justify-content:space-between;align-items:baseline;gap:3mm;border-bottom:1px solid #111;padding-bottom:1.5mm;margin-bottom:2mm}.rcp .tt b{font:700 12pt "Nanum Myeongjo",Batang,AppleMyungjo,serif;letter-spacing:.5em}.rcp .tt span{font-size:8.5pt;color:#555}'+
+    '.rcp table{font-size:9.5pt}.rcp td{padding:.8mm 0;vertical-align:top;border:0}.rcp td:first-child{width:22mm;color:#555}.rcp .amt{font-size:12pt;font-weight:700;letter-spacing:.04em}.rcp .by{display:flex;justify-content:flex-end;align-items:center;gap:3mm;margin-top:2mm;font-size:9.5pt}'+
+    '.stamp{width:14mm;height:14mm;object-fit:contain;flex:none;vertical-align:middle}.sign{height:9mm;max-width:28mm;object-fit:contain;vertical-align:middle}'+
+    '.memo{border:1px solid #333;padding:2.5mm 3mm;font-size:9.5pt;white-space:pre-line;min-height:18mm}'+
+    '.ft{margin-top:9mm;padding-top:3mm;border-top:1px solid #111;display:flex;justify-content:space-between;align-items:flex-end;gap:5mm;flex-wrap:wrap;font-size:8.8pt;color:#444}.ft .of b{display:block;font:700 11pt "Nanum Myeongjo",Batang,AppleMyungjo,serif;color:#111;letter-spacing:.06em}.ft .sg{display:flex;align-items:center;gap:2mm;color:#111;font-size:9.5pt;white-space:nowrap}'+
+    '.pg{text-align:center;font-size:8.5pt;color:#777;margin-top:4mm}@page{size:A4;margin:16mm}@media print{.paper{width:auto;padding:0}}</style></head><body><div class="paper">'+
+    '<h1>의뢰인 업무 정리표</h1><hr class="rule"><table class="hd"><tbody>'+
+    '<tr><th>의뢰인</th><td>'+E(p.name)+'</td><th>접수번호</th><td>'+E(d.code)+'</td></tr>'+
+    '<tr><th>사건</th><td>'+E(d.title)+'</td><th>사건번호</th><td>'+E(d.court)+'</td></tr>'+
+    '<tr><th>담당</th><td>'+E([d.owner,o.ceo?'법무사 '+o.ceo:''].filter(Boolean).join(' · '))+'</td><th>작성일</th><td>'+E(d8(d.td))+'</td></tr></tbody></table>';
+  h+=sec('인적사항','주민등록번호 전체 표시','<table class="kv"><tbody><tr><th>성명</th><td>'+E(p.name)+'</td><th>주민등록번호</th><td>'+E(p.rrn)+'</td></tr>'+
+    '<tr><th>생년월일</th><td>'+E(d8(p.birth))+'</td><th>직업</th><td>'+E(p.job)+'</td></tr><tr><th>휴대폰</th><td>'+E(p.phone)+'</td><th>이메일</th><td>'+E(p.email)+'</td></tr>'+
+    '<tr><th>주민등록상 주소</th><td colspan="3">'+E(p.addr)+'</td></tr><tr><th>실거주지</th><td colspan="3">'+E(p.addr2)+'</td></tr></tbody></table>');
+  h+=sec('수임 계약·수임료',f.date?'계약일 '+d8(f.date):'','<table class="t"><thead><tr><th>항목</th><th>금액</th><th>부가세</th><th>합계</th></tr></thead><tbody>'+
+    (f.items.length?f.items.map(function(x){return '<tr><td>'+E(x.t)+'</td><td class="n">'+W(x.amt)+'</td><td class="n">'+(x.vat?W(x.vat):'-')+'</td><td class="n">'+W(x.amt+x.vat)+'</td></tr>'}).join(''):'<tr><td colspan="4" class="e">적어 둔 수임료 항목이 없습니다.</td></tr>')+
+    '</tbody><tfoot><tr><td colspan="3">약정 총액</td><td class="n">'+W(f.total)+'</td></tr></tfoot></table>'+
+    '<table class="sum"><tbody><tr><th>받은 금액</th><td>'+W(f.paid)+'</td><th>남은 금액</th><td>'+W(f.remain)+'</td></tr><tr><th>입금 계좌</th><td colspan="3" class="l">'+E(f.account)+'</td></tr></tbody></table>');
+  h+=sec('수임 영수증',d.pays.length?'입금 '+d.pays.length+'건 · 받은 금액 '+W(f.paid):'입금 없음',d.pays.length?d.pays.map(function(q){return '<div class="rcp"><div class="tt"><b>영수증</b><span>No. '+E(q.no)+'</span></div><table><tbody>'+
+    '<tr><td>받은 날</td><td>'+E(d8(q.date))+'</td></tr><tr><td>받는 사람</td><td>'+E(p.name)+' 귀하</td></tr><tr><td>사건</td><td>'+E(d.title)+'</td></tr><tr><td>내역</td><td>수임료'+(q.method?' ('+E(q.method)+')':'')+(q.memo?' · '+E(q.memo):'')+'</td></tr><tr><td>금액</td><td class="amt">'+W(q.amt)+'</td></tr></tbody></table>'+
+    '<div class="by"><span>위 금액을 정히 영수합니다.</span><b>'+E(o.name)+'</b>'+(o.ceo?'<span>대표 '+E(o.ceo)+'</span>':'')+SEAL+'</div></div>'}).join(''):'<p class="e" style="color:#555;text-align:center;margin:3mm 0">입금 기록이 없어 영수증이 없습니다.</p>');
+  if(is16(c))h+=sec('보정 내역',d.fx.length?d.fx.length+'회':'없음','<table class="t"><thead><tr><th>차수</th><th>보정기한</th><th>내용</th><th>처리일</th><th>상태</th></tr></thead><tbody>'+
+    (d.fx.length?d.fx.map(function(r){return '<tr><td class="c">'+E(r.n)+'</td><td class="c">'+E(d8(r.fix))+'</td><td>'+E(r.m)+'</td><td class="c">'+(r.date?E(d8(r.date)):'-')+'</td><td class="c">'+E(r.st)+'</td></tr>'}).join(''):'<tr><td colspan="5" class="e">보정명령이 없습니다.</td></tr>')+'</tbody></table>');
+  if(opt&&opt.memo)h+=sec('진행 메모','사무소 내부용','<div class="memo">'+E(d.memo||'(적어 둔 메모 없음)')+'</div>');
+  h+='<div class="ft"><div class="of"><b>'+E(o.name)+'</b>'+E(o.addr)+(o.addr?'<br>':'')+[o.tel?'전화 '+E(o.tel):'',o.biz?'사업자등록번호 '+E(o.biz):''].filter(Boolean).join(' · ')+'</div>'+
+    '<div class="sg">'+(o.ceo?'대표 법무사 '+E(o.ceo)+' ':'')+SIGN+SEAL+'</div></div><p class="pg">'+E(d8(d.td))+' 기준 사무소 기록을 정리한 것입니다. 개인정보가 담겨 있으니 보관과 전달에 주의해 주세요.</p></div></body></html>';
+  return h}
+function dsLog(c,how){return caseLog(c,[{f:'ds',from:null,to:how+' · 주민등록번호 전체 포함'}])}
+function dsPdf(c,opt){D.dsHtml=dsHtml(c,opt);f2Print(D.dsHtml);dsLog(c,'PDF')}
+/* Word: 글자·표·그림(직인·서명)만 담은 최소 .docx(압축 없는 zip) — 서식은 Word에서 고칠 수 있다 */
+async function dsDocx(c,opt){var d=dsData(c,opt),o=d.o,p=d.p,f=d.fee,W=d.W,X=function(s){return f2Esc(String(s==null?'':s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,''))},TW=10092,media=[],rels=[];
+  async function img(id,nm){var u=dsBlobUrl(id);if(!u)return null;try{var r=await fetch(u);if(!r.ok)return null;var ab=await r.arrayBuffer(),b=new Uint8Array(ab),ext=b[0]===0x89&&b[1]===0x50?'png':b[0]===0xFF&&b[1]===0xD8?'jpeg':'';if(!ext)return null;var rid='rId'+(10+media.length);media.push({name:'word/media/'+nm+'.'+ext,data:b});rels.push('<Relationship Id="'+rid+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/'+nm+'.'+ext+'"/>');return rid}catch(e){return null}}
+  var seal=await img(o.seal,'seal'),sign=await img(o.sign,'sign'),pic=0;
+  function pr(t,x){x=x||{};return '<w:r><w:rPr>'+(x.b?'<w:b/>':'')+(x.c?'<w:color w:val="'+x.c+'"/>':'')+'<w:sz w:val="'+(x.sz||21)+'"/></w:rPr><w:t xml:space="preserve">'+X(t)+'</w:t></w:r>'}
+  function pp(x){x=x||{};return '<w:pPr><w:spacing w:before="'+(x.bf||0)+'" w:after="'+(x.af==null?60:x.af)+'"/>'+(x.al?'<w:jc w:val="'+x.al+'"/>':'')+(x.bb?'<w:pBdr><w:bottom w:val="single" w:sz="'+x.bb+'" w:space="1" w:color="111111"/></w:pBdr>':'')+(x.bt?'<w:pBdr><w:top w:val="single" w:sz="'+x.bt+'" w:space="1" w:color="111111"/></w:pBdr>':'')+(x.keep?'<w:keepNext/>':'')+'</w:pPr>'}
+  function P(t,x){return '<w:p>'+pp(x)+(t===''?'':pr(t,x))+'</w:p>'}
+  function PR(runs,x){return '<w:p>'+pp(x)+runs.join('')+'</w:p>'}
+  function im(rid,wmm,hmm){if(!rid)return '';pic++;var cx=Math.round(wmm*36000),cy=Math.round(hmm*36000);return '<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="'+cx+'" cy="'+cy+'"/><wp:docPr id="'+pic+'" name="그림 '+pic+'"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="'+pic+'" name="그림 '+pic+'"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="'+rid+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+cx+'" cy="'+cy+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>'}
+  /* 표: cols=[폭 비율], rows=[[{t,h(머리),al,b,span}]] */
+  function tbl(cols,rows,x){x=x||{};var sum=cols.reduce(function(a,b){return a+b},0),ws=cols.map(function(w){return Math.round(TW*w/sum)}),bd=x.nob?'':'<w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(function(k){return '<w:'+k+' w:val="single" w:sz="4" w:space="0" w:color="333333"/>'}).join('')+'</w:tblBorders>';
+    var out='<w:tbl><w:tblPr><w:tblW w:w="'+TW+'" w:type="dxa"/>'+bd+'<w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+ws.map(function(w){return '<w:gridCol w:w="'+w+'"/>'}).join('')+'</w:tblGrid>';
+    rows.forEach(function(r){out+='<w:tr><w:trPr><w:cantSplit/></w:trPr>';var ci=0;r.forEach(function(cell){var sp=cell.span||1,w=0;for(var k=0;k<sp;k++)w+=ws[ci+k]||0;ci+=sp;
+      out+='<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/>'+(sp>1?'<w:gridSpan w:val="'+sp+'"/>':'')+(cell.h?'<w:shd w:val="clear" w:color="auto" w:fill="F3F3F3"/>':'')+'<w:vAlign w:val="center"/></w:tcPr>'+(cell.runs?PR(cell.runs,{af:0,al:cell.al}):P(cell.t==null?'':String(cell.t),{af:0,al:cell.al,b:cell.b,sz:cell.sz||19}))+'</w:tc>'});out+='</w:tr>'});
+    return out+'</w:tbl>'}
+  function H2(no,t,sub){return PR([pr(no+'. '+t,{b:true,sz:24})].concat(sub?[pr('   '+sub,{sz:17,c:'555555'})]:[]),{bf:240,af:80,bb:6,keep:true})}
+  var hd=function(k,v){return {t:k,h:true}},no=0,body='';
+  body+=P('의뢰인 업무 정리표',{b:true,sz:40,al:'center',af:60});body+=P('',{af:120,bb:12});
+  body+=tbl([22,66,22,66],[[hd('의뢰인'),{t:p.name},hd('접수번호'),{t:d.code}],[hd('사건'),{t:d.title},hd('사건번호'),{t:d.court}],[hd('담당'),{t:[d.owner,o.ceo?'법무사 '+o.ceo:''].filter(Boolean).join(' · ')},hd('작성일'),{t:d8(d.td)}]]);
+  body+=H2(++no,'인적사항','주민등록번호 전체 표시');
+  body+=tbl([26,62,26,62],[[hd('성명'),{t:p.name},hd('주민등록번호'),{t:p.rrn}],[hd('생년월일'),{t:d8(p.birth)},hd('직업'),{t:p.job}],[hd('휴대폰'),{t:p.phone},hd('이메일'),{t:p.email}],[hd('주민등록상 주소'),{t:p.addr,span:3}],[hd('실거주지'),{t:p.addr2,span:3}]]);
+  body+=H2(++no,'수임 계약·수임료',f.date?'계약일 '+d8(f.date):'');
+  var fr=[[{t:'항목',h:true,al:'center'},{t:'금액',h:true,al:'center'},{t:'부가세',h:true,al:'center'},{t:'합계',h:true,al:'center'}]];
+  if(f.items.length)f.items.forEach(function(x){fr.push([{t:x.t},{t:W(x.amt),al:'right'},{t:x.vat?W(x.vat):'-',al:'right'},{t:W(x.amt+x.vat),al:'right'}])});else fr.push([{t:'적어 둔 수임료 항목이 없습니다.',span:4,al:'center'}]);
+  fr.push([{t:'약정 총액',b:true,span:3},{t:W(f.total),b:true,al:'right'}]);body+=tbl([46,18,18,18],fr);body+=P('',{af:40});
+  body+=tbl([26,62,26,62],[[hd('받은 금액'),{t:W(f.paid),b:true,al:'right'},hd('남은 금액'),{t:W(f.remain),b:true,al:'right'}],[hd('입금 계좌'),{t:f.account,span:3}]]);
+  body+=H2(++no,'수임 영수증',d.pays.length?'입금 '+d.pays.length+'건 · 받은 금액 '+W(f.paid):'입금 없음');
+  if(!d.pays.length)body+=P('입금 기록이 없어 영수증이 없습니다.',{al:'center',c:'555555',sz:19});
+  d.pays.forEach(function(q){var by=[pr('위 금액을 정히 영수합니다.   ',{sz:19}),pr(o.name,{b:true,sz:19}),pr(o.ceo?'  대표 '+o.ceo+'  ':'',{sz:19}),im(seal,14,14)];
+    body+=tbl([1],[[{runs:[pr('영  수  증',{b:true,sz:24}),pr('      No. '+q.no,{sz:17,c:'555555'})]}],[{runs:[pr('받은 날  '+d8(q.date)+'      받는 사람  '+p.name+' 귀하',{sz:19})]}],[{runs:[pr('사건  '+d.title,{sz:19})]}],[{runs:[pr('내역  수임료'+(q.method?' ('+q.method+')':'')+(q.memo?' · '+q.memo:''),{sz:19})]}],[{runs:[pr('금액  ',{sz:19}),pr(W(q.amt),{b:true,sz:24})]}],[{runs:by,al:'right'}]],{});body+=P('',{af:60})});
+  if(is16(c)){body+=H2(++no,'보정 내역',d.fx.length?d.fx.length+'회':'없음');var xr=[[{t:'차수',h:true,al:'center'},{t:'보정기한',h:true,al:'center'},{t:'내용',h:true,al:'center'},{t:'처리일',h:true,al:'center'},{t:'상태',h:true,al:'center'}]];
+    if(d.fx.length)d.fx.forEach(function(r){xr.push([{t:r.n,al:'center'},{t:d8(r.fix),al:'center'},{t:r.m},{t:r.date?d8(r.date):'-',al:'center'},{t:r.st,al:'center'}])});else xr.push([{t:'보정명령이 없습니다.',span:5,al:'center'}]);body+=tbl([10,18,46,14,12],xr)}
+  if(opt&&opt.memo){body+=H2(++no,'진행 메모','사무소 내부용');body+=tbl([1],[[{t:d.memo||'(적어 둔 메모 없음)'}]])}
+  body+=P('',{bf:240,af:60,bt:6});
+  body+=tbl([62,38],[[{runs:[pr(o.name,{b:true,sz:22}),pr(o.addr?'\n'+o.addr:'',{sz:17,c:'444444'})].concat([o.tel?'전화 '+o.tel:'',o.biz?'사업자등록번호 '+o.biz:''].filter(Boolean).length?[pr('\n'+[o.tel?'전화 '+o.tel:'',o.biz?'사업자등록번호 '+o.biz:''].filter(Boolean).join(' · '),{sz:17,c:'444444'})]:[])},{runs:[pr(o.ceo?'대표 법무사 '+o.ceo+'  ':'',{sz:19}),im(sign,24,8),pr(' ',{}),im(seal,14,14)],al:'right'}]],{nob:true});
+  body+=P(d8(d.td)+' 기준 사무소 기록을 정리한 것입니다. 개인정보가 담겨 있으니 보관과 전달에 주의해 주세요.',{al:'center',sz:17,c:'777777',bf:120});
+  body=body.replace(/<w:t xml:space="preserve">([^<]*)\n([^<]*)<\/w:t>/g,function(m,a,b){return '<w:t xml:space="preserve">'+a+'</w:t><w:br/><w:t xml:space="preserve">'+b+'</w:t>'}).replace(/<w:t xml:space="preserve">([^<]*)\n([^<]*)<\/w:t>/g,function(m,a,b){return '<w:t xml:space="preserve">'+a+'</w:t><w:br/><w:t xml:space="preserve">'+b+'</w:t>'});
+  var XH='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n',NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"';
+  var doc=XH+'<w:document '+NS+'><w:body>'+body+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="907" w:right="907" w:bottom="907" w:left="907" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>';
+  var styles=XH+'<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Malgun Gothic" w:hAnsi="Malgun Gothic" w:eastAsia="Malgun Gothic" w:cs="Malgun Gothic"/><w:sz w:val="21"/><w:lang w:val="ko-KR" w:eastAsia="ko-KR"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="60" w:line="300" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style></w:styles>';
+  var files=[{name:'[Content_Types].xml',data:XH+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpeg" ContentType="image/jpeg"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'},
+    {name:'_rels/.rels',data:XH+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'},
+    {name:'word/_rels/document.xml.rels',data:XH+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'+rels.join('')+'</Relationships>'},
+    {name:'word/document.xml',data:doc},{name:'word/styles.xml',data:styles}].concat(media);
+  var fn=('정리표_'+(p.name||'의뢰인')+'_'+d.td.replace(/-/g,'')+'.docx').replace(/[\\\/:*?"<>|]/g,'_');
+  await C.downloads.save({filename:fn,data:new Blob([zipStore(files)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})});dsLog(c,'Word')}
+function dsSheet(c){if(!c||!canViewCase(c))return;var memo=h('input',{type:'checkbox',id:'dsMemo'}),fmt=h('div',{class:'ws-chk',role:'radiogroup','aria-label':'받을 형식'},
+    h('label',{class:'ws-ck'},h('input',{type:'radio',name:'dsFmt',value:'pdf',checked:true}),' PDF — 인쇄 창이 열리면 「PDF로 저장」을 고릅니다'),
+    h('label',{class:'ws-ck'},h('input',{type:'radio',name:'dsFmt',value:'docx'}),' Word(.docx) — 받은 뒤 Word에서 고칠 수 있습니다'));
+  wsSheet('의뢰인 업무 정리표',[h('p',{class:'sub',style:'margin:0 0 8px',text:'인적사항 · 수임 계약·수임료 · 수임 영수증(입금 건별) · 보정 내역을 A4 한 문서로 정리합니다.'}),
+    h('p',{class:'sub',style:'margin:0 0 10px',id:'dsRrnNt',text:'주민등록번호가 전체로 들어갑니다. 받으면 수정 기록에 「정리표 받음 · 주민등록번호 전체 포함」으로 남습니다.'}),
+    h('div',{class:'ws-chk',style:'margin-bottom:10px'},h('label',{class:'ws-ck'},memo,' 진행 메모도 넣기(사무소 내부용)')),fmt],'받기',function(){
+    var f=(fmt.querySelector('input:checked')||{}).value,opt={memo:memo.checked},cc=caseRow(c.id)||c;wsSheetClose();
+    if(f==='docx'){if(!C||!C.downloads){wsToast('내려받기는 편집 권한이 있는 계정에서만 할 수 있습니다.');return}dsDocx(cc,opt).catch(function(e){if(!e||e.code!=='declined')wsToast('Word 파일을 만들지 못했습니다. 잠시 후 다시 시도해 주세요.')})}else dsPdf(cc,opt)})}
 
 /* ── 전체 파일 탭 ── */
 function s4AllFiles(c){var out=[],seen={};
