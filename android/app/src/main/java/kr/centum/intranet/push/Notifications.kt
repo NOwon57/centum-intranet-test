@@ -1,10 +1,14 @@
 package kr.centum.intranet.push
 
+import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.core.content.ContextCompat
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import kr.centum.intranet.MainActivity
@@ -17,6 +21,7 @@ import kr.centum.intranet.R
 enum class AlertKind(val channelId: String, val title: String, val importance: Int) {
     MESSAGE("messages", "메시지", NotificationManager.IMPORTANCE_HIGH),
     CONSULT("consults", "상담 접수", NotificationManager.IMPORTANCE_HIGH),
+    REMIND("consult_remind", "상담 예약 알림", NotificationManager.IMPORTANCE_HIGH), // 서버가 아니라 기기가 울린다(ConsultReminders)
     TASK("tasks", "업무·기한", NotificationManager.IMPORTANCE_DEFAULT),
     DOCKET("docket", "기일", NotificationManager.IMPORTANCE_HIGH),
     CLIENT("client", "의뢰인 서류·대화", NotificationManager.IMPORTANCE_DEFAULT);
@@ -64,6 +69,10 @@ object Notifications {
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
             .setPublicVersion(publicVersion)
             .build()
-        runCatching { NotificationManagerCompat.from(ctx).notify(tag, 0, n) } // 알림 권한이 없으면 조용히 넘어간다
+        // 알림 권한이 없으면(Android 13+에서 거절) 조용히 넘어간다
+        if (Build.VERSION.SDK_INT >= 33 &&
+            ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) return
+        runCatching { NotificationManagerCompat.from(ctx).notify(tag, 0, n) }
     }
 }

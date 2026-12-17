@@ -10,9 +10,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.Logout
 import androidx.compose.material.icons.outlined.Forum
 import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.SupportAgent
 import androidx.compose.material.icons.outlined.TaskAlt
 import androidx.compose.material3.Button
@@ -48,6 +49,8 @@ import kr.centum.intranet.ui.home.HomeScreen
 import kr.centum.intranet.ui.home.TaskListScreen
 import kr.centum.intranet.ui.login.LoginScreen
 import kr.centum.intranet.ui.messenger.ChatListScreen
+import kr.centum.intranet.ui.settings.ChatAlertsScreen
+import kr.centum.intranet.ui.settings.SettingsScreen
 import kr.centum.intranet.ui.theme.Centum
 
 private data class Tab(val route: String, val label: String, val icon: ImageVector)
@@ -57,7 +60,11 @@ private val TABS = listOf(
     Tab("consult", "상담", Icons.Outlined.SupportAgent),
     Tab("chat", "메신저", Icons.Outlined.Forum),
     Tab("tasks", "업무", Icons.Outlined.TaskAlt),
+    Tab("settings", "설정", Icons.Outlined.Settings),
 )
+
+/** 탭이 아닌 화면의 제목 */
+private val TITLES = mapOf("consult/{id}" to "상담", "settings/chats" to "대화별 알림")
 
 /** 로그인 상태에 따라 화면을 고른다. pendingRoute: 알림을 눌러 들어왔을 때 열 화면 */
 @Composable
@@ -99,8 +106,12 @@ private fun Main(vm: OfficeViewModel, me: Me, pendingRoute: String?, onRouteHand
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(TABS.firstOrNull { it.route == route }?.label ?: "센텀 업무") },
-                actions = { IconButton(onClick = { vm.signOut() }) { Icon(Icons.AutoMirrored.Outlined.Logout, "로그아웃") } },
+                title = { Text(TITLES[route] ?: TABS.firstOrNull { it.route == route }?.label ?: "센텀 업무") },
+                navigationIcon = {
+                    if (route != null && TABS.none { it.route == route }) {
+                        IconButton(onClick = { nav.popBackStack() }) { Icon(Icons.AutoMirrored.Outlined.ArrowBack, "뒤로") }
+                    }
+                },
             )
         },
         bottomBar = {
@@ -118,6 +129,8 @@ private fun Main(vm: OfficeViewModel, me: Me, pendingRoute: String?, onRouteHand
             composable("consult/{id}") { e -> ConsultDetailScreen(vm, e.arguments?.getString("id").orEmpty()) }
             composable("chat") { ChatListScreen(vm) }
             composable("tasks") { TaskListScreen(vm, me) }
+            composable("settings") { SettingsScreen(vm) { nav.navigate("settings/chats") } }
+            composable("settings/chats") { ChatAlertsScreen(vm) }
         }
     }
 }

@@ -18,6 +18,7 @@ import kr.centum.intranet.data.ConsultRepository
 import kr.centum.intranet.data.MessengerRepository
 import kr.centum.intranet.data.TaskRepository
 import kr.centum.intranet.push.PushTokens
+import kr.centum.intranet.settings.PrefsStore
 
 /** 앱 전체에서 하나만 쓰는 부품들(수동 의존성 주입). 규모가 커지면 Hilt로 옮긴다. */
 class AppGraph(ctx: Context) {
@@ -37,4 +38,5 @@ class AppGraph(ctx: Context) {
     val consults = ConsultRepository(docs)
     val tasks = TaskRepository(docs)
     val messenger = MessengerRepository(docs)
+    val prefs = PrefsStore(ctx, supabase)
 }

@@ -49,10 +49,15 @@ data class SheetSummary(val debt: Long, val assets: Long, val monthlyIncome: Lon
 /** consultations/<id> 읽기(웹 상담 접수함). 쓰기(담당 지정·완료 처리)는 웹과 같은 규칙인지 확인한 뒤 붙인다. */
 class ConsultRepository(private val docs: DocStore) {
 
-    fun watch(): Flow<List<Consult>> = docs.watch("consultations").map { list ->
+    fun watch(): Flow<List<Consult>> = docs.watch("consultations").map(::toConsults)
+
+    /** 한 번 읽기(화면 없이 예약 알림을 다시 잡을 때) */
+    suspend fun load(): List<Consult> = toConsults(docs.list("consultations"))
+
+    private fun toConsults(list: List<Doc>): List<Consult> {
         val now = System.currentTimeMillis()
         val todayStart = LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
-        list.map { it.toConsult(now, todayStart) }.sortedByDescending { it.receivedAt }
+        return list.map { it.toConsult(now, todayStart) }.sortedByDescending { it.receivedAt }
     }
 
     private fun Doc.toConsult(now: Long, todayStart: Long): Consult {

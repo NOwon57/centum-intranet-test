@@ -39,7 +39,8 @@ class MessengerRepository(private val docs: DocStore) {
 
     /** 1차 목록: 개인 대화·사건방(요약 문서 기준). 채널·톡방은 다음 단계에서 붙인다. */
     fun watch(me: String, nameOf: (String) -> String): Flow<List<Conversation>> =
-        combine(docs.watch("dmt"), docs.watch("caseroom")) { dms, crs ->
+        combine(docs.watch("dmt"), docs.watch("caseroom"), docs.watch("cases")) { dms, crs, cases ->
+            val caseTitle = cases.associate { it.id to (it.str("title") ?: it.str("client")) }
             val dm = dms.mapNotNull { d ->
                 val pair = d.id.split(':'); if (me !in pair || pair.size != 2) return@mapNotNull null
                 val peer = if (pair[0] == me) pair[1] else pair[0]
@@ -48,7 +49,7 @@ class MessengerRepository(private val docs: DocStore) {
             }
             val cr = crs.map { d ->
                 val la = lastOf(d); val from = d.str("lastFrom")
-                Conversation("!${d.id}", "사건방", d.str("last") ?: "", la, from, false) // 사건방 읽음 위치는 웹이 기기에 저장 → 앱도 따로 관리
+                Conversation("!${d.id}", caseTitle[d.id]?.takeIf { it.isNotBlank() } ?: "(제목 없는 사건)", d.str("last") ?: "", la, from, false) // 사건방 읽음 위치는 웹이 기기에 저장 → 앱도 따로 관리
             }
             (dm + cr).filter { it.lastAt > 0 }.sortedByDescending { it.lastAt }
         }

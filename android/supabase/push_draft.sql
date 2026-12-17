@@ -29,16 +29,42 @@ language sql security definer set search_path = public as $$
   delete from public.push_tokens where token = p_token and user_id = auth.uid();
 $$;
 
--- 2) 알림 설정: 끈 종류(kind)와 방해 금지 시간
+-- 2) 알림 설정: 앱 설정 탭의 값(NotifyPrefs)을 JSON 그대로 둔다. 앱이 바꿀 때마다 올린다(PrefsStore.syncToServer).
+--    {enabled, newConsult, tasks, docket, client,
+--     remindMinutes:[30,10], remindScope:'MINE'|'ALL',          -- 상담 예약 알림은 기기가 울린다(서버는 쓰지 않음)
+--     chatDefault:{DM,CASE,CHANNEL,ROOM: 'ALL'|'MENTION'|'OFF'},
+--     chatOverride:{'<대화 key>': 'ALL'|'MENTION'|'OFF'}}       -- key: '@uid' '!사건 id' '#채널' '~방장:방'
+--    Edge Function은 보내기 전에 이 값으로 거른다. 앱도 받을 때 한 번 더 거른다(설정이 막 바뀐 경우 대비).
 create table if not exists public.notify_prefs (
   user_id    uuid primary key references auth.users(id) on delete cascade default auth.uid(),
-  off        text[] not null default '{}',          -- 예) {'consults','client'}
-  quiet_from time,                                   -- 예) 22:00
-  quiet_to   time,                                   -- 예) 07:00 (이 사이에는 소리 없이 알림함에만)
+  prefs      jsonb not null default '{}'::jsonb,
   updated_at timestamptz not null default now()
 );
 alter table public.notify_prefs enable row level security;
 create policy notify_prefs_own on public.notify_prefs for all using (user_id = auth.uid()) with check (user_id = auth.uid());
+
+-- 메시지 알림을 보낼지(Edge Function이 service role로 부른다). mentioned: 이 글이 받는 사람을 불렀는지
+--  · 사건방: 요약 문서 men.<uid>가 이 글 시각이면 언급(웹 crSend가 적는 값)
+--  · 채널: 평문 text에 '@<받는 사람 이름>'이 있으면 언급(웹은 채널 언급을 따로 저장하지 않음)
+--  · 개인 대화·톡방: 언급을 알 수 없으므로 '언급만'은 '모든 메시지'로 본다(앱 NotifyPrefs와 같은 규칙)
+create or replace function public.notify_chat_allowed(p_user uuid, p_conv text, p_mentioned boolean) returns boolean
+language sql stable security definer set search_path = public as $$
+  with p as (select coalesce((select prefs from public.notify_prefs where user_id = p_user), '{}'::jsonb) as j),
+  t as (select case left(p_conv, 1) when '@' then 'DM' when '!' then 'CASE' when '#' then 'CHANNEL' when '~' then 'ROOM' end as ty),
+  m as (
+    select coalesce(
+      p.j->'chatOverride'->>p_conv,
+      p.j->'chatDefault'->>t.ty,
+      case t.ty when 'CASE' then 'MENTION' when 'CHANNEL' then 'MENTION' else 'ALL' end
+    ) as mode, t.ty, p.j from p, t
+  )
+  select coalesce((m.j->>'enabled')::boolean, true) and case
+    when m.mode = 'OFF' then false
+    when m.mode = 'MENTION' and m.ty in ('CASE', 'CHANNEL') then p_mentioned
+    else true
+  end from m;
+$$;
+revoke all on function public.notify_chat_allowed(uuid, text, boolean) from public, anon, authenticated;
 
 -- 3) 알림함: 보낸 알림 기록(앱 알림 탭). Edge Function이 service role로 쓴다.
 create table if not exists public.notify_log (

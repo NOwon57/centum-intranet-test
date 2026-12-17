@@ -1,6 +1,7 @@
 package kr.centum.intranet
 
 import android.app.Application
+import kr.centum.intranet.push.ConsultReminders
 import kr.centum.intranet.push.Notifications
 
 class CentumApp : Application() {
@@ -11,5 +12,6 @@ class CentumApp : Application() {
         super.onCreate()
         graph = AppGraph(this)
         Notifications.createChannels(this)
+        ConsultReminders.schedulePeriodic(this)
     }
 }
