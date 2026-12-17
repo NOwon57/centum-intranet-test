@@ -2988,6 +2988,7 @@ button.rd{cursor:pointer;text-decoration:underline dotted;text-underline-offset:
 .cmore:hover{border-color:var(--apricot-deep);background:var(--apricot-soft)}
 .clist{overflow-x:auto;background:var(--paper);border:1px solid var(--line)}
 .ctbl{min-width:860px}
+.ctbl td:not(:nth-child(2)){white-space:nowrap}
 .csel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px}
 .csel__all{display:inline-flex;align-items:center;gap:7px;font-size:calc(13.5px + var(--fzs));cursor:pointer;min-height:34px}
 .csel input[type=checkbox],.ctbl .csel__c input{width:18px;height:18px;accent-color:var(--apricot-deep);cursor:pointer;margin:0}
@@ -9760,25 +9761,17 @@ function caseTable(box,shown,none){
     else{var fa=(a.stage|0)>=3,fb=(b.stage|0)>=3;if(fa!==fb)return fa?1:-1;if(!a.due!==!b.due)return a.due?-1:1;r=(a.due||'').localeCompare(b.due||'')} /* 기한순: 끝난 업무·기한 없는 업무는 늘 뒤로 */
     return r*dir||(b.createdAt||0)-(a.createdAt||0)})),rowsN=list.slice(0,CF.lim);
   function th(key,label){var on=CF.sort===key;return h('th',{'aria-sort':on?(CF.dir>0?'ascending':'descending'):'none'},h('button',{type:'button','data-s':key,onclick:function(){if(CF.sort===key)CF.dir=-CF.dir;else{CF.sort=key;CF.dir=1}renderCases()}},label,h('i',{'aria-hidden':'true',text:on?(CF.dir>0?'▲':'▼'):''})))}
-  CF.sel=CF.sel||{};var allCk=h('input',{type:'checkbox',id:'caseSelAll','aria-label':'목록 전체 선택'}),allCk2=h('input',{type:'checkbox',id:'caseSelAll2'}),selN=h('b',{class:'csel__n',id:'caseSelN'}),
-    dsB=h('button',{class:'btn btn--sm',type:'button',id:'caseDsBtn',text:'정리표 받기',onclick:function(){dsBulkSheet(caseSelIds())}}),clr=h('button',{class:'btn btn--sm btn--line',type:'button',id:'caseSelClr',text:'선택 해제',onclick:function(){CF.sel={};sync()}}),
-    sst=h('span',{class:'sub csel__st',id:'caseSelSt',role:'status',text:D.dsSt||''});
-  function sync(){var n=caseSelIds().length,inL=list.filter(function(c){return CF.sel[c.id]}).length,all=list.length>0&&inL===list.length;
-    [allCk,allCk2].forEach(function(k){k.checked=all;k.indeterminate=!all&&inL>0});selN.textContent=n?n+'건 선택':'';dsB.disabled=!n||!!D.dsBusy;dsB.textContent=n?'정리표 받기 ('+n+'건 · zip)':'정리표 받기';clr.hidden=!n;
-    [].forEach.call(bd.querySelectorAll('input[data-sel]'),function(k){k.checked=!!CF.sel[k.getAttribute('data-sel')];k.closest('tr').classList.toggle('is-sel',k.checked)})}
-  function setAll(on){list.forEach(function(c){if(on)CF.sel[c.id]=true;else delete CF.sel[c.id]});sync()}
-  allCk.addEventListener('change',function(){setAll(allCk.checked)});allCk2.addEventListener('change',function(){setAll(allCk2.checked)});
-  var tb=h('table',{class:'tbl ctbl',id:'caseTbl'},h('thead',null,h('tr',null,h('th',{class:'csel__c'},allCk),th('client','의뢰인 · 업무'),h('th',{text:'유형'}),th('stage','단계'),th('owner','담당'),th('due','기한'),h('th',{text:'수임료'}),th('made','등록'),h('th',null)))),bd=h('tbody');
+  var SU=caseSelUI(list,function(){return bd});
+  var tb=h('table',{class:'tbl ctbl',id:'caseTbl'},h('thead',null,h('tr',null,h('th',{class:'csel__c'},SU.head),th('client','의뢰인 · 업무'),h('th',{text:'유형'}),th('stage','단계'),th('owner','담당'),th('due','기한'),h('th',{text:'수임료'}),th('made','등록'),h('th',null)))),bd=h('tbody');
   rowsN.forEach(function(c){var si=Math.max(0,Math.min(3,c.stage|0)),fresh=(c.clientAt||0)>(c.seenAt||0),f=feeOf(c.fee);
-    var ck=h('input',{type:'checkbox','data-sel':c.id,'aria-label':(c.client||c.title||'업무')+' 고르기'});ck.addEventListener('change',function(){if(ck.checked)CF.sel[c.id]=true;else delete CF.sel[c.id];sync()});
-    bd.appendChild(h('tr',caseRowGo(c.id,{'data-id':c.id,class:((c.isNew||fresh?'is-hot':'')+fxCls(c,1)+' ct-go').trim()}),h('td',{class:'csel__c'},ck),
+    bd.appendChild(h('tr',caseRowGo(c.id,{'data-id':c.id,class:((c.isNew||fresh?'is-hot':'')+fxCls(c,1)+' ct-go').trim()}),h('td',{class:'csel__c'},SU.row(c)),
       h('td',null,h('div',{class:'ct',text:c.title||'(제목 없음)'}),h('div',{class:'case__meta'},c.client&&h('span',{text:'의뢰인 '+c.client}),c.access&&c.access.code?h('span',{class:'code',text:c.access.code}):null,c.isNew?h('span',{class:'pill pill--new',text:'신규 접수'}):fresh?h('span',{class:'pill pill--new',text:'새 메시지·서류'}):null,crChips(c),fxChip(c))),
       h('td',{text:c.type||'개인회생 신청'}),h('td',null,h('span',{class:'stg',style:'--c:var(--ph'+colOf(c)+')'},h('i'),stageLabel(c))),h('td',{text:c.owner||'–'}),
       h('td',{class:'num'},si<3&&dueEl(c)||(c.due?c.due.slice(5).replace('-','.'):'–')),
       h('td',{class:'num',text:f.amount===null?'–':f.paid?'입금 확인':'입금 전'}),h('td',{class:'num',text:fmtDate(c.createdAt||0).slice(2)}),
       h('td',null,h('div',{class:'acts'},h('button',{class:'btn btn--sm btn--line',type:'button',text:'상세·대화',onclick:function(){openCase(c.id)}})))))});
   if(!rowsN.length)bd.appendChild(h('tr',null,h('td',{colspan:'9'},h('div',{class:'empty',style:'border:0',text:none||(CF.ph!==''?'이 단계의 업무가 없습니다.':'등록된 업무가 없습니다.')}))));
-  tb.appendChild(bd);s4PhBar(box,all0);box.appendChild(h('div',{class:'csel',id:'caseSelBar'},h('label',{class:'csel__all'},allCk2,'전체 선택 ('+list.length+'건)'),selN,dsB,clr,sst));box.appendChild(h('div',{class:'clist'},tb));sync();
+  tb.appendChild(bd);s4PhBar(box,all0);box.appendChild(SU.bar);box.appendChild(h('div',{class:'clist'},tb));SU.sync();
   if(list.length>rowsN.length)box.appendChild(h('button',{class:'cmore',type:'button',id:'caseMore',text:'더 보기 ('+(list.length-rowsN.length)+'건 남음)',onclick:function(){CF.lim+=50;renderCases()}}))}
 /* ── 담당자(여러 명): owners=직원 id 목록, ownerEtc=직접 적은 이름, owner=화면·의뢰인 안내에 쓰는 이름 문자열 ── */
 var CASE_TYPES=['개인회생 신청','보정 대응','변제계획 변경','면책 신청','기타'],NAME_SEP=/[,，、\/]+/;
@@ -12401,16 +12394,16 @@ function caseArchTable(box,list,none){var s=CF.as,dir=CF.ad;
   function th(key,label,d0){var on=s===key;return h('th',{'aria-sort':on?(dir>0?'ascending':'descending'):'none'},h('button',{type:'button','data-as':key,onclick:function(){if(CF.as===key)CF.ad=-CF.ad;else{CF.as=key;CF.ad=d0}renderCases()}},label,h('i',{'aria-hidden':'true',text:on?(dir>0?'▲':'▼'):''})))}
   box.appendChild(h('div',{class:'carch',id:'caseArchNote'},h('b',{text:'보관함'}),h('span',{text:'종결한 다음 날 자동으로 이곳에 보관됩니다. 보관된 업무도 「상세·대화」와 할부 관리를 그대로 쓸 수 있고, 진행 단계를 되돌리면 다시 진행 중인 업무로 돌아갑니다.'}),
     h('button',{class:'btn btn--sm btn--line',type:'button',id:'caseArchBack',text:'← 진행 중인 업무로',onclick:function(){CF.arch=false;renderCases()}})));
-  var tb=h('table',{class:'tbl ctbl',id:'caseArchTbl'},h('thead',null,h('tr',null,th('client','의뢰인 · 업무',1),h('th',{text:'유형'}),th('owner','담당',1),th('closed','종결일',-1),h('th',{text:'보관일'}),h('th',{text:'수임료'}),th('made','등록',-1),h('th',null)))),bd=h('tbody');
+  var bd,SU=caseSelUI(L,function(){return bd}),tb=h('table',{class:'tbl ctbl',id:'caseArchTbl'},h('thead',null,h('tr',null,h('th',{class:'csel__c'},SU.head),th('client','의뢰인 · 업무',1),h('th',{text:'유형'}),th('owner','담당',1),th('closed','종결일',-1),h('th',{text:'보관일'}),h('th',{text:'수임료'}),th('made','등록',-1),h('th',null)))),bd=h('tbody');
   rowsN.forEach(function(c){var at=caseClosedAt(c),d=new Date(at),f=feeOf(c.fee),fresh=(c.clientAt||0)>(c.seenAt||0);
-    bd.appendChild(h('tr',caseRowGo(c.id,{'data-id':c.id,class:'is-arch ct-go'+(fresh?' is-hot':'')}),
+    bd.appendChild(h('tr',caseRowGo(c.id,{'data-id':c.id,class:'is-arch ct-go'+(fresh?' is-hot':'')}),h('td',{class:'csel__c'},SU.row(c)),
       h('td',null,h('div',{class:'ct',text:c.title||'(제목 없음)'}),h('div',{class:'case__meta'},c.client&&h('span',{text:'의뢰인 '+c.client}),c.access&&c.access.code?h('span',{class:'code',text:c.access.code}):null,fresh?h('span',{class:'pill pill--new',text:'새 메시지·서류'}):null,crChips(c))),
       h('td',{text:c.type||'개인회생 신청'}),h('td',{text:c.owner||'–'}),
       h('td',{class:'num',text:fmtDate(at)}),h('td',{class:'num',text:fmtDate(new Date(d.getFullYear(),d.getMonth(),d.getDate()+1).getTime())}),
       h('td',{class:'num',text:f.amount===null?'–':f.paid?'입금 확인':'입금 전'}),h('td',{class:'num',text:fmtDate(c.createdAt||0).slice(2)}),
       h('td',null,h('div',{class:'acts'},h('button',{class:'btn btn--sm btn--line',type:'button',text:'상세·대화',onclick:function(){openCase(c.id)}})))))});
-  if(!rowsN.length)bd.appendChild(h('tr',null,h('td',{colspan:'8'},h('div',{class:'empty',style:'border:0',text:none||'보관된 업무가 없습니다. 종결한 업무는 다음 날 이곳으로 옮겨집니다.'}))));
-  tb.appendChild(bd);box.appendChild(h('div',{class:'clist'},tb));
+  if(!rowsN.length)bd.appendChild(h('tr',null,h('td',{colspan:'9'},h('div',{class:'empty',style:'border:0',text:none||'보관된 업무가 없습니다. 종결한 업무는 다음 날 이곳으로 옮겨집니다.'}))));
+  tb.appendChild(bd);box.appendChild(SU.bar);box.appendChild(h('div',{class:'clist'},tb));SU.sync();
   if(L.length>rowsN.length)box.appendChild(h('button',{class:'cmore',type:'button',id:'caseArchMore',text:'더 보기 ('+(L.length-rowsN.length)+'건 남음)',onclick:function(){CF.alim+=50;renderCases()}}))}
 $('#caseArch').addEventListener('click',function(){if(CF.arch){CF.arch=false;renderCases()}else caseArchGo()});
 $('#caseQArch').addEventListener('click',caseArchGo);
@@ -13555,7 +13548,20 @@ function dsSheet(c){if(!c||!canViewCase(c))return;var memo=h('input',{type:'chec
     h('p',{class:'sub',style:'margin:0 0 10px',id:'dsRrnNt',text:'주민등록번호가 전체로 들어갑니다. 받으면 수정 기록에 「정리표 받음 · 주민등록번호 전체 포함」으로 남습니다.'}),
     h('div',{class:'ws-chk',style:'margin-bottom:12px'},h('label',{class:'ws-ck'},memo,' 진행 메모도 넣기(사무소 내부용)')),h('div',{class:'ds-btns'},bp,bw),st],'닫기',function(){},'ws-btn')}
 /* v224: 목록에서 고른 업무들의 정리표를 zip 하나로 */
-function caseSelIds(){return Object.keys(CF.sel||{}).filter(function(id){var c=caseRow(id);return c&&canViewCase(c)})}
+/* 목록·보관함 고르기(v224·v226): 진행 중 목록은 CF.sel, 보관함은 CF.asel — 서로 섞이지 않게 따로 둔다. 전체 선택은 걸러 놓은 목록 전부(더 보기로 아직 안 보이는 줄 포함) */
+function caseSelMap(){var k=CF.arch?'asel':'sel';return CF[k]=CF[k]||{}}
+function caseSelUI(list,getBd){var M=caseSelMap(),lab=CF.arch?'보관함':'목록';
+  var allCk=h('input',{type:'checkbox',id:'caseSelAll','aria-label':lab+' 전체 선택'}),allCk2=h('input',{type:'checkbox',id:'caseSelAll2'}),selN=h('b',{class:'csel__n',id:'caseSelN'}),
+    dsB=h('button',{class:'btn btn--sm',type:'button',id:'caseDsBtn',text:'정리표 받기',onclick:function(){dsBulkSheet(caseSelIds())}}),clr=h('button',{class:'btn btn--sm btn--line',type:'button',id:'caseSelClr',text:'선택 해제',onclick:function(){Object.keys(M).forEach(function(k){delete M[k]});sync()}}),
+    sst=h('span',{class:'sub csel__st',id:'caseSelSt',role:'status',text:D.dsSt||''});
+  function sync(){var bd=getBd(),n=caseSelIds().length,inL=list.filter(function(c){return M[c.id]}).length,all=list.length>0&&inL===list.length;
+    [allCk,allCk2].forEach(function(k){k.checked=all;k.indeterminate=!all&&inL>0});selN.textContent=n?n+'건 선택':'';dsB.disabled=!n||!!D.dsBusy;dsB.textContent=n?'정리표 받기 ('+n+'건 · zip)':'정리표 받기';clr.hidden=!n;
+    if(bd)[].forEach.call(bd.querySelectorAll('input[data-sel]'),function(k){k.checked=!!M[k.getAttribute('data-sel')];k.closest('tr').classList.toggle('is-sel',k.checked)})}
+  function setAll(on){list.forEach(function(c){if(on)M[c.id]=true;else delete M[c.id]});sync()}
+  allCk.addEventListener('change',function(){setAll(allCk.checked)});allCk2.addEventListener('change',function(){setAll(allCk2.checked)});
+  return {head:allCk,sync:sync,bar:h('div',{class:'csel',id:'caseSelBar'},h('label',{class:'csel__all'},allCk2,'전체 선택 ('+list.length+'건)'),selN,dsB,clr,sst),
+    row:function(c){var ck=h('input',{type:'checkbox','data-sel':c.id,'aria-label':(c.client||c.title||'업무')+' 고르기'});ck.addEventListener('change',function(){if(ck.checked)M[c.id]=true;else delete M[c.id];sync()});return ck}}}
+function caseSelIds(){return Object.keys(caseSelMap()).filter(function(id){var c=caseRow(id);return c&&canViewCase(c)})}
 function dsBulkSheet(ids){ids=ids.filter(function(id){var c=caseRow(id);return c&&canViewCase(c)});if(!ids.length||D.dsBusy)return;
   var cp=h('input',{type:'checkbox',id:'dsBPdf',checked:true}),cw=h('input',{type:'checkbox',id:'dsBDocx',checked:true}),memo=h('input',{type:'checkbox',id:'dsBMemo'});
   wsSheet('정리표 한꺼번에 받기',[h('p',{class:'sub',style:'margin:0 0 8px',text:ids.length+'건의 정리표를 zip 파일 하나로 받습니다. 의뢰인마다 고른 형식의 파일이 하나씩 들어갑니다.'}),
