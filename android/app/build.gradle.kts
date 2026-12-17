@@ -61,6 +61,9 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.biometric)
+    // MainActivity가 FragmentActivity라서 직접 지정한다. biometric 1.1.0이 끌어오는 fragment 1.2.5는
+    // 권한 요청 번호를 16비트로만 받아, 알림 권한을 물을 때 앱이 튕긴다(1.3.0부터 고쳐짐).
+    implementation(libs.androidx.fragment)
     implementation(libs.androidx.work.runtime)
 
     implementation(platform(libs.compose.bom))

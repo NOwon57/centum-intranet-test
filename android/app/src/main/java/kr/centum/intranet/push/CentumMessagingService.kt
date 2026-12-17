@@ -1,5 +1,6 @@
 package kr.centum.intranet.push
 
+import android.net.Uri
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 import kotlinx.coroutines.CoroutineScope
@@ -29,12 +30,20 @@ class CentumMessagingService : FirebaseMessagingService() {
     override fun onMessageReceived(msg: RemoteMessage) {
         val d = msg.data
         val kind = AlertKind.of(d["kind"])
+        // 대화 알림: 지금 보고 있는 대화이거나 알림을 끈 채널이면 띄우지 않는다
         val graph = (application as CentumApp).graph
+        val route = d["route"].orEmpty()
+        val conv = d["conv"] ?: if (route.startsWith("chat/")) Uri.decode(route.removePrefix("chat/")) else null
+        if (conv != null) {
+            val prefs = graph.chatPrefs
+            if (conv == prefs.openChat) return
+            if (conv.startsWith("#") && conv.substring(1) in prefs.muted.value) return
+        }
         // FCM이 이 함수를 오래 기다려 주지 않으므로 설정 읽기는 짧게 끝낸다(기기에 저장된 값)
         val allowed = runBlocking {
             withTimeoutOrNull(3_000) { graph.supabase.auth.awaitInitialization() } // 앱이 꺼져 있다 켜진 경우 저장된 로그인부터 불러온다
             val uid = graph.supabase.auth.currentUserOrNull()?.id ?: return@runBlocking false // 로그아웃한 기기
-            graph.prefs.current(uid).allows(kind, conv = d["conv"], mentioned = d["men"] == "1")
+            graph.prefs.current(uid).allows(kind, conv = conv, mentioned = d["men"] == "1")
         }
         if (!allowed) return
         Notifications.show(

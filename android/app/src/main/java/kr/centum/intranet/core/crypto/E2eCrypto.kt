@@ -3,10 +3,14 @@ package kr.centum.intranet.core.crypto
 import java.math.BigInteger
 import java.security.AlgorithmParameters
 import java.security.KeyFactory
+import java.security.KeyPair
+import java.security.KeyPairGenerator
 import java.security.PrivateKey
 import java.security.PublicKey
 import java.security.SecureRandom
 import java.security.Signature
+import java.security.interfaces.ECPrivateKey
+import java.security.interfaces.ECPublicKey
 import java.security.spec.ECGenParameterSpec
 import java.security.spec.ECParameterSpec
 import java.security.spec.ECPoint
@@ -20,8 +24,11 @@ import javax.crypto.spec.GCMParameterSpec
 import javax.crypto.spec.SecretKeySpec
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.add
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
+import kotlinx.serialization.json.putJsonArray
 import kr.centum.intranet.core.data.long
 import kr.centum.intranet.core.data.obj
 import kr.centum.intranet.core.data.str
@@ -65,6 +72,53 @@ object E2eCrypto {
         return KeyFactory.getInstance("EC").generatePrivate(ECPrivateKeySpec(bn(d), p256))
     }
 
+    // ── 키 만들기(웹 myKeyDoc) ──
+
+    private fun b64u(n: BigInteger): String {
+        val raw = n.toByteArray().let { if (it.size > 32) it.copyOfRange(it.size - 32, it.size) else ByteArray(32 - it.size) + it }
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(raw)
+    }
+
+    /** WebCrypto exportKey('jwk')와 같은 모양 */
+    private fun jwk(kp: KeyPair, ops: List<String>, withPrivate: Boolean): JsonObject {
+        val pub = kp.public as ECPublicKey
+        return buildJsonObject {
+            put("crv", "P-256")
+            if (withPrivate) put("d", b64u((kp.private as ECPrivateKey).s))
+            put("ext", true)
+            putJsonArray("key_ops") { ops.forEach { add(it) } }
+            put("kty", "EC")
+            put("x", b64u(pub.w.affineX))
+            put("y", b64u(pub.w.affineY))
+        }
+    }
+
+    private fun genP256(): KeyPair =
+        KeyPairGenerator.getInstance("EC").apply { initialize(ECGenParameterSpec("secp256r1"), rnd) }.generateKeyPair()
+
+    /**
+     * 키 문서에서 빠진 부분만 채운다(웹 myKeyDoc과 같음). 이미 있는 키는 절대 바꾸지 않는다.
+     * 대화용(priv/pub, ECDH)이 없으면 만들고 at을 적는다. 서명용(spriv/spub, ECDSA)이 없으면 만든다.
+     */
+    fun fillKeyDoc(cur: JsonObject, now: Long = System.currentTimeMillis()): JsonObject {
+        val out = cur.toMutableMap()
+        if (cur.obj("priv") == null || cur.obj("pub") == null) {
+            val kp = genP256()
+            out["priv"] = jwk(kp, listOf("deriveKey"), true); out["pub"] = jwk(kp, emptyList(), false); out["at"] = JsonPrimitive(now)
+        }
+        if (cur.obj("spriv") == null || cur.obj("spub") == null) {
+            val kp = genP256()
+            out["spriv"] = jwk(kp, listOf("sign"), true); out["spub"] = jwk(kp, listOf("verify"), false)
+        }
+        return JsonObject(out)
+    }
+
+    /** 웹 pubJwk: 공개 키 문서(pub/<id>)에는 이 네 칸만 둔다 */
+    fun pubJwk(j: JsonObject): JsonObject = buildJsonObject {
+        j.str("kty")?.let { put("kty", it) }; j.str("crv")?.let { put("crv", it) }
+        j.str("x")?.let { put("x", it) }; j.str("y")?.let { put("y", it) }
+    }
+
     // ── 키 ──
 
     /** 1:1 대화 키(웹 aesFor) */
@@ -103,16 +157,27 @@ object E2eCrypto {
     /** 서명을 확인하고 푼다(웹 openRaw + plain). 보낸 사람의 서명용 공개 키(pub/<from>.s)가 필요하다. */
     fun open(key: SecretKey, senderSignPub: PublicKey, kind: String, cid: String, m: JsonObject): Plain {
         if (!looksValid(m, kind)) throw BadMessage("bad_shape")
+        val o = openBody(key, senderSignPub, kind, cid, m)
+        val f = o.obj("f")?.takeIf { it.str("asset") != null }
+        return Plain(o.str("t") ?: "", f, o.str("k")?.takeIf { Regex("^[A-Za-z0-9_-]{1,40}$").matches(it) } ?: "", o.obj("r"))
+    }
+
+    /** 공감 문서(<대화>/rx). 모양 검사는 대화 종류(dm/room)로, 서명·AAD는 dmrx/roomrx로 한다(웹 openSecure와 같음). 풀린 내용: {x: 이모지, m: 메시지 id} */
+    fun openRx(key: SecretKey, senderSignPub: PublicKey, kind: String, cid: String, m: JsonObject): JsonObject {
+        if (!looksValid(m, kind)) throw BadMessage("bad_shape")
+        return openBody(key, senderSignPub, kind + "rx", cid, m)
+    }
+
+    private fun openBody(key: SecretKey, senderSignPub: PublicKey, kind: String, cid: String, m: JsonObject): JsonObject {
         val from = m.str("from")!!; val at = m.long("at")!!; val kv = kvOf(m); val iv = m.str("iv")!!; val ct = m.str("ct")!!
         val ok = Signature.getInstance("SHA256withECDSA").run {
             initVerify(senderSignPub); update(sigInput(kind, cid, from, at, kv, iv, ct))
             runCatching { verify(p1363ToDer(ub64.decode(m.str("sg")))) }.getOrDefault(false)
         }
         if (!ok) throw BadMessage("bad_sig")
-        val body = gcm(Cipher.DECRYPT_MODE, key, ub64.decode(iv), aad(kind, cid, from, at, kv), ub64.decode(ct))
-        val o = Json.parseToJsonElement(body.toString(Charsets.UTF_8)) as? JsonObject ?: throw BadMessage("bad_body")
-        val f = o.obj("f")?.takeIf { it.str("asset") != null }
-        return Plain(o.str("t") ?: "", f, o.str("k")?.takeIf { Regex("^[A-Za-z0-9_-]{1,40}$").matches(it) } ?: "", o.obj("r"))
+        val body = runCatching { gcm(Cipher.DECRYPT_MODE, key, ub64.decode(iv), aad(kind, cid, from, at, kv), ub64.decode(ct)) }
+            .getOrElse { throw BadMessage("bad_ct") }
+        return Json.parseToJsonElement(body.toString(Charsets.UTF_8)) as? JsonObject ?: throw BadMessage("bad_body")
     }
 
     /** 보내기(웹 sealMsg). 돌려준 JSON을 dmt/<cid>/m 또는 roomt/<cid>/m 에 새 문서로 넣는다. */

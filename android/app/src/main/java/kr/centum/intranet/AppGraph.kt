@@ -11,11 +11,16 @@ import io.github.jan.supabase.storage.Storage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kr.centum.intranet.core.ChatPrefs
 import kr.centum.intranet.core.Server
 import kr.centum.intranet.core.auth.AuthRepository
+import kr.centum.intranet.core.crypto.ChatKeys
 import kr.centum.intranet.core.data.DocStore
+import kr.centum.intranet.data.BlobRepository
+import kr.centum.intranet.data.ChatRepository
 import kr.centum.intranet.data.ConsultRepository
 import kr.centum.intranet.data.MessengerRepository
+import kr.centum.intranet.data.StaffRepository
 import kr.centum.intranet.data.TaskRepository
 import kr.centum.intranet.push.PushTokens
 import kr.centum.intranet.settings.PrefsStore
@@ -37,6 +42,11 @@ class AppGraph(ctx: Context) {
     val pushTokens = PushTokens(ctx, supabase)
     val consults = ConsultRepository(docs)
     val tasks = TaskRepository(docs)
-    val messenger = MessengerRepository(docs)
+    val staff = StaffRepository(supabase, docs)
+    val chatPrefs = ChatPrefs(ctx)
+    val keys = ChatKeys(docs)
+    val messenger = MessengerRepository(docs, chatPrefs)
+    val chat = ChatRepository(docs, keys, chatPrefs)
+    val blobs = BlobRepository(ctx, supabase)
     val prefs = PrefsStore(ctx, supabase)
 }

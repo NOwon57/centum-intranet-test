@@ -23,6 +23,9 @@ data class Task(
     val members: Set<String>,
     val archived: Boolean,
     val updatedAt: Long,
+    /** 완료 확인을 요청한 사람·때(웹 wsUp status:'review') */
+    val reqBy: String? = null,
+    val reqAt: Long = 0L,
 ) {
     /** 웹 wsMine: 함께 하는 업무면 구성원인지, 아니면 지금 맡은 사람인지 */
     fun isMine(uid: String) = if (kind == "group") uid in members else cur == uid
@@ -55,6 +58,8 @@ class TaskRepository(private val docs: DocStore) {
             members = mem,
             archived = bool("archived") == true,
             updatedAt = long("updatedAt") ?: 0L,
+            reqBy = str("reqBy"),
+            reqAt = long("reqAt") ?: 0L,
         )
     }
 }

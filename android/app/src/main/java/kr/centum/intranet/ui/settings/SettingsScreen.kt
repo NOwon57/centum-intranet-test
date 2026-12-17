@@ -30,12 +30,12 @@ import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -68,6 +68,8 @@ import kr.centum.intranet.settings.RemindScope
 import kr.centum.intranet.settings.planReminders
 import kr.centum.intranet.settings.remindLabel
 import kr.centum.intranet.ui.OfficeViewModel
+import kr.centum.intranet.ui.AppHeader
+import kr.centum.intranet.ui.LogoutButton
 import kr.centum.intranet.ui.StaffInfo
 import kr.centum.intranet.ui.theme.Centum
 
@@ -76,7 +78,7 @@ private val mdhm = DateTimeFormatter.ofPattern("M월 d일 HH:mm")
 
 /** 설정 탭: 내 정보 · 알림 켜기/끄기 · 상담 예약 알림 · 메신저 알림 · 앱 정보 */
 @Composable
-fun SettingsScreen(vm: OfficeViewModel, openChatAlerts: () -> Unit) {
+fun SettingsScreen(vm: OfficeViewModel, onSignOut: () -> Unit, openChatAlerts: () -> Unit) {
     val ctx = LocalContext.current
     val p by vm.prefs.collectAsStateWithLifecycle()
     val info by vm.myStaff.collectAsStateWithLifecycle()
@@ -91,6 +93,8 @@ fun SettingsScreen(vm: OfficeViewModel, openChatAlerts: () -> Unit) {
 
     fun set(f: (NotifyPrefs) -> NotifyPrefs) = vm.updatePrefs(f)
 
+    Column(Modifier.fillMaxSize().background(Centum.Paper)) {
+    AppHeader("설정") { LogoutButton(onSignOut) }
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
 
         // ── 내 정보 ──
@@ -122,7 +126,7 @@ fun SettingsScreen(vm: OfficeViewModel, openChatAlerts: () -> Unit) {
                     onClick = { set { it.copy(remindMinutes = if (on) it.remindMinutes - min else (it.remindMinutes + min).sortedDescending()) } },
                     label = { Text(label) },
                     leadingIcon = if (on) ({ Icon(Icons.Outlined.Check, null, Modifier.size(16.dp)) }) else null,
-                    colors = FilterChipDefaults.filterChipColors(selectedContainerColor = Centum.ApricotSoft),
+                    colors = FilterChipDefaults.filterChipColors(selectedContainerColor = Centum.NavySoft, selectedLabelColor = Centum.Navy, selectedLeadingIconColor = Centum.Navy),
                 )
             }
             Label("어떤 상담을 알릴까요?")
@@ -149,7 +153,7 @@ fun SettingsScreen(vm: OfficeViewModel, openChatAlerts: () -> Unit) {
         Group(p.enabled) {
             Note("대화 종류마다 기본값을 정하고, 대화별로 따로 바꿀 수 있습니다.")
             ConvType.entries.forEach { t ->
-                Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp)) {
+                Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp)) {
                     Text(t.label, fontWeight = FontWeight.SemiBold)
                     val hint = when {
                         t == ConvType.DM -> "1:1 대화라 모든 메시지가 나에게 온 글입니다."
@@ -171,9 +175,7 @@ fun SettingsScreen(vm: OfficeViewModel, openChatAlerts: () -> Unit) {
         NavRow("휴대폰 알림 설정", "소리·진동을 알림 종류마다 바꿉니다") {
             ctx.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, ctx.packageName))
         }
-        Box(Modifier.fillMaxWidth().padding(16.dp)) {
-            OutlinedButton(onClick = { vm.signOut() }, modifier = Modifier.fillMaxWidth()) { Text("로그아웃", color = Centum.Danger) }
-        }
+    }
     }
 }
 
@@ -182,26 +184,26 @@ fun modesFor(t: ConvType): List<ChatMode> = if (t.supportsMention) ChatMode.entr
 @Composable
 private fun ProfileCard(me: StaffInfo) {
     Surface(
-        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
-        shape = RoundedCornerShape(16.dp), color = Centum.ApricotSoft,
+        Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 4.dp),
+        shape = RoundedCornerShape(18.dp), color = Centum.Navy,
     ) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(52.dp).background(Centum.Ink, CircleShape), contentAlignment = Alignment.Center) {
-                Text(me.name.take(1), color = Color.White, style = MaterialTheme.typography.titleLarge)
+            Box(Modifier.size(52.dp).background(Centum.Gold, CircleShape), contentAlignment = Alignment.Center) {
+                Text(me.name.take(1), color = Centum.Navy, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             }
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(me.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(me.name, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Centum.Paper)
                     Spacer(Modifier.width(8.dp))
-                    Text(me.rankLabel, style = MaterialTheme.typography.labelMedium, color = Centum.ApricotDeep)
+                    Text(me.rankLabel, style = MaterialTheme.typography.labelMedium, color = Centum.Gold)
                 }
                 listOfNotNull(me.dept, me.title).filter { it.isNotBlank() }.joinToString(" · ").takeIf { it.isNotEmpty() }?.let {
-                    Text(it, color = Centum.Ink2)
+                    Text(it, color = Centum.Paper)
                 }
-                Text("아이디 ${me.login}", style = MaterialTheme.typography.bodySmall, color = Centum.Muted)
+                Text("아이디 ${me.login}", style = MaterialTheme.typography.bodySmall, color = Centum.OnNavyMuted)
                 me.approvedAt?.let {
-                    Text("승인 ${Instant.ofEpochMilli(it).atZone(OFFICE_ZONE).format(ymd)}", style = MaterialTheme.typography.bodySmall, color = Centum.Muted)
+                    Text("승인 ${Instant.ofEpochMilli(it).atZone(OFFICE_ZONE).format(ymd)}", style = MaterialTheme.typography.bodySmall, color = Centum.OnNavyMuted)
                 }
             }
         }
@@ -210,16 +212,16 @@ private fun ProfileCard(me: StaffInfo) {
 
 @Composable
 private fun Section(title: String) {
-    Text(title, Modifier.padding(start = 16.dp, top = 24.dp, bottom = 6.dp), style = MaterialTheme.typography.titleSmall, color = Centum.ApricotDeep)
+    Text(title, Modifier.padding(start = 20.dp, top = 24.dp, bottom = 6.dp), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = Centum.GoldDeep)
 }
 
 @Composable
 private fun Label(text: String) =
-    Text(text, Modifier.padding(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 6.dp), style = MaterialTheme.typography.bodyMedium)
+    Text(text, Modifier.padding(start = 20.dp, end = 20.dp, top = 10.dp, bottom = 6.dp), style = MaterialTheme.typography.bodyMedium)
 
 @Composable
 private fun Note(text: String) =
-    Text(text, Modifier.padding(horizontal = 16.dp, vertical = 6.dp), style = MaterialTheme.typography.bodySmall, color = Centum.Muted)
+    Text(text, Modifier.padding(horizontal = 20.dp, vertical = 6.dp), style = MaterialTheme.typography.bodySmall, color = Centum.Muted)
 
 /** 전체 알림이 꺼지면 아래 항목을 흐리게 하고 못 누르게 한다 */
 @Composable
@@ -233,14 +235,17 @@ private fun Group(enabled: Boolean, content: @Composable () -> Unit) {
 @Composable
 private fun SwitchRow(title: String, sub: String, on: Boolean, onChange: (Boolean) -> Unit) {
     Row(
-        Modifier.fillMaxWidth().clickable { onChange(!on) }.padding(horizontal = 16.dp, vertical = 10.dp),
+        Modifier.fillMaxWidth().clickable { onChange(!on) }.padding(horizontal = 20.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
             Text(title)
             Text(sub, style = MaterialTheme.typography.bodySmall, color = Centum.Muted)
         }
-        Switch(checked = on, onCheckedChange = onChange)
+        Switch(
+            checked = on, onCheckedChange = onChange,
+            colors = SwitchDefaults.colors(checkedTrackColor = Centum.Navy, checkedThumbColor = Centum.Paper),
+        )
     }
 }
 
@@ -258,7 +263,7 @@ private fun NavRow(title: String, sub: String, onClick: () -> Unit) {
 
 @Composable
 private fun InfoRow(title: String, value: String) {
-    Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp)) {
+    Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 10.dp)) {
         Text(title, Modifier.weight(1f))
         Text(value, color = Centum.Muted)
     }
@@ -266,7 +271,7 @@ private fun InfoRow(title: String, value: String) {
 
 @Composable
 private fun Warning(text: String, action: String, onClick: () -> Unit) {
-    Surface(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), shape = RoundedCornerShape(12.dp), color = Color(0xFFFDF3E4)) {
+    Surface(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 6.dp), shape = RoundedCornerShape(12.dp), color = Centum.WarnSoft) {
         Row(Modifier.padding(start = 12.dp, end = 4.dp, top = 4.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Outlined.WarningAmber, null, tint = Centum.Warn, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(8.dp))
@@ -279,7 +284,7 @@ private fun Warning(text: String, action: String, onClick: () -> Unit) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun <T> ChipRow(items: List<T>, chip: @Composable (T) -> Unit) {
-    FlowRow(Modifier.padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { items.forEach { chip(it) } }
+    FlowRow(Modifier.padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) { items.forEach { chip(it) } }
 }
 
 @Composable
@@ -289,13 +294,13 @@ fun <T> Segmented(
     inset: Boolean = true,
     onPick: (T) -> Unit,
 ) {
-    SingleChoiceSegmentedButtonRow(modifier.fillMaxWidth().then(if (inset) Modifier.padding(horizontal = 16.dp) else Modifier)) {
+    SingleChoiceSegmentedButtonRow(modifier.fillMaxWidth().then(if (inset) Modifier.padding(horizontal = 20.dp) else Modifier)) {
         options.forEachIndexed { i, o ->
             SegmentedButton(
                 selected = o == selected,
                 onClick = { onPick(o) },
                 shape = SegmentedButtonDefaults.itemShape(i, options.size),
-                colors = SegmentedButtonDefaults.colors(activeContainerColor = Centum.ApricotSoft),
+                colors = SegmentedButtonDefaults.colors(activeContainerColor = Centum.NavySoft, activeContentColor = Centum.Navy),
             ) { Text(label(o), maxLines = 1) }
         }
     }
