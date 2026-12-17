@@ -4804,6 +4804,12 @@ a.ccb__row:hover,.ccb__more:hover{border-color:var(--apricot-deep)}
 .lb-seal{display:block;width:96px;height:96px;object-fit:contain;border:1px dashed var(--line);background:repeating-conic-gradient(#f4efea 0 25%,#fff 0 50%) 0 0/12px 12px;margin-top:4px}
 .lb-seal--sm{width:64px;height:64px;margin-top:10px}
 .lb-sealrow{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px}
+.ofc-img{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ofc-ims{display:flex;gap:14px;margin-top:6px}
+.ofc-ims figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+.ofc-none{display:grid!important;place-items:center;color:var(--muted);font-size:calc(12px + var(--fzs))}
+#ofcCard{margin-bottom:18px}
+#ofcCard .ofc-card{padding:16px 18px}
 /* 정산 */
 /* 업무 창 기본 정보: 수임 법무사 · 비용 나누기 */
 .fsx-seg{display:flex;flex-wrap:wrap;gap:6px 14px}
@@ -6107,6 +6113,7 @@ tr[data-fk] .pill--new{margin-left:14px}
       <!-- 직원 관리 (대표 전용) -->
       <section class="panel" id="tab-staff" hidden>
         <div class="panel__head"><h2>직원 관리</h2><p>직원 등록과 승인은 대표만 할 수 있습니다. 승인된 직원만 인트라넷에 들어올 수 있습니다.</p><button class="btn btn--sm" id="staffToggle" type="button">+ 직원 직접 등록</button></div>
+        <div id="ofcCard"></div>
         <form class="card sheet" id="staffForm" hidden>
           <div class="field field--full" id="sfSearch"><label for="sfQ">등록할 계정 찾기 (같은 조직의 Claude 계정 이름으로 검색)</label><input class="inp" id="sfQ" type="search" autocomplete="off" placeholder="이름 입력"><div class="filters" id="sfHits" style="margin:8px 0 0"></div></div>
           <div class="field field--full"><span class="lb">계정</span><div id="sfPick" style="font-size:calc(15px + var(--fzm));font-weight:500">아직 선택하지 않았습니다.</div></div>
@@ -6605,8 +6612,8 @@ function enterIntra(){
   var db=C.db;
   db.collection('orgcfg').doc('perm').onSnapshot(function(sn){S.perm=sn.exists?sn.data():null;applyPerm();drawStSet()},function(){});
   db.collection('orgcfg').doc('feeTpl').onSnapshot(function(sn){S.feeTpl=sn.exists?sn.data():null;var c=curCase();if(c&&D.tab==='work')drawFee(c)},function(){});
-  db.collection('orgcfg').doc('office').onSnapshot(function(sn){S.office=sn.exists?sn.data():null;var c=curCase();if(c&&D.tab==='work')drawFee(c)},function(){});
-  db.collection('orgcfg').doc('lawbiz').onSnapshot(function(sn){S.lawbiz=sn.exists?sn.data():null;var c=curCase();if(c&&D.tab==='work')drawFee(c);if(LG.on)lgRender()},function(){});
+  db.collection('orgcfg').doc('office').onSnapshot(function(sn){S.office=sn.exists?sn.data():null;var c=curCase();if(c&&D.tab==='work')drawFee(c);officeDraw();if(LG.on)lgRender()},function(){});
+  db.collection('orgcfg').doc('lawbiz').onSnapshot(function(sn){S.lawbiz=sn.exists?sn.data():null;officeDraw();var c=curCase();if(c&&D.tab==='work')drawFee(c);if(LG.on)lgRender()},function(){});
   db.collection('orgcfg').doc('inst').onSnapshot(function(sn){S.instCfg=sn.exists?sn.data():null;insAfterCases()},function(){});
   db.collection('orgcfg').doc('steps').onSnapshot(function(sn){S.stCfg=sn.exists?sn.data():null},function(){}); /* 옛 16단계 이름·완료 조건(옮기기·옛 체크리스트 파일 읽기에만) */
   if(OWNER)db.collection('orgcfg').doc('perm').collection('log').orderBy('at','desc').limit(20).onSnapshot(function(s){S.permLog=rows(s);renderPerm()},function(){});
@@ -6780,7 +6787,7 @@ function renderPerm(){var box=$('#permBox');if(!box||!OWNER)return;box.textConte
 async function savePerm(k,r,v,cb){if(!OWNER||!C||!C.db)return;var cur=JSON.parse(JSON.stringify((S.perm&&S.perm.r)||{})),from=permFor(k,r);cur[r]=cur[r]||{};cur[r][k]=!!v;cb.disabled=true;
   try{await C.db.collection('orgcfg').doc('perm').set({r:cur,at:Date.now(),by:ME});await C.db.collection('orgcfg').doc('perm').collection('log').add({at:Date.now(),by:ME,r:r,k:k,from:from,to:!!v});note($('#permNote'),'','저장했습니다. 그 계급의 화면에 바로 반영됩니다.')}
   catch(e){cb.checked=from;note($('#permNote'),'bad','저장하지 못했습니다. 권한표는 대표만 바꿀 수 있습니다.')}cb.disabled=false}
-function renderStaff(){
+function renderStaff(){officeDraw();
   if(!OWNER)return;renderPerm();
   /* 시안 저장소 규칙상 직원 명단·인사 장부는 페이지 소유자(대표 개발자)만 쓸 수 있다. 대표 법무사는 명단을 보고 권한표를 정한다. */
   $('#staffToggle').hidden=!DEV;var sn=$('#staffDevNote');if(!sn){sn=h('div',{class:'note',id:'staffDevNote'});$('#reqList').before(sn)}sn.hidden=DEV;
@@ -9278,7 +9285,11 @@ function d8(v){return v?String(v).replace(/-/g,'.'):''}
 function f2Esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function f2Tpls(){var l=S.feeTpl&&S.feeTpl.list;if(!l)return F2_TPL0.map(function(x){return Object.assign({seed:true},x)});
   return Object.keys(l).map(function(id){return Object.assign({id:id},l[id])}).filter(function(x){return x&&!x.del&&typeof x.name==='string'&&Array.isArray(x.items)}).sort(function(a,b){return (a.o||0)-(b.o||0)||(a.at||0)-(b.at||0)})}
-function f2Office(){var o=S.office||{},t=function(k,d){return typeof o[k]==='string'&&o[k].trim()?o[k].trim():d};return {name:t('name',OFFICE.name),tel:t('tel',OFFICE.tel),account:t('account',''),addr:t('addr',''),biz:t('biz','')}}
+/* 사무소 정보(v222): orgcfg/office 하나. 비어 있는 칸은 예전에 장부 「사업자 정보」(orgcfg/lawbiz)에 적어 둔 값을 쓴다 */
+var OFC_F=[['name','사무소 이름','예) 센텀법무사'],['ceo','대표자','예) 정욱상'],['biz','사업자등록번호','000-00-00000'],['tel','대표전화','051-000-0000'],['fax','팩스','051-000-0000'],['email','이메일','예) office@example.com'],['addr','주소','예) (48059) 부산광역시 해운대구 센텀중앙로 48, 1712호'],['account','입금 계좌','예) 부산은행 000-0000-0000-00 (예금주 센텀법무사)']];
+function f2Office(){var o=S.office||{},l=typeof lbOffice==='function'?lbOffice():{},t=function(k,d){var v=typeof o[k]==='string'&&o[k].trim()?o[k].trim():typeof l[k]==='string'&&l[k].trim()?l[k].trim():'';return v||d||''},img=function(k){var v=typeof o[k]==='string'&&/^[0-9a-f]{32}$/.test(o[k])?o[k]:k==='seal'&&typeof l.seal==='string'&&/^[0-9a-f]{32}$/.test(l.seal)?l.seal:'';return v};
+  return {name:t('name',OFFICE.name),ceo:t('ceo'),biz:t('biz'),tel:t('tel',OFFICE.tel),fax:t('fax'),email:t('email'),addr:t('addr'),account:t('account'),seal:img('seal'),sign:img('sign')}}
+function canOffice(){return !!ME&&(OWNER||DEV)} /* 대표 법무사·대표 개발자 */
 function canFeeAdmin(){return OWNER||permOk('feeAdmin')}
 function f2Vat(x){return x.vat?Math.round(x.amt*0.1):0}
 function addMon(d,k){var y=+d.slice(0,4),m=+d.slice(5,7)-1+k,day=+d.slice(8,10);y+=Math.floor(m/12);m=((m%12)+12)%12;var dim=new Date(y,m+1,0).getDate();return y+'-'+String(m+1).padStart(2,'0')+'-'+String(Math.min(day,dim)).padStart(2,'0')}
@@ -9321,7 +9332,7 @@ function f2Out(c){var F=fee2Of(c);if(!F.total&&!F.pays.length&&!F.bills.length)r
     rows:F.rows.map(function(r){return {l:r.l,d:r.d,a:r.a,got:r.got,st:r.st}}),next:F.next?{l:F.next.l,d:F.next.d,a:F.next.a-F.next.got}:null,
     pays:F.pays.slice(-30).map(function(p){return {d:p.date,a:p.refund?-p.amt:p.amt}}),bills:F.bills.slice(0,10).map(function(b){return {no:b.no,at:b.at,ver:b.ver,snap:b.snap}})}}
 /* 비용계산서: 발행하면 그때 내용(snap)을 고정해 둔다. 금액이 바뀌면 「재발행 필요」. */
-function f2Snap(c,F,ver){var o=f2OfficeFor(c),ci=ciOf(c);return {ver:ver,office:{name:o.name,tel:o.tel,addr:o.addr,biz:o.biz,ceo:o.ceo,seal:o.seal},account:F.account||o.account,client:c.client||'',title:c.title||'',type:c.type||'',caseNo:ci.no||'',court:ci.court||'',
+function f2Snap(c,F,ver){var o=f2OfficeFor(c),ci=ciOf(c);return {ver:ver,office:{name:o.name,tel:o.tel,addr:o.addr,biz:o.biz,ceo:o.ceo,seal:o.seal,sign:o.sign,fax:o.fax,email:o.email},account:F.account||o.account,client:c.client||'',title:c.title||'',type:c.type||'',caseNo:ci.no||'',court:ci.court||'',
   items:F.items.map(function(x){return {t:x.t,kind:x.kind,amt:x.amt,vat:f2Vat(x)}}),total:F.total,vat:F.vat,paid:F.paid,remain:F.remain,rows:ver===2?F.rows.map(function(r){return {l:r.l,d:r.d,a:r.a}}):[]}}
 function f2Sig(s){return JSON.stringify([s.items,s.total,(s.rows||[]).map(function(r){return [r.l,r.d,r.a]})])}
 function f2Stale(c,F){var b=F.bills[0];if(!b)return false;return f2Sig(f2Snap(c,F,b.ver===2?2:1))!==f2Sig(b.snap)}
@@ -9332,13 +9343,13 @@ function f2BillHtml(b){var s=b.snap||{},E=f2Esc,W=function(n){return (Math.round
   return '<!doctype html><html><head><meta charset="utf-8"><title>비용계산서 '+E(b.no)+'</title><style>body{font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;font-size:10.5pt;color:#111;margin:28px 34px;line-height:1.55}'+
     'h1{font-size:20pt;text-align:center;letter-spacing:.3em;margin:0 0 4px}.no{text-align:center;color:#666;font-size:9.5pt;margin-bottom:18px}h2{font-size:11.5pt;margin:20px 0 6px;border-bottom:1px solid #c9a264;padding-bottom:3px}'+
     'table{border-collapse:collapse;width:100%}th,td{border:1px solid #bbb;padding:5px 8px;text-align:left}th{background:#f6f1e7;font-weight:600}.r{text-align:right}.tot td{font-weight:700;background:#faf7f0}.meta td{border:0;padding:2px 0}.meta td:first-child{width:90px;color:#555}'+
-    '.acct{margin-top:16px;padding:10px 12px;border:1px solid #c9a264;background:#fbf8f1}.foot{margin-top:28px;text-align:right}.foot b{font-size:13pt}.seal{width:58px;height:58px;object-fit:contain;vertical-align:middle;margin-left:6px}</style></head><body>'+
+    '.acct{margin-top:16px;padding:10px 12px;border:1px solid #c9a264;background:#fbf8f1}.foot{margin-top:28px;text-align:right}.foot b{font-size:13pt}.sign{height:34px;max-width:110px;object-fit:contain;vertical-align:middle;margin-left:8px}.seal{width:58px;height:58px;object-fit:contain;vertical-align:middle;margin-left:6px}</style></head><body>'+
     '<h1>비용계산서</h1><div class="no">발행번호 '+E(b.no)+' · 발행일 '+E(d8(ymdOf(b.at||Date.now())))+(s.ver===2?' · 할부 일정 포함':'')+'</div>'+
     '<table class="meta"><tr><td>의뢰인</td><td>'+E(s.client)+' 님</td></tr><tr><td>업무</td><td>'+E(s.title)+(s.type?' ('+E(s.type)+')':'')+'</td></tr>'+(s.caseNo?'<tr><td>사건번호</td><td>'+E((s.court?s.court+' ':'')+s.caseNo)+'</td></tr>':'')+'</table>'+
     '<h2>비용 내역</h2><table><tr><th style="width:36px">#</th><th>항목</th><th>분류</th><th class="r">금액</th><th class="r">부가세</th><th class="r">합계</th></tr>'+it+
     '<tr class="tot"><td colspan="5">총 비용'+(s.vat?' (부가세 '+W(s.vat)+'원 포함)':'')+'</td><td class="r">'+W(s.total)+'원</td></tr></table>'+sc+
     (s.account?'<div class="acct">입금 계좌: <b>'+E(s.account)+'</b><br><small>입금하실 때 예금주를 꼭 확인해 주세요.</small></div>':'')+
-    '<div class="foot"><b>'+E(o.name||'')+'</b>'+(o.ceo?' 대표 '+E(o.ceo):'')+(o.seal&&/^[0-9a-f]{32}$/.test(o.seal)?'<img class="seal" src="'+location.origin+'/centum-intranet-test/_blob/'+o.seal+'" alt="직인">':'')+'<br>'+(o.addr?E(o.addr)+'<br>':'')+(o.tel?'전화 '+E(o.tel):'')+(o.biz?' · 사업자등록번호 '+E(o.biz):'')+'</div></body></html>'}
+    '<div class="foot"><b>'+E(o.name||'')+'</b>'+(o.ceo?' 대표 '+E(o.ceo):'')+(o.sign&&/^[0-9a-f]{32}$/.test(o.sign)?'<img class="sign" src="'+location.origin+'/centum-intranet-test/_blob/'+o.sign+'" alt="서명">':'')+(o.seal&&/^[0-9a-f]{32}$/.test(o.seal)?'<img class="seal" src="'+location.origin+'/centum-intranet-test/_blob/'+o.seal+'" alt="직인">':'')+'<br>'+(o.addr?E(o.addr)+'<br>':'')+(o.tel?'전화 '+E(o.tel):'')+(o.biz?' · 사업자등록번호 '+E(o.biz):'')+'</div></body></html>'}
 function f2Print(html){var f=h('iframe',{style:'position:fixed;right:0;bottom:0;width:0;height:0;border:0','aria-hidden':'true'});document.body.appendChild(f);var d=f.contentWindow.document;d.open();d.write(html);d.close();
   setTimeout(function(){try{f.contentWindow.focus();f.contentWindow.print()}catch(e){}setTimeout(function(){f.remove()},60000)},300)}
 
@@ -9371,8 +9382,8 @@ function f2PlanPan(c,F,ok,adm,box){var canAmt=ok&&(adm||F.total===0),ed=F.items.
   card.appendChild(h('div',{class:'fe__hd'},h('h4',{text:'보수 항목'}),h('span',{class:'fe__tools'},canAmt?ts:null,canAmt?h('button',{class:'btn btn--sm btn--line',type:'button',id:'f2TplGo',text:'양식 불러오기',onclick:function(){var t=tpls.filter(function(x){return x.id===ts.value})[0];if(!t){ts.focus();return}
       ed.forEach(function(x){if(F.items.some(function(y){return y.id===x.id}))gone.push(x.id)});var now=Date.now();ed=t.items.map(function(x,i){return {id:'i'+now.toString(36)+i,t:String(x.t||''),kind:F2_KIND[x.kind]?x.kind:'fee',amt:n0(x.amt),vat:!!x.vat,o:i,nw:1}});D.f2Tpl=t.id;rows();mark();note(nt,'','「'+t.name+'」 양식을 불러왔습니다. 금액을 확인하고 「보수 저장」을 누르세요.')}}):null,
     canStSet()?h('button',{class:'btn btn--sm btn--line',type:'button',id:'f2TplEdit','data-ro-ok':'1','aria-expanded':D.f2TplEd?'true':'false',text:D.f2TplEd?'양식 관리 닫기':'양식 관리',onclick:function(){D.f2TplEd=!D.f2TplEd;drawFee(curCase(),true)}}):null,
-    OWNER?h('button',{class:'btn btn--sm btn--line',type:'button',id:'f2OfcEdit','data-ro-ok':'1','aria-expanded':D.f2Ofc?'true':'false',text:D.f2Ofc?'사무소 정보 닫기':'사무소 정보',onclick:function(){D.f2Ofc=!D.f2Ofc;drawFee(curCase(),true)}}):null)));
-  if(D.f2TplEd&&canStSet())card.appendChild(f2TplEditor());if(D.f2Ofc&&OWNER)card.appendChild(f2OfficeEditor());
+    OWNER?h('button',{class:'btn btn--sm btn--line',type:'button',id:'f2OfcEdit','data-ro-ok':'1','aria-expanded':D.f2Ofc?'true':'false',text:'사무소 정보',onclick:function(){officeSheet()}}):null)));
+  if(D.f2TplEd&&canStSet())card.appendChild(f2TplEditor());
   var tb=h('table',{class:'tbl fe__t',id:'f2ItT'}),body=h('tbody'),foot=h('tfoot');tb.appendChild(h('thead',null,h('tr',null,h('th',{text:'항목'}),h('th',{text:'분류'}),h('th',{class:'num',text:'금액(원)'}),h('th',{class:'num',text:'부가세 10%'}),h('th',{class:'num',text:'합계'}),canAmt?h('th',{text:''}):null)));tb.appendChild(body);tb.appendChild(foot);
   var save=h('button',{class:'btn btn--sm',type:'button',id:'f2ItSave',disabled:true,text:'보수 저장',onclick:async function(){var items={},bad=ed.filter(function(x){return !x.t.trim()});if(bad.length){note(nt,'bad','항목 이름을 적어 주세요.');return}
       ed.forEach(function(x,i){items[x.id]={t:x.t.trim().slice(0,60),kind:x.kind,amt:n0(x.amt),vat:!!x.vat,o:i,del:false}});gone.forEach(function(id){items[id]={del:true}});
@@ -9533,12 +9544,6 @@ function f2TplEditor(){var tpls=f2Tpls(),cur=tpls.filter(function(t){return t.id
   box.appendChild(list);
   box.appendChild(h('div',{class:'fe__acts'},h('button',{class:'btn btn--sm btn--line',type:'button',id:'f2TplAddIt',text:'+ 항목',onclick:function(){its.push({t:'',kind:'cost',amt:0,vat:false});rows()}}),
     h('button',{class:'btn btn--sm',type:'button',id:'f2TplSave',text:'양식 저장',onclick:function(){save(false)}}),cur?h('button',{class:'btn btn--sm btn--del',type:'button',id:'f2TplDel',text:'양식 지우기',onclick:function(){save(true)}}):null,nt));return box}
-function f2OfficeEditor(){var o=f2Office(),box=h('div',{class:'fe__ted',id:'f2OfcEd'}),nt=h('div',{class:'note',role:'status',hidden:true});
-  var f={name:h('input',{class:'inp',id:'f2OName',maxlength:'40',value:o.name}),tel:h('input',{class:'inp',id:'f2OTel',maxlength:'20',value:o.tel}),account:h('input',{class:'inp',id:'f2OAcct',maxlength:'80',value:o.account,placeholder:'예) 부산은행 000-0000-0000-00 (예금주 센텀법무사사무소)'}),addr:h('input',{class:'inp',id:'f2OAddr',maxlength:'80',value:o.addr}),biz:h('input',{class:'inp',id:'f2OBiz',maxlength:'20',value:o.biz})};
-  box.appendChild(h('p',{class:'sub',style:'margin:0 0 8px;font-size:calc(12.5px + var(--fzs))',text:'비용계산서 머리와 의뢰인 조회 화면의 기본 입금 계좌로 씁니다. 대표만 고칠 수 있습니다.'}));
-  box.appendChild(h('div',{class:'fe__form'},h('label',null,h('span',{text:'사무소 이름'}),f.name),h('label',null,h('span',{text:'전화'}),f.tel),h('label',{class:'grow'},h('span',{text:'입금 계좌'}),f.account),h('label',{class:'grow'},h('span',{text:'주소'}),f.addr),h('label',null,h('span',{text:'사업자등록번호'}),f.biz)));
-  box.appendChild(h('div',{class:'fe__acts'},h('button',{class:'btn btn--sm',type:'button',id:'f2OSave',text:'사무소 정보 저장',onclick:async function(){var v={};Object.keys(f).forEach(function(k){v[k]=f[k].value.trim()});v.at=Date.now();v.by=ME||null;
-    try{await C.db.collection('orgcfg').doc('office').set(v);note(nt,'','저장했습니다.')}catch(e){note(nt,'bad','저장하지 못했습니다.')}}}),nt));return box}
 
 /* ── 오늘 칸·대표 현황·보드 ── */
 function f2Mine(c){return OWNER||caseMine(c)||(canInst()&&insMgr(c)===ME)} /* v165: 할부 담당자도 오늘 할 일에 수임료 납부가 보인다 */
@@ -13330,12 +13335,12 @@ function s4RcpHtml(c,ps){var E=f2Esc,W=function(n){return (Math.round(n)||0).toL
   return '<!doctype html><html><head><meta charset="utf-8"><title>영수증 '+E(no)+'</title><style>body{font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;font-size:10.5pt;color:#111;margin:28px 34px;line-height:1.55}'+
     'h1{font-size:22pt;text-align:center;letter-spacing:.6em;margin:0 0 4px;padding-left:.6em}.no{text-align:center;color:#666;font-size:9.5pt;margin-bottom:18px}h2{font-size:11.5pt;margin:20px 0 6px;border-bottom:1px solid #c9a264;padding-bottom:3px}'+
     'table{border-collapse:collapse;width:100%}th,td{border:1px solid #bbb;padding:6px 9px;text-align:left}th{background:#f6f1e7;font-weight:600}.r{text-align:right}.meta th{width:96px}.amt td{font-size:14pt;font-weight:700}.amt small{font-size:10pt;font-weight:400;color:#444}.tot td{font-weight:700;background:#faf7f0}'+
-    '.say{margin:28px 0 8px;text-align:center;font-size:12pt}.day{text-align:center;margin:0 0 28px}.foot{text-align:right}.foot b{font-size:13pt}.seal{width:58px;height:58px;object-fit:contain;vertical-align:middle;margin-left:6px}</style></head><body>'+
+    '.say{margin:28px 0 8px;text-align:center;font-size:12pt}.day{text-align:center;margin:0 0 28px}.foot{text-align:right}.foot b{font-size:13pt}.sign{height:34px;max-width:110px;object-fit:contain;vertical-align:middle;margin-left:8px}.seal{width:58px;height:58px;object-fit:contain;vertical-align:middle;margin-left:6px}</style></head><body>'+
     '<h1>영수증</h1><div class="no">No. '+E(no)+'</div>'+
     '<table class="meta"><tr><th>성명</th><td>'+E(c.client||'')+' 귀하</td></tr><tr><th>사건</th><td>'+E(c.title||'')+(ci.no?' · '+E((ci.court?ci.court+' ':'')+ci.no):'')+'</td></tr><tr class="amt"><th>금액</th><td>일금 '+wonKor(sum)+'원정 <small>(₩'+W(sum)+')</small></td></tr></table>'+
     '<h2>내역</h2><table><tr><th style="width:36px">#</th><th style="width:110px">받은 날</th><th>내용</th><th style="width:90px">방법</th><th class="r" style="width:120px">금액(원)</th></tr>'+rows+'<tr class="tot"><td colspan="4">합계</td><td class="r">'+W(sum)+'</td></tr></table>'+
     '<p class="say">위 금액을 정히 영수합니다.</p><p class="day">'+td.slice(0,4)+'년 '+(+td.slice(5,7))+'월 '+(+td.slice(8,10))+'일</p>'+
-    '<div class="foot"><b>'+E(o.name||'')+'</b>'+(o.ceo?' 대표 '+E(o.ceo):'')+(o.seal&&/^[0-9a-f]{32}$/.test(o.seal)?'<img class="seal" src="'+location.origin+'/centum-intranet-test/_blob/'+o.seal+'" alt="직인">':'')+'<br>'+(o.addr?E(o.addr)+'<br>':'')+(o.tel?'전화 '+E(o.tel):'')+(o.biz?' · 사업자등록번호 '+E(o.biz):'')+'</div></body></html>'}
+    '<div class="foot"><b>'+E(o.name||'')+'</b>'+(o.ceo?' 대표 '+E(o.ceo):'')+(o.sign&&/^[0-9a-f]{32}$/.test(o.sign)?'<img class="sign" src="'+location.origin+'/centum-intranet-test/_blob/'+o.sign+'" alt="서명">':'')+(o.seal&&/^[0-9a-f]{32}$/.test(o.seal)?'<img class="seal" src="'+location.origin+'/centum-intranet-test/_blob/'+o.seal+'" alt="직인">':'')+'<br>'+(o.addr?E(o.addr)+'<br>':'')+(o.tel?'전화 '+E(o.tel):'')+(o.biz?' · 사업자등록번호 '+E(o.biz):'')+'</div></body></html>'}
 function s4Receipt(c,ps){if(!ps.length){wsToast('출력할 입금이 없습니다.');return}D.s4rcp=s4RcpHtml(c,ps);f2Print(D.s4rcp)}
 
 /* ── 전체 파일 탭 ── */
@@ -14837,31 +14842,36 @@ function canLedger(){return !!ME&&(DEV||isLw(ME))}
 /* ── 사업자 정보(v217: 법무사마다 따로 두던 것을 사무소 한 곳 것으로 — orgcfg/lawbiz.list.office). 아직 옮기지 않았으면 대표 법무사(없으면 첫 법무사) 것을 쓴다 ── */
 var LG_BOOK='office';
 S.lawbiz=null;
-function lbCanEdit(){return !!ME&&(DEV||OWNER||isLw(ME))}
 function lbHas(l){return !!l&&typeof l==='object'&&['name','ceo','biz','tel','addr','account','seal'].some(function(k){return typeof l[k]==='string'&&l[k].trim()})}
 function lbPick(){var L=obj(S.lawbiz&&S.lawbiz.list),ids=lwIds().filter(function(u){return lbHas(L[u])});return ids.filter(function(u){return rankOf(u)==='chief'})[0]||ids[0]||''}
 function lbOffice(){var L=obj(S.lawbiz&&S.lawbiz.list),o=L[LG_BOOK];if(o&&typeof o==='object')return o;var pk=lbPick();return pk?L[pk]:{}}
-/* 법무사별 사업자 정보 가운데 하나를 사무소 사업자 정보로 한 번 옮겨 적는다(예전 것은 그대로 둠) */
-async function lbMig(){var L=obj(S.lawbiz&&S.lawbiz.list);if(!S.lawbiz||(L[LG_BOOK]&&typeof L[LG_BOOK]==='object')||!lbCanEdit())return;var pk=lbPick();if(!pk)return;var u={list:{}};u.list[LG_BOOK]=Object.assign({},L[pk],{from:pk,at:Date.now(),by:ME||null});await C.db.collection('orgcfg').doc('lawbiz').update(u)}
-function f2OfficeFor(c){var o=f2Office(),l=lbOffice(),lead='',t=function(k){return typeof l[k]==='string'&&l[k].trim()?l[k].trim():''};
-  return {name:t('name')||o.name,tel:t('tel')||o.tel,account:t('account')||o.account,addr:t('addr')||o.addr,biz:t('biz')||o.biz,ceo:t('ceo'),seal:typeof l.seal==='string'&&/^[0-9a-f]{32}$/.test(l.seal)?l.seal:'',lead:lead}}
+function f2OfficeFor(c){return Object.assign(f2Office(),{lead:''})} /* v222: 모든 업무가 사무소 정보 하나를 쓴다 */
 async function lbSealBlob(file){var url=URL.createObjectURL(file);try{var im=await new Promise(function(ok,no){var i=new Image();i.onload=function(){ok(i)};i.onerror=no;i.src=url});
     var w=Math.min(600,im.naturalWidth||600),hh=Math.max(1,Math.round((im.naturalHeight||600)*w/(im.naturalWidth||600))),cv=document.createElement('canvas');cv.width=w;cv.height=hh;var x=cv.getContext('2d');x.drawImage(im,0,0,w,hh);
     var d=x.getImageData(0,0,w,hh),p=d.data;for(var i=0;i<p.length;i+=4){var mn=Math.min(p[i],p[i+1],p[i+2]);if(mn>228)p[i+3]=0;else if(mn>190)p[i+3]=Math.round(p[i+3]*(228-mn)/38)}x.putImageData(d,0,0); /* 흰 바탕은 투명하게 */
     return await new Promise(function(ok){cv.toBlob(ok,'image/png')})}finally{URL.revokeObjectURL(url)}}
-function lbSheet(){if(!lbCanEdit()){wsToast('법무사나 대표만 고칠 수 있습니다.');return}var uid=LG_BOOK,l=lbOffice(),o=f2Office(),f={},seal=l.seal||'',nt=h('div',{class:'note',role:'status',hidden:true});
-  [['name','사무소 이름',o.name],['ceo','대표자','예) 홍길동'],['biz','사업자등록번호','000-00-00000'],['tel','전화',o.tel],['addr','주소',o.addr||''],['account','입금 계좌 (비용계산서·안내에 보임)','예) 부산은행 000-0000-0000-00 (예금주 센텀법무사사무소)']].forEach(function(x){
-    var i=h('input',{type:'text',maxlength:x[0]==='addr'||x[0]==='account'?'120':'60',placeholder:x[2],'aria-label':x[1],'data-lb':x[0]});i.value=typeof l[x[0]]==='string'?l[x[0]]:'';f[x[0]]=i});
-  var img=h('img',{class:'lb-seal',alt:'직인',hidden:!seal});if(seal)img.src='/centum-intranet-test/_blob/'+seal;
-  var fin=h('input',{type:'file',accept:'image/*',hidden:true,'data-lbseal':uid});
-  fin.addEventListener('change',async function(){var fl=fin.files&&fin.files[0];fin.value='';if(!fl)return;if(!C||!C.assets){note(nt,'bad','직인은 편집 권한이 있는 계정에서만 올릴 수 있습니다.');return}
-    note(nt,'','직인을 다듬어 올리는 중…');try{var b=await lbSealBlob(fl),r=await C.assets.upload(b);seal=r.id;img.src=r.url||'/centum-intranet-test/_blob/'+r.id;img.hidden=false;note(nt,'','올렸습니다. 「저장」을 누르면 적용됩니다.')}catch(e){note(nt,'bad','직인을 올리지 못했습니다(그림 파일인지 확인해 주세요).')}});
-  wsSheet('사업자 정보 · 사무소',[f.name&&wsLab('사무소 이름',f.name),h('div',{class:'ws-row2'},wsLab('대표자',f.ceo),wsLab('사업자등록번호',f.biz)),wsLab('전화',f.tel),wsLab('주소',f.addr),wsLab('입금 계좌 (비용계산서·안내에 보임)',f.account),
-    h('div',{class:'lb-sealrow'},h('div',null,h('div',{class:'s4-lab',text:'직인 (흰 바탕은 투명하게 다듬어 비용계산서에 찍힘)'}),img),h('button',{class:'btn btn--sm btn--line',type:'button',text:seal?'직인 바꾸기':'직인 올리기',onclick:function(){fin.click()}}),seal?h('button',{class:'btn btn--sm btn--line',type:'button',text:'직인 빼기',onclick:function(){seal='';img.hidden=true}}):null,fin),nt,
-    h('div',{class:'ws-note',style:'display:block',text:'모든 업무의 비용계산서·영수증·입금 계좌·알림톡 #{입금계좌}에 이 정보가 쓰입니다. 비운 칸은 사무소 기본 정보가 쓰입니다.'})],'저장',function(){
-      var v={};Object.keys(f).forEach(function(k){v[k]=f[k].value.trim()});if(v.biz&&!/^\d{3}-?\d{2}-?\d{5}$/.test(v.biz))return '사업자등록번호는 숫자 10자리로 적어 주세요(예: 000-00-00000).';
-      if(v.biz)v.biz=v.biz.replace(/^(\d{3})-?(\d{2})-?(\d{5})$/,'$1-$2-$3');v.seal=seal;v.at=Date.now();v.by=ME||null;var u={list:{}};u.list[uid]=v;
-      var ref=C.db.collection('orgcfg').doc('lawbiz');ref.get().then(function(sn){return sn.exists?ref.update(u):ref.set(u)}).then(function(){wsToast('사업자 정보를 저장했습니다.')}).catch(fail)})}
+function officeSheet(){if(!canOffice()){wsToast('사무소 정보는 대표 법무사만 고칠 수 있습니다.');return}var o=f2Office(),f={},img={seal:o.seal,sign:o.sign},nt=h('div',{class:'note',role:'status',hidden:true,id:'ofcNt'});
+  OFC_F.forEach(function(x){var i=h('input',{type:x[0]==='email'?'email':'text',maxlength:x[0]==='addr'||x[0]==='account'?'120':'60',placeholder:x[2],'aria-label':x[1],'data-of':x[0]});i.value=o[x[0]]||'';if(x[0]==='name'&&!S.office&&!(typeof lbOffice==='function'&&lbOffice().name))i.value='';f[x[0]]=i});
+  function pick(k,lab,tip){var im=h('img',{class:'lb-seal',alt:lab,hidden:!img[k],'data-ofimg':k});if(img[k])im.src='/centum-intranet-test/_blob/'+img[k];
+    var fin=h('input',{type:'file',accept:'image/*',hidden:true,'data-offile':k}),rm=h('button',{class:'btn btn--sm btn--line',type:'button',text:lab+' 빼기',hidden:!img[k],onclick:function(){img[k]='';im.hidden=true;rm.hidden=true}});
+    fin.addEventListener('change',async function(){var fl=fin.files&&fin.files[0];fin.value='';if(!fl)return;if(!C||!C.assets){note(nt,'bad','그림은 편집 권한이 있는 계정에서만 올릴 수 있습니다.');return}
+      note(nt,'',lab+'을(를) 다듬어 올리는 중…');try{var b=await lbSealBlob(fl),r=await C.assets.upload(b);img[k]=r.id;im.src=r.url||'/centum-intranet-test/_blob/'+r.id;im.hidden=false;rm.hidden=false;note(nt,'','올렸습니다. 「저장」을 누르면 적용됩니다.')}catch(e){note(nt,'bad',lab+'을(를) 올리지 못했습니다(그림 파일인지 확인해 주세요).')}});
+    return h('div',{class:'ofc-img'},h('div',{class:'s4-lab',text:lab+' '+tip}),im,h('div',{class:'lb-sealrow'},h('button',{class:'btn btn--sm btn--line',type:'button','data-ofpick':k,text:img[k]?lab+' 바꾸기':lab+' 올리기',onclick:function(){fin.click()}}),rm,fin))}
+  wsSheet('사무소 정보',[wsLab('사무소 이름',f.name),h('div',{class:'ws-row2'},wsLab('대표자',f.ceo),wsLab('사업자등록번호',f.biz)),h('div',{class:'ws-row2'},wsLab('대표전화',f.tel),wsLab('팩스',f.fax)),wsLab('이메일',f.email),wsLab('주소',f.addr),wsLab('입금 계좌 (비용계산서·안내에 보임)',f.account),
+    h('div',{class:'ws-row2'},pick('seal','직인','(흰 바탕은 투명하게)'),pick('sign','서명','(흰 바탕은 투명하게)')),nt,
+    h('div',{class:'ws-note',style:'display:block',text:'모든 업무의 비용계산서·영수증·입금 계좌·알림톡 #{입금계좌}·의뢰인 조회 화면에 이 정보가 쓰입니다. 대표 법무사만 고칠 수 있습니다.'})],'저장',function(){
+      var v={};Object.keys(f).forEach(function(k){v[k]=f[k].value.trim()});if(!v.name)return '사무소 이름을 적어 주세요.';
+      if(v.biz&&!/^\d{3}-?\d{2}-?\d{5}$/.test(v.biz))return '사업자등록번호는 숫자 10자리로 적어 주세요(예: 000-00-00000).';if(v.biz)v.biz=v.biz.replace(/^(\d{3})-?(\d{2})-?(\d{5})$/,'$1-$2-$3');
+      if(v.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email))return '이메일 주소 형식을 확인해 주세요.';
+      ['tel','fax'].forEach(function(k){var d=v[k].replace(/\D/g,'');if(d.length>=9&&d.length<=11)v[k]=d.replace(/^(02)(\d{3,4})(\d{4})$/,'$1-$2-$3').replace(/^(0\d{2})(\d{3,4})(\d{4})$/,'$1-$2-$3')});
+      v.seal=img.seal||'';v.sign=img.sign||'';v.at=Date.now();v.by=ME||null;
+      C.db.collection('orgcfg').doc('office').set(v).then(function(){wsToast('사무소 정보를 저장했습니다.')}).catch(fail)})}
+/* 사무소 정보 칸(직원 관리 맨 위 · 사무소 장부 오른쪽): 누구나 보고, 고치기는 대표만 */
+function officeCard(id,cls){var o=f2Office(),ok=canOffice(),c=h('section',{class:'card '+(cls||'')+' ofc-card',id:id},h('div',{class:'s4-hd'},h('h4',{text:'사무소 정보'}),h('span',{class:'sub',text:ok?'대표 법무사가 관리':'대표 법무사만 고칠 수 있습니다'}),h('span',{class:'s4-sp'}),ok?h('button',{class:'btn btn--sm btn--line',type:'button','data-ofedit':'1',text:'고치기',onclick:function(){officeSheet()}}):null));
+  var dl=h('dl',{class:'info lg-biz'});OFC_F.forEach(function(x){if(o[x[0]])dl.appendChild(h('div',null,h('dt',{text:x[1]}),h('dd',{text:o[x[0]]})))});c.appendChild(dl);
+  var ims=h('div',{class:'ofc-ims'});[['seal','직인'],['sign','서명']].forEach(function(x){ims.appendChild(h('figure',null,o[x[0]]?h('img',{class:'lb-seal lb-seal--sm',src:'/centum-intranet-test/_blob/'+o[x[0]],alt:x[1]}):h('span',{class:'lb-seal lb-seal--sm ofc-none',text:'없음'}),h('figcaption',{class:'sub',text:x[1]})))});c.appendChild(ims);
+  if(!o.biz&&!o.seal)c.appendChild(h('p',{class:'sub',style:'margin:8px 0 0',text:ok?'사업자등록번호·직인·서명을 적어 두면 비용계산서와 영수증에 찍힙니다.':'아직 사업자등록번호·직인이 없습니다.'}));return c}
+function officeDraw(){var b=$('#ofcCard');if(!b)return;var n=officeCard('ofcCardIn','');b.textContent='';b.appendChild(n)}
 /* ═══ 사무소 장부(v217): 법무사 모두와 대표가 함께 보는 장부 하나 — finbook/main/fincfg/main · finbook/main/fintx/<id>. 예전 법무사별 장부(staffreq/<법무사>/…)는 lgMig가 한 번 옮겨 적는다 ═══ */
 var LG={on:false,uid:null,subUid:null,meta:null,metaOk:false,t:null,cfg:null,tx:[],all:{},got:0,err:false,unsub:[],y:new Date().getFullYear(),m:0,f:{acct:'',cat:'',kind:'',q:'',todo:false},n:80,imp:null,later:false};
 var LG_IN=['사건 보수','실비 예수금','상담료','이자','환급','기타수입','계좌간 이체'],LG_OUT=['인지·송달료 대납','등록면허세·수수료 대납','임대료','관리비','급여','4대보험','통신비','카드대금','세금·공과','사무용품·소모품','식대·복리후생','차량·교통','협회비·회비','이체수수료','기타지출','계좌간 이체'],LG_SKIP=['계좌간 이체','정산 송금']; /* 「정산 송금」은 예전 자료에만 남아 있을 수 있어 셈에서는 계속 뺀다 */
@@ -15027,11 +15037,8 @@ function lgRuleCard(uid){var c=h('details',{class:'card lg-card lg-rules',id:'lg
   c.appendChild(h('div',{class:'lg-rl__add'},kd,kw,ct,h('button',{class:'btn btn--sm',type:'button',text:'규칙 더하기',onclick:function(){var k=kw.value.trim();if(!k){kw.focus();return}lgRuleAdd(kd.value,k,ct.value).then(function(){wsToast('규칙을 더했습니다. 「규칙 다시 적용」으로 「기타」로 남은 거래에도 씁니다.')}).catch(fail)}})));
   c.appendChild(h('div',{class:'lg-rl__more'},h('button',{class:'btn btn--sm btn--line',type:'button',id:'lgReapply',text:'규칙 다시 적용 (「기타」로 남은 거래)',onclick:function(e){lgReapply(e.currentTarget)}}),
     h('p',{class:'sub',text:'기본 규칙: 이자·수수료·관리비·임대료·급여·4대보험·통신비·카드·세금·인지·송달·등기·법무사회·주유 등. 법무사 이름이 적힌 거래는 계좌간 이체, 의뢰인 이름이 적힌 입금은 사건 보수로 봅니다.'})));return c}
-function lgBizCard(){var l=lbOffice(),ok=lbCanEdit(),c=h('section',{class:'card lg-card',id:'lgBiz'},h('div',{class:'s4-hd'},h('h4',{text:'사업자 정보'}),h('span',{class:'s4-sp'}),ok?h('button',{class:'btn btn--sm btn--line',type:'button',id:'lgBizEdit',text:'고치기',onclick:function(){lbSheet()}}):null));
-  var dl=h('dl',{class:'info lg-biz'});[['사무소',l.name],['대표자',l.ceo],['사업자번호',l.biz],['입금 계좌',l.account],['전화',l.tel]].forEach(function(r){if(r[1])dl.appendChild(h('div',null,h('dt',{text:r[0]}),h('dd',{text:r[1]})))});
-  if(!dl.children.length)c.appendChild(h('p',{class:'sub',text:'아직 없습니다. 적어 두면 모든 업무의 비용계산서·영수증·입금 계좌에 쓰입니다.'}));else c.appendChild(dl);
-  if(l.seal)c.appendChild(h('img',{class:'lb-seal lb-seal--sm',src:'/centum-intranet-test/_blob/'+l.seal,alt:'직인'}));return c}
-function lgReport(uid){var y=LG.y,P={from:y+'-01-01',to:y+'-12-31',lb:y+'년'},list=LG.tx.filter(function(t){return lgIn(t,P)}),Sx=lgSum(list),E=f2Esc,W=function(n){return (Math.round(n)||0).toLocaleString('ko-KR')},l=lbOffice(),on=l.name||f2Office().name||'사무소';
+function lgBizCard(){return officeCard('lgBiz','lg-card')}
+function lgReport(uid){var y=LG.y,P={from:y+'-01-01',to:y+'-12-31',lb:y+'년'},list=LG.tx.filter(function(t){return lgIn(t,P)}),Sx=lgSum(list),E=f2Esc,W=function(n){return (Math.round(n)||0).toLocaleString('ko-KR')},l=f2Office(),on=l.name||'사무소';
   var bars=function(m){return Object.keys(m).sort(function(a,b){return m[b]-m[a]}).map(function(k){return '<tr><td>'+E(k)+'</td><td class="r">'+W(m[k])+'</td></tr>'}).join('')||'<tr><td colspan="2">없음</td></tr>'};
   var html='<!doctype html><html><head><meta charset="utf-8"><title>'+E(on)+' '+y+'년 수입·지출</title><style>body{font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;font-size:10.5pt;color:#111;margin:28px 34px}h1{font-size:17pt;margin:0 0 4px}h2{font-size:11.5pt;margin:20px 0 6px;border-bottom:1px solid #999;padding-bottom:3px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #bbb;padding:4px 8px;text-align:left}th{background:#f3f3f3}.r{text-align:right}.k td{font-weight:700}.two{display:flex;gap:16px}.two>div{flex:1}small{color:#666}</style></head><body>'+
     '<h1>'+E(on)+' · '+y+'년 수입·지출 보고서</h1><small>뽑은 때 '+E(fmtDate(Date.now()))+' · 계좌간 이체는 빼고 셈'+(l.biz?' · 사업자등록번호 '+E(l.biz):'')+'</small>'+
@@ -15051,7 +15058,7 @@ function lgMigSrc(){var m=obj(LG.meta&&LG.meta.mig),L=lwIds();return {todo:(DEV?
 function lgMigSoon(){clearTimeout(LGM.t);LGM.t=setTimeout(function(){lgMig().catch(function(){})},400)}
 function lgMigNote(){if(LGM.msg)return h('div',{class:'note'+(LGM.bad?' note--bad':''),id:'lgMigNt',role:'status',text:LGM.msg});var s=LG.metaOk?lgMigSrc():{left:[]};
   if(s.left.length&&!LGM.busy)return h('div',{class:'note',id:'lgMigNt',role:'status',text:s.left.map(function(u){return nameOf(u)}).join(' · ')+' 법무사의 예전 장부는 아직 옮기지 않았습니다. 본인이나 대표 개발자가 이 장부를 한 번 열면 자동으로 옮겨집니다.'});return null}
-async function lgMig(){if(LGM.busy||!LG.on||!LG.metaOk||!canLedger()||!C||!C.db)return;lbMig().catch(function(){});var src=lgMigSrc().todo;if(!src.length)return;LGM.busy=true;LGM.bad=false;
+async function lgMig(){if(LGM.busy||!LG.on||!LG.metaOk||!canLedger()||!C||!C.db)return;var src=lgMigSrc().todo;if(!src.length)return;LGM.busy=true;LGM.bad=false;
   try{var fsh=null;
     for(var i=0;i<src.length;i++){var uid=src[i],nm=nameOf(uid),old=C.db.collection('staffreq').doc(uid);LGM.tried[uid]=1;LGM.msg=nm+' 법무사의 예전 장부를 사무소 장부로 옮기는 중…';lgRender();
       var cs=await old.collection('fincfg').doc('main').get(),cfg=cs.exists?cs.data():{},ts=rows(await old.collection('fintx').get());
