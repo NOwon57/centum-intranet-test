@@ -2988,6 +2988,14 @@ button.rd{cursor:pointer;text-decoration:underline dotted;text-underline-offset:
 .cmore:hover{border-color:var(--apricot-deep);background:var(--apricot-soft)}
 .clist{overflow-x:auto;background:var(--paper);border:1px solid var(--line)}
 .ctbl{min-width:860px}
+.csel{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 10px}
+.csel__all{display:inline-flex;align-items:center;gap:7px;font-size:calc(13.5px + var(--fzs));cursor:pointer;min-height:34px}
+.csel input[type=checkbox],.ctbl .csel__c input{width:18px;height:18px;accent-color:var(--apricot-deep);cursor:pointer;margin:0}
+.csel__n{font-size:calc(13.5px + var(--fzs));color:var(--apricot-deep)}
+.csel__st{font-size:calc(13px + var(--fzs))}
+.ctbl .csel__c{width:34px;padding-right:0;text-align:center}
+.ctbl tr.is-sel>td{background:var(--apricot-soft)}
+.ds-btns{display:flex;flex-wrap:wrap;gap:8px}
 .ctbl th button{border:0;background:none;padding:0;font:inherit;color:inherit;letter-spacing:inherit;display:inline-flex;gap:4px;align-items:center}
 .ctbl th button:hover{color:var(--ink)}
 .ctbl th button i{font-style:normal;font-size:calc(9px + var(--fzs));color:var(--apricot-deep);min-width:9px}
@@ -9664,7 +9672,7 @@ $('#caseQ').addEventListener('input',function(){caseQ=this.value.trim();CF.lim=5
 $('#caseQReset').addEventListener('click',function(){caseQ='';$('#caseQ').value='';renderCases();$('#caseQ').focus()});
 /* 건수가 많을 때(한 달 100~200건): 담당자·유형·살펴볼 것·등록한 달로 거르고, 보드는 칸마다 20건씩, 목록 보기는 50건씩 보여 준다 */
 var CF={view:'board',o:'',t:'',x:'',m:'',sort:'due',dir:1,lim:50,cap:{},sig:''};
-CF.view=store('centum.caseview')==='list'?'list':'board';
+CF.view=store('centum.caseview')==='board'?'board':'list'; /* v224: 기본은 목록(보드를 고르면 그대로 기억) */
 function caseDoneAt(c){var hs=Array.isArray(c.history)?c.history:[];for(var i=hs.length-1;i>=0;i--)if(hs[i]&&hs[i].s===3&&typeof hs[i].at==='number')return hs[i].at;return c.updatedAt||c.createdAt||0}
 function caseDueDays(c){if(!/^\d{4}-\d{2}-\d{2}$/.test(c.due||''))return null;var t=new Date();t.setHours(0,0,0,0);return Math.round((new Date(c.due+'T00:00:00')-t)/86400000)}
 function caseYm(c){var d=new Date(c.createdAt||0);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
@@ -9752,16 +9760,25 @@ function caseTable(box,shown,none){
     else{var fa=(a.stage|0)>=3,fb=(b.stage|0)>=3;if(fa!==fb)return fa?1:-1;if(!a.due!==!b.due)return a.due?-1:1;r=(a.due||'').localeCompare(b.due||'')} /* 기한순: 끝난 업무·기한 없는 업무는 늘 뒤로 */
     return r*dir||(b.createdAt||0)-(a.createdAt||0)})),rowsN=list.slice(0,CF.lim);
   function th(key,label){var on=CF.sort===key;return h('th',{'aria-sort':on?(CF.dir>0?'ascending':'descending'):'none'},h('button',{type:'button','data-s':key,onclick:function(){if(CF.sort===key)CF.dir=-CF.dir;else{CF.sort=key;CF.dir=1}renderCases()}},label,h('i',{'aria-hidden':'true',text:on?(CF.dir>0?'▲':'▼'):''})))}
-  var tb=h('table',{class:'tbl ctbl',id:'caseTbl'},h('thead',null,h('tr',null,th('client','의뢰인 · 업무'),h('th',{text:'유형'}),th('stage','단계'),th('owner','담당'),th('due','기한'),h('th',{text:'수임료'}),th('made','등록'),h('th',null)))),bd=h('tbody');
+  CF.sel=CF.sel||{};var allCk=h('input',{type:'checkbox',id:'caseSelAll','aria-label':'목록 전체 선택'}),allCk2=h('input',{type:'checkbox',id:'caseSelAll2'}),selN=h('b',{class:'csel__n',id:'caseSelN'}),
+    dsB=h('button',{class:'btn btn--sm',type:'button',id:'caseDsBtn',text:'정리표 받기',onclick:function(){dsBulkSheet(caseSelIds())}}),clr=h('button',{class:'btn btn--sm btn--line',type:'button',id:'caseSelClr',text:'선택 해제',onclick:function(){CF.sel={};sync()}}),
+    sst=h('span',{class:'sub csel__st',id:'caseSelSt',role:'status',text:D.dsSt||''});
+  function sync(){var n=caseSelIds().length,inL=list.filter(function(c){return CF.sel[c.id]}).length,all=list.length>0&&inL===list.length;
+    [allCk,allCk2].forEach(function(k){k.checked=all;k.indeterminate=!all&&inL>0});selN.textContent=n?n+'건 선택':'';dsB.disabled=!n||!!D.dsBusy;dsB.textContent=n?'정리표 받기 ('+n+'건 · zip)':'정리표 받기';clr.hidden=!n;
+    [].forEach.call(bd.querySelectorAll('input[data-sel]'),function(k){k.checked=!!CF.sel[k.getAttribute('data-sel')];k.closest('tr').classList.toggle('is-sel',k.checked)})}
+  function setAll(on){list.forEach(function(c){if(on)CF.sel[c.id]=true;else delete CF.sel[c.id]});sync()}
+  allCk.addEventListener('change',function(){setAll(allCk.checked)});allCk2.addEventListener('change',function(){setAll(allCk2.checked)});
+  var tb=h('table',{class:'tbl ctbl',id:'caseTbl'},h('thead',null,h('tr',null,h('th',{class:'csel__c'},allCk),th('client','의뢰인 · 업무'),h('th',{text:'유형'}),th('stage','단계'),th('owner','담당'),th('due','기한'),h('th',{text:'수임료'}),th('made','등록'),h('th',null)))),bd=h('tbody');
   rowsN.forEach(function(c){var si=Math.max(0,Math.min(3,c.stage|0)),fresh=(c.clientAt||0)>(c.seenAt||0),f=feeOf(c.fee);
-    bd.appendChild(h('tr',caseRowGo(c.id,{'data-id':c.id,class:((c.isNew||fresh?'is-hot':'')+fxCls(c,1)+' ct-go').trim()}),
+    var ck=h('input',{type:'checkbox','data-sel':c.id,'aria-label':(c.client||c.title||'업무')+' 고르기'});ck.addEventListener('change',function(){if(ck.checked)CF.sel[c.id]=true;else delete CF.sel[c.id];sync()});
+    bd.appendChild(h('tr',caseRowGo(c.id,{'data-id':c.id,class:((c.isNew||fresh?'is-hot':'')+fxCls(c,1)+' ct-go').trim()}),h('td',{class:'csel__c'},ck),
       h('td',null,h('div',{class:'ct',text:c.title||'(제목 없음)'}),h('div',{class:'case__meta'},c.client&&h('span',{text:'의뢰인 '+c.client}),c.access&&c.access.code?h('span',{class:'code',text:c.access.code}):null,c.isNew?h('span',{class:'pill pill--new',text:'신규 접수'}):fresh?h('span',{class:'pill pill--new',text:'새 메시지·서류'}):null,crChips(c),fxChip(c))),
       h('td',{text:c.type||'개인회생 신청'}),h('td',null,h('span',{class:'stg',style:'--c:var(--ph'+colOf(c)+')'},h('i'),stageLabel(c))),h('td',{text:c.owner||'–'}),
       h('td',{class:'num'},si<3&&dueEl(c)||(c.due?c.due.slice(5).replace('-','.'):'–')),
       h('td',{class:'num',text:f.amount===null?'–':f.paid?'입금 확인':'입금 전'}),h('td',{class:'num',text:fmtDate(c.createdAt||0).slice(2)}),
       h('td',null,h('div',{class:'acts'},h('button',{class:'btn btn--sm btn--line',type:'button',text:'상세·대화',onclick:function(){openCase(c.id)}})))))});
-  if(!rowsN.length)bd.appendChild(h('tr',null,h('td',{colspan:'8'},h('div',{class:'empty',style:'border:0',text:none||(CF.ph!==''?'이 단계의 업무가 없습니다.':'등록된 업무가 없습니다.')}))));
-  tb.appendChild(bd);s4PhBar(box,all0);box.appendChild(h('div',{class:'clist'},tb));
+  if(!rowsN.length)bd.appendChild(h('tr',null,h('td',{colspan:'9'},h('div',{class:'empty',style:'border:0',text:none||(CF.ph!==''?'이 단계의 업무가 없습니다.':'등록된 업무가 없습니다.')}))));
+  tb.appendChild(bd);s4PhBar(box,all0);box.appendChild(h('div',{class:'csel',id:'caseSelBar'},h('label',{class:'csel__all'},allCk2,'전체 선택 ('+list.length+'건)'),selN,dsB,clr,sst));box.appendChild(h('div',{class:'clist'},tb));sync();
   if(list.length>rowsN.length)box.appendChild(h('button',{class:'cmore',type:'button',id:'caseMore',text:'더 보기 ('+(list.length-rowsN.length)+'건 남음)',onclick:function(){CF.lim+=50;renderCases()}}))}
 /* ── 담당자(여러 명): owners=직원 id 목록, ownerEtc=직접 적은 이름, owner=화면·의뢰인 안내에 쓰는 이름 문자열 ── */
 var CASE_TYPES=['개인회생 신청','보정 대응','변제계획 변경','면책 신청','기타'],NAME_SEP=/[,，、\/]+/;
@@ -13395,9 +13412,9 @@ function dsHtml(c,opt){var d=dsData(c,opt),E=f2Esc,W=d.W,o=d.o,p=d.p,f=d.fee,no=
     '<div class="sg">'+(o.ceo?'대표 법무사 '+E(o.ceo)+' ':'')+SIGN+SEAL+'</div></div><p class="pg">'+E(d8(d.td))+' 기준 사무소 기록을 정리한 것입니다. 개인정보가 담겨 있으니 보관과 전달에 주의해 주세요.</p></div></body></html>';
   return h}
 function dsLog(c,how){return caseLog(c,[{f:'ds',from:null,to:how+' · 주민등록번호 전체 포함'}])}
-function dsPdf(c,opt){D.dsHtml=dsHtml(c,opt);f2Print(D.dsHtml);dsLog(c,'PDF')}
+function dsPrint(c,opt){D.dsHtml=dsHtml(c,opt);f2Print(D.dsHtml);dsLog(c,'PDF(인쇄 창)')}
 /* Word: 글자·표·그림(직인·서명)만 담은 최소 .docx(압축 없는 zip) — 서식은 Word에서 고칠 수 있다 */
-async function dsDocx(c,opt){var d=dsData(c,opt),o=d.o,p=d.p,f=d.fee,W=d.W,X=function(s){return f2Esc(String(s==null?'':s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,''))},TW=10092,media=[],rels=[];
+async function dsDocxBlob(c,opt){var d=dsData(c,opt),o=d.o,p=d.p,f=d.fee,W=d.W,X=function(s){return f2Esc(String(s==null?'':s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,''))},TW=10092,media=[],rels=[];
   async function img(id,nm){var u=dsBlobUrl(id);if(!u)return null;try{var r=await fetch(u);if(!r.ok)return null;var ab=await r.arrayBuffer(),b=new Uint8Array(ab),ext=b[0]===0x89&&b[1]===0x50?'png':b[0]===0xFF&&b[1]===0xD8?'jpeg':'';if(!ext)return null;var rid='rId'+(10+media.length);media.push({name:'word/media/'+nm+'.'+ext,data:b});rels.push('<Relationship Id="'+rid+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/'+nm+'.'+ext+'"/>');return rid}catch(e){return null}}
   var seal=await img(o.seal,'seal'),sign=await img(o.sign,'sign'),pic=0;
   function pr(t,x){x=x||{};return '<w:r><w:rPr>'+(x.b?'<w:b/>':'')+(x.c?'<w:color w:val="'+x.c+'"/>':'')+'<w:sz w:val="'+(x.sz||21)+'"/></w:rPr><w:t xml:space="preserve">'+X(t)+'</w:t></w:r>'}
@@ -13440,17 +13457,78 @@ async function dsDocx(c,opt){var d=dsData(c,opt),o=d.o,p=d.p,f=d.fee,W=d.W,X=fun
     {name:'_rels/.rels',data:XH+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'},
     {name:'word/_rels/document.xml.rels',data:XH+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'+rels.join('')+'</Relationships>'},
     {name:'word/document.xml',data:doc},{name:'word/styles.xml',data:styles}].concat(media);
-  var fn=('정리표_'+(p.name||'의뢰인')+'_'+d.td.replace(/-/g,'')+'.docx').replace(/[\\\/:*?"<>|]/g,'_');
-  await C.downloads.save({filename:fn,data:new Blob([zipStore(files)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})});dsLog(c,'Word')}
-function dsSheet(c){if(!c||!canViewCase(c))return;var memo=h('input',{type:'checkbox',id:'dsMemo'}),fmt=h('div',{class:'ws-chk',role:'radiogroup','aria-label':'받을 형식'},
-    h('label',{class:'ws-ck'},h('input',{type:'radio',name:'dsFmt',value:'pdf',checked:true}),' PDF — 인쇄 창이 열리면 「PDF로 저장」을 고릅니다'),
-    h('label',{class:'ws-ck'},h('input',{type:'radio',name:'dsFmt',value:'docx'}),' Word(.docx) — 받은 뒤 Word에서 고칠 수 있습니다'));
-  wsSheet('의뢰인 업무 정리표',[h('p',{class:'sub',style:'margin:0 0 8px',text:'인적사항 · 수임 계약·수임료 · 수임 영수증(입금 건별) · 보정 내역을 A4 한 문서로 정리합니다.'}),
+  return new Blob([zipStore(files)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+/* v224: PDF도 파일로 바로 받는다 — 정리표를 화면 밖 틀에서 그려(html2canvas, lib/ 폴더에 함께 올림) A4 쪽마다 그림으로 자르고 PDF로 묶는다.
+   글자를 고를 수는 없는 그림 PDF(고칠 것은 Word로). 라이브러리를 못 불러오면 예전처럼 인쇄 창(「PDF로 저장」)으로 연다. */
+function dsName(c,ext,day){return ('정리표_'+(c.client||'의뢰인')+(day?'_'+today().replace(/-/g,''):(c.access&&c.access.code?'_'+c.access.code:''))+(ext?'.'+ext:'')).replace(/[\\\/:*?"<>|]/g,'_')}
+function dsLibUrl(){return new URL('lib/html2canvas.min.js',document.baseURI).href}
+async function dsRender(html){var fr=h('iframe',{style:'position:fixed;left:-12000px;top:0;width:760px;height:1200px;border:0','aria-hidden':'true',tabindex:'-1'});document.body.appendChild(fr);
+  try{var w=fr.contentWindow,d=w.document;d.open();d.write(html.replace('</head>','<style>body{margin:0;background:#fff}.paper{width:673px!important;padding:0!important;margin:0!important}</style></head>'));d.close();
+    await new Promise(function(res,rej){var sc=d.createElement('script');sc.src=dsLibUrl();sc.onload=res;sc.onerror=function(){rej(new Error('lib'))};d.head.appendChild(sc);setTimeout(function(){rej(new Error('lib timeout'))},20000)});
+    if(typeof w.html2canvas!=='function')throw new Error('lib');
+    try{if(d.fonts&&d.fonts.ready)await d.fonts.ready}catch(e){}
+    await Promise.all([].map.call(d.images,function(im){return im.complete?0:new Promise(function(r){im.onload=im.onerror=r;setTimeout(r,5000)})}));
+    var pap=d.querySelector('.paper'),t0=pap.getBoundingClientRect().top,H=Math.ceil(pap.scrollHeight),PH=1000,cand=[];
+    /* 쪽을 나눌 수 있는 자리: 구역·표 줄·영수증 사이(제목 바로 뒤와 표 머리 바로 뒤는 빼고) */
+    [].forEach.call(d.querySelectorAll('.paper>*,.sec>*,.sec>table>tbody>tr,.sec>table>tfoot>tr'),function(el){var pv=el.previousElementSibling;if(pv&&pv.matches('h2.s'))return;
+      if(el.tagName==='TR'&&!pv&&el.parentNode.tagName==='TBODY'&&el.closest('table').tHead)return;var y=Math.round(el.getBoundingClientRect().top-t0);if(y>0)cand.push(y)});
+    cand.sort(function(a,b){return a-b});var cuts=[],y=0;
+    while(y<H-2){var lim=y+PH;if(lim>=H){cuts.push([y,H]);break}var best=0;cand.forEach(function(v){if(v>y+40&&v<=lim)best=v});var e=best||lim;cuts.push([y,e]);y=e}
+    var cv=await w.html2canvas(pap,{scale:2,backgroundColor:'#ffffff',logging:false,useCORS:true}),k=cv.width/pap.offsetWidth,out=[];
+    for(var i=0;i<cuts.length;i++){var pc=document.createElement('canvas');pc.width=1588;pc.height=2246;var g=pc.getContext('2d'),sy=Math.round(cuts[i][0]*k),sh=Math.min(cv.height-sy,Math.round((cuts[i][1]-cuts[i][0])*k));
+      g.fillStyle='#fff';g.fillRect(0,0,pc.width,pc.height);if(sh>0)g.drawImage(cv,0,sy,cv.width,sh,121,121,cv.width,sh);
+      if(cuts.length>1){g.fillStyle='#777';g.font='18px sans-serif';g.textAlign='center';g.fillText((i+1)+' / '+cuts.length,794,2246-64)}
+      var bl=await new Promise(function(r){pc.toBlob(r,'image/jpeg',0.88)});if(!bl)throw new Error('canvas');out.push({u:new Uint8Array(await bl.arrayBuffer()),w:pc.width,h:pc.height})}
+    return out}finally{fr.remove()}}
+/* 쪽마다 JPEG 한 장을 A4 크기로 깐 최소 PDF */
+function dsPdfMake(imgs,title){var enc=new TextEncoder(),parts=[],off=0,xr=[],n=imgs.length,tot=4+n*3;
+  function add(x){var b=typeof x==='string'?enc.encode(x):x;parts.push(b);off+=b.length}
+  function ob(id,body){xr[id]=off;add(id+' 0 obj\n');(Array.isArray(body)?body:[body]).forEach(add);add('\nendobj\n')}
+  function hx(t){var r='FEFF';for(var i=0;i<t.length;i++)r+=('000'+t.charCodeAt(i).toString(16).toUpperCase()).slice(-4);return '<'+r+'>'}
+  add('%PDF-1.4\n');ob(1,'<< /Type /Catalog /Pages 2 0 R >>');ob(2,'<< /Type /Pages /Kids ['+imgs.map(function(x,i){return (4+i*3)+' 0 R'}).join(' ')+'] /Count '+n+' >>');
+  ob(3,'<< /Title '+hx(String(title||'').slice(0,80))+' /Producer (Centum intranet) >>');
+  imgs.forEach(function(im,i){var pn=4+i*3,cs='q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';
+    ob(pn,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 '+(pn+2)+' 0 R >> >> /Contents '+(pn+1)+' 0 R >>');
+    ob(pn+1,'<< /Length '+cs.length+' >>\nstream\n'+cs+'\nendstream');
+    ob(pn+2,['<< /Type /XObject /Subtype /Image /Width '+im.w+' /Height '+im.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+im.u.length+' >>\nstream\n',im.u,'\nendstream'])});
+  var xo=off;add('xref\n0 '+tot+'\n0000000000 65535 f \n');for(var k=1;k<tot;k++)add(String(xr[k]).padStart(10,'0')+' 00000 n \n');
+  add('trailer\n<< /Size '+tot+' /Root 1 0 R /Info 3 0 R >>\nstartxref\n'+xo+'\n%%EOF\n');return new Blob(parts,{type:'application/pdf'})}
+var DS_IMG={}; /* 직인·서명 그림을 글자 주소(data:)로 바꿔 둔다 — 화면 밖 틀에서도 그림이 늘 보이게(파일 id가 같으면 내용도 같다) */
+async function dsImgData(id){var u=dsBlobUrl(id);if(!u)return '';if(DS_IMG[id])return DS_IMG[id];try{var r=await fetch(u);if(!r||!r.ok)return '';var bl=await r.blob();
+  var du=await new Promise(function(res){var fr=new FileReader();fr.onload=function(){res(String(fr.result||''))};fr.onerror=function(){res('')};fr.readAsDataURL(bl)});if(/^data:image\//.test(du))DS_IMG[id]=du;return DS_IMG[id]||''}catch(e){return ''}}
+async function dsPdfBlob(c,opt){var html=dsHtml(c,opt),o=f2OfficeFor(c),ids=[o.seal,o.sign];
+  for(var i=0;i<ids.length;i++){var u=dsBlobUrl(ids[i]);if(!u)continue;var du=await dsImgData(ids[i]);if(du)html=html.split(location.origin+u).join(du)}
+  var imgs=await dsRender(html);return dsPdfMake(imgs,'의뢰인 업무 정리표 '+(c.client||''))}
+function dsSheet(c){if(!c||!canViewCase(c))return;var memo=h('input',{type:'checkbox',id:'dsMemo'}),st=h('p',{class:'sub',id:'dsSt',role:'status',style:'margin:10px 0 0;min-height:1.4em'});
+  function go(kind,btn){if(!C||!C.downloads){st.textContent='내려받기는 편집 권한이 있는 계정에서만 할 수 있습니다.';return}var cc=caseRow(c.id)||c,opt={memo:memo.checked},nm=kind==='pdf'?'PDF':'Word';
+    btn.disabled=true;st.textContent=nm+' 파일을 만드는 중…';
+    (kind==='pdf'?dsPdfBlob(cc,opt):dsDocxBlob(cc,opt)).then(function(b){return C.downloads.save({filename:dsName(cc,kind==='pdf'?'pdf':'docx',1),data:b}).then(function(){dsLog(cc,nm);st.textContent=nm+' 파일을 받았습니다.'})},function(e){
+      if(kind==='pdf'){st.textContent='PDF 파일을 만들지 못해 인쇄 창을 엽니다. 「PDF로 저장」을 골라 주세요.';dsPrint(cc,opt);return}throw e}).catch(function(e){st.textContent=e&&e.code==='declined'?'':'파일을 받지 못했습니다. 잠시 후 다시 시도해 주세요.'}).then(function(){btn.disabled=false})}
+  var bp=h('button',{class:'ws-btn ws-btn--pri',type:'button',id:'dsGetPdf',text:'PDF로 받기',onclick:function(){go('pdf',bp)}}),bw=h('button',{class:'ws-btn ws-btn--pri',type:'button',id:'dsGetDocx',text:'Word(.docx)로 받기',onclick:function(){go('docx',bw)}});
+  wsSheet('의뢰인 업무 정리표',[h('p',{class:'sub',style:'margin:0 0 8px',text:'인적사항 · 수임 계약·수임료 · 수임 영수증(입금 건별) · 보정 내역을 A4 한 문서로 정리합니다. PDF와 Word 둘 다 받을 수 있습니다.'}),
     h('p',{class:'sub',style:'margin:0 0 10px',id:'dsRrnNt',text:'주민등록번호가 전체로 들어갑니다. 받으면 수정 기록에 「정리표 받음 · 주민등록번호 전체 포함」으로 남습니다.'}),
-    h('div',{class:'ws-chk',style:'margin-bottom:10px'},h('label',{class:'ws-ck'},memo,' 진행 메모도 넣기(사무소 내부용)')),fmt],'받기',function(){
-    var f=(fmt.querySelector('input:checked')||{}).value,opt={memo:memo.checked},cc=caseRow(c.id)||c;wsSheetClose();
-    if(f==='docx'){if(!C||!C.downloads){wsToast('내려받기는 편집 권한이 있는 계정에서만 할 수 있습니다.');return}dsDocx(cc,opt).catch(function(e){if(!e||e.code!=='declined')wsToast('Word 파일을 만들지 못했습니다. 잠시 후 다시 시도해 주세요.')})}else dsPdf(cc,opt)})}
-
+    h('div',{class:'ws-chk',style:'margin-bottom:12px'},h('label',{class:'ws-ck'},memo,' 진행 메모도 넣기(사무소 내부용)')),h('div',{class:'ds-btns'},bp,bw),st],'닫기',function(){},'ws-btn')}
+/* v224: 목록에서 고른 업무들의 정리표를 zip 하나로 */
+function caseSelIds(){return Object.keys(CF.sel||{}).filter(function(id){var c=caseRow(id);return c&&canViewCase(c)})}
+function dsBulkSheet(ids){ids=ids.filter(function(id){var c=caseRow(id);return c&&canViewCase(c)});if(!ids.length||D.dsBusy)return;
+  var cp=h('input',{type:'checkbox',id:'dsBPdf',checked:true}),cw=h('input',{type:'checkbox',id:'dsBDocx',checked:true}),memo=h('input',{type:'checkbox',id:'dsBMemo'});
+  wsSheet('정리표 한꺼번에 받기',[h('p',{class:'sub',style:'margin:0 0 8px',text:ids.length+'건의 정리표를 zip 파일 하나로 받습니다. 의뢰인마다 고른 형식의 파일이 하나씩 들어갑니다.'}),
+    h('p',{class:'sub',style:'margin:0 0 10px',text:'주민등록번호가 전체로 들어갑니다. 업무마다 수정 기록에 「정리표 받음 · 주민등록번호 전체 포함」으로 남습니다.'}),
+    h('div',{class:'ws-chk'},h('label',{class:'ws-ck'},cp,' PDF'),h('label',{class:'ws-ck'},cw,' Word(.docx)'),h('label',{class:'ws-ck',style:'margin-top:6px'},memo,' 진행 메모도 넣기(사무소 내부용)'))],
+    '받기 ('+ids.length+'건)',function(){if(!cp.checked&&!cw.checked)return '받을 형식을 하나 이상 고르세요.';dsBulk(ids,{pdf:cp.checked,docx:cw.checked,memo:memo.checked})})}
+async function dsBulk(ids,o){if(D.dsBusy)return;if(!C||!C.downloads){wsToast('내려받기는 편집 권한이 있는 계정에서만 할 수 있습니다.');return}D.dsBusy=true;
+  var files=[],used={},got=[],miss=0,pdfBad=0;function stat(t){D.dsSt=t;var e=$('#caseSelSt');if(e)e.textContent=t;var b=$('#caseDsBtn');if(b)b.disabled=!!t||!caseSelIds().length}
+  try{for(var i=0;i<ids.length;i++){var c=caseRow(ids[i]);if(!c||!canViewCase(c)){miss++;continue}stat('정리표 만드는 중… '+(i+1)+' / '+ids.length);
+      var base=dsName(c,''),k=base,j=2;while(used[k])k=base+'_'+(j++);used[k]=1;var fm=[];
+      if(o.pdf){try{files.push({name:k+'.pdf',data:new Uint8Array(await (await dsPdfBlob(c,o)).arrayBuffer())});fm.push('PDF')}catch(e){pdfBad++}}
+      if(o.docx){try{files.push({name:k+'.docx',data:new Uint8Array(await (await dsDocxBlob(c,o)).arrayBuffer())});fm.push('Word')}catch(e){miss++}}
+      if(fm.length)got.push([c,fm.join('·')])}
+    if(!files.length){wsToast('정리표를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.');return}
+    stat('zip 파일로 묶는 중…');await C.downloads.save({filename:'정리표_'+got.length+'건_'+today().replace(/-/g,'')+'.zip',data:zipStore(files)});
+    got.forEach(function(x){dsLog(x[0],'zip 일괄 '+x[1])});
+    wsToast(got.length+'건의 정리표를 zip 파일로 받았습니다.'+(pdfBad?' PDF '+pdfBad+'건은 만들지 못했습니다(Word는 들어 있습니다).':'')+(miss?' '+miss+'건은 빠졌습니다.':''))}
+  catch(e){if(!e||e.code!=='declined')wsToast('내려받지 못했습니다. 잠시 후 다시 시도해 주세요.')}
+  finally{D.dsBusy=false;stat('')}}
 /* ── 전체 파일 탭 ── */
 function s4AllFiles(c){var out=[],seen={};
   s4Boxes(c).forEach(function(b){s4BFiles(c,b).forEach(function(f){if(f.src==='trk')seen[f.id]=1;out.push({f:f,b:b,kind:f.dir==='in'?'got':f.dir==='out'?'gave':'own',isNew:s4IsNew(f),key:(f.src==='trk'?'t:':'i:'+b.id+':')+f.id})})});
