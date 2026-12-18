@@ -426,6 +426,7 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
   /* 로그인 화면을 닫고 홈페이지로(로그인 전에만) */
   function hideGate() {
     if (!gate || !PUBLIC) return;
+    if (history.state && history.state.sbxGate) { history.back(); return; } /* 「인트라넷」을 눌러 연 것이면 기록을 한 칸 되돌린다(hashchange가 닫는다) */
     gate.hidden = true; document.documentElement.classList.remove('sbx-locked');
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
     var a = document.querySelector('a[data-view="site"]'); if (a) a.click();
@@ -434,17 +435,22 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
   /* 로그인 전 로그인 화면 열기: 연결 프로그램을 못 불러왔으면 그 안내를 함께(홈페이지는 그대로 볼 수 있음) */
   function gateIn() { showGate('in'); if (LIBFAIL) { gateMsg(LIBMSG, true); gate.querySelector('#sbxGo').disabled = true; } }
   function publicHome() {
-    PUBLIC = true; readyRes();
+    PUBLIC = true; window.__sbxPublic = true; readyRes(); /* __sbxPublic: 로그인 전에는 화면 쪽이 주소만 보고 인트라넷·조회 화면을 열지 않게 */
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[data-view="intra"],a[data-view="client"]'); if (!a || !PUBLIC) return;
       e.preventDefault(); e.stopPropagation();
       if (a.dataset.view === 'client') { /* 진행 조회는 로그인 없이 쓰는 의뢰인 모드로 다시 연다 */
-        try { history.replaceState(null, '', location.pathname + location.search + '#mypage'); } catch (x) {} location.reload(); return;
+        try { history.pushState(null, '', location.pathname + location.search + '#mypage'); } catch (x) {} location.reload(); return; /* pushState: 브라우저 「뒤로」로 홈페이지에 돌아온다(v227) */
       }
-      try { history.replaceState(null, '', location.pathname + location.search + '#intranet'); } catch (x) {} /* 로그인하면 인트라넷으로 다시 열림 */
+      try { if (!staffHash()) { history.pushState({ sbxGate: 1 }, '', location.pathname + location.search + '#intranet'); } } catch (x) {} /* 로그인하면 인트라넷으로 다시 열림 */
       gateIn();
     }, true);
-    window.addEventListener('hashchange', function () { if (PUBLIC && staffHash()) gateIn(); });
+    window.addEventListener('hashchange', function () {
+      if (!PUBLIC) return; var hh = location.hash || '';
+      if (staffHash()) { gateIn(); return; }
+      if (/^#(mypage|t=[0-9a-f]{40})$/.test(hh)) { location.reload(); return; } /* 「앞으로」로 진행 조회에 다시 오면 의뢰인 모드로 */
+      if (gate && !gate.hidden) { gate.hidden = true; document.documentElement.classList.remove('sbx-locked'); } /* 「뒤로」: 로그인 화면을 닫고 홈페이지 */
+    });
     if (staffHash()) gateIn();
   }
   var busy = false;
@@ -5234,11 +5240,12 @@ tr[data-fk] .pill--new{margin-left:14px}
 <script>
 /* 머리 줄 겹침 감지: 펼친 상태로 재 보고 사무소 이름과 메뉴가 16px 안으로 붙거나 상담 단추가 화면 밖으로 나가면 목록(☰)으로 */
 (function(){var hd=document.querySelector('.hd');if(!hd)return;var nav=document.getElementById('nav'),br=hd.querySelector('.brand');
-  function fit(){if(!nav||!br)return;var was=hd.classList.contains('hd--col');hd.classList.remove('hd--col');var col=window.innerWidth<=1080;
+  function fit(){if(!nav||!br||!hd.getClientRects().length)return; /* 홈페이지가 감춰져 있으면(인트라넷·조회 화면) 잴 수 없다 — 다시 보일 때 show()가 부른다 */
+    var was=hd.classList.contains('hd--col');hd.classList.remove('hd--col');var col=window.innerWidth<=1080;
     if(!col){var a=nav.querySelector('a'),cta=nav.querySelector('.nav__cta'),bn=(br.querySelector('.brand__name')||br).getBoundingClientRect(),na=a?a.getBoundingClientRect():null,cr=cta?cta.getBoundingClientRect():null;
       col=(na&&na.left-bn.right<24)||(cr&&cr.right>document.documentElement.clientWidth-8)}
     hd.classList.toggle('hd--col',col);if(was&&!col&&nav.classList.contains('open')){nav.classList.remove('open');var mb=document.getElementById('menuBtn');if(mb){mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','메뉴 열기')}}}
-  var t=0;window.addEventListener('resize',function(){cancelAnimationFrame(t);t=requestAnimationFrame(fit)});fit();
+  window.__hdFit=fit;var t=0;window.addEventListener('resize',function(){cancelAnimationFrame(t);t=requestAnimationFrame(fit)});fit();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);window.addEventListener('load',fit)})();
 </script>
 <main id="top">
@@ -6476,7 +6483,7 @@ function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localSto
 /* ── 화면 전환 · 스크롤 ── */
 var site=$('#site'),intra=$('#intra'),nav=$('#nav'),menuBtn=$('#menuBtn');
 var curView='site';
-function show(view){curView=view;document.documentElement.classList.toggle('fz',view==='intra');site.hidden=view!=='site';intra.hidden=view!=='intra';$('#client').hidden=view!=='client';window.scrollTo(0,0);if(view==='intra')bootIntra();if(view==='client')bootClient()}
+function show(view){curView=view;document.documentElement.classList.toggle('fz',view==='intra');site.hidden=view!=='site';intra.hidden=view!=='intra';$('#client').hidden=view!=='client';window.scrollTo(0,0);if(view==='site'&&window.__hdFit)window.__hdFit();if(view==='intra')bootIntra();if(view==='client')bootClient()}
 document.addEventListener('click',function(e){
   var a=e.target.closest&&e.target.closest('a[data-view],a[data-scroll]');if(!a)return;e.preventDefault();
   menuSet(false);
@@ -6490,7 +6497,8 @@ function menuSet(o){if(!menuBtn)return;nav.classList.toggle('open',o);menuBtn.se
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){menuSet(false);menuBtn.focus()}});
 document.addEventListener('click',function(e){if(nav.classList.contains('open')&&!nav.contains(e.target)&&!menuBtn.contains(e.target))menuSet(false)});
 /* 브라우저 「뒤로」: 진행 조회·인트라넷에서 홈페이지로 돌아온다(주소의 #mypage·#intranet을 따른다) */
-window.addEventListener('popstate',function(){var hs=location.hash,v=hs==='#mypage'?'client':hs==='#intranet'?'intra':/^#(t=|go)/.test(hs)?curView:'site';if(v!==curView)show(v)});
+window.addEventListener('popstate',function(){if(window.__sbxPublic)return; /* 시험 서버에서 로그인 전: 연결 부품(adapter)이 로그인 화면·다시 열기로 처리한다 */
+  var hs=location.hash,v=hs==='#mypage'?'client':hs==='#intranet'?'intra':/^#(t=|go)/.test(hs)?curView:'site';if(v!==curView)show(v)});
 function setPane(p){var f=p==='faq';$('#paneBlog').hidden=f;$('#paneFaq').hidden=!f;$('#segBlog').setAttribute('aria-selected',f?'false':'true');$('#segFaq').setAttribute('aria-selected',f?'true':'false')}
 $('#segBlog').addEventListener('click',function(){setPane('blog')});$('#segBlog').parentNode.addEventListener('keydown',function(e){if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;var f=$('#paneFaq').hidden;setPane(f?'faq':'blog');$(f?'#segFaq':'#segBlog').focus()});$('#segFaq').addEventListener('click',function(){setPane('faq')});
 menuBtn.addEventListener('click',function(){menuSet(!nav.classList.contains('open'))});
