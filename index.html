@@ -48,13 +48,16 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
    · db: public.docs 표(경로 = 문서 주소) + 실시간 반영. 읽기·쓰기 권한은 서버 보안 규칙(RLS)이 판단한다.
    · user: 아이디+비밀번호 로그인(Supabase Auth). 처음 가입한 계정이 대표 개발자.
    · assets: 비공개 파일 보관함(blobs). 화면의 /_blob/<id> 주소는 sw.js가 로그인 정보를 붙여 받아 온다.
-   · AI(sample)·알림톡 실제 발송은 이 시험 서버에서 꺼 둔다. */
+   · AI(sample)·알림톡 실제 발송은 이 시험 서버에서 꺼 둔다.
+   · 로그인 유지(v228): 30분 동안 쓰지 않거나 로그인한 지 16시간이 지나면 저절로 로그아웃. 서버도 접속 장부로 같은 것을 따로 확인한다. */
 (function () {
   'use strict';
   var CFG = window.__SBX;
-  var REF = CFG.url.replace(/^https:\/\//, '').split('.')[0];
+  var REF = CFG.url.replace(/^https?:\/\//, '').split('.')[0];
   var BLOB = CFG.base + '_blob/';
   var sb = null, UID = null, PROF = null, OWNER = false, TOKEN = null;
+  var SRV = null; /* 서버 보안 규칙(20261226_security_1.sql)이 들어간 서버면 session_open이 준 값. 넣기 전 서버면 null(예전 방식으로 움직임) */
+  var SEL = 'path,data,rev'; /* 새 서버에서는 'rid,path,data,rev' — 지워짐 알림에는 뜻 없는 번호(rid)만 온다 */
   var readyRes, READY = new Promise(function (r) { readyRes = r; });
 
   /* ── 공통 ── */
@@ -67,7 +70,8 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
   function err(e) {
     if (e && e.code && !e.details && !e.hint && typeof e.code === 'string' && /^[a-z_]+$/.test(e.code)) return e;
     var m = String((e && (e.message || e.error_description || e.error)) || e || '');
-    if (/row-level security|permission denied|42501|denied|missing|P0002/i.test(m + ' ' + (e && e.code || ''))) return { code: 'invalid_argument', message: m };
+    if (/denied: rate/.test(m)) return { code: 'quota_or_state', message: m }; /* 짧은 동안 너무 많이 조회·보냄 */
+    if (/row-level security|permission denied|42501|denied|missing|P0002/i.test(m + ' ' + (e && e.code || ''))) { if (SRV) checkSoon(); return { code: 'invalid_argument', message: m }; }
     if (/payload too large|413|exceeded the maximum/i.test(m + ' ' + (e && (e.statusCode || e.status) || ''))) return { code: 'too_large', message: m };
     if (/Failed to fetch|NetworkError|network/i.test(m)) return { code: 'unavailable', message: m };
     return { code: 'unknown', message: m };
@@ -78,12 +82,15 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
      지운 문서는 tomb[path] = 지운 시각(그보다 먼저 시작한 전체 받기 결과로 되살아나지 않게) */
   var cache = Object.create(null), tomb = Object.create(null), colL = Object.create(null), docL = Object.create(null);
   var dirtyCols = new Set(), dirtyDocs = new Set(), flushT = 0, live = false, liveOnce = false;
+  var RID = new Map(), GONE = new Set(); /* RID: 번호 → 문서 주소. GONE: 아직 받지 않은 문서의 지워짐 알림(뒤늦게 온 목록으로 되살아나지 않게) */
+  /* 서버에서 온 한 줄: 번호를 적어 두고 넣는다 */
+  function take(x, fromFetch, t0) { if (x.rid) { if (GONE.has(x.rid)) return false; RID.set(x.rid, x.path); } return put(x.path, x.data, x.rev, fromFetch, t0, x.rid); }
   function col(p) { return cache[p] || (cache[p] = { m: new Map(), full: false, t0: 0, loading: null }); }
-  function put(path, data, rev, fromFetch, t0) {
+  function put(path, data, rev, fromFetch, t0, rid) {
     var p = parentOf(path), id = idOf(path), c = col(p), cur = c.m.get(id);
     if (fromFetch && tomb[path] && tomb[path] > t0) return false;
     if (cur && cur.rev >= rev) return false;
-    c.m.set(id, { d: deepFreeze(data || {}), rev: rev, t: performance.now() });
+    c.m.set(id, { d: deepFreeze(data || {}), rev: rev, t: performance.now(), rid: rid || null });
     mark(path); return true;
   }
   function drop(path) { var p = parentOf(path), c = col(p); tomb[path] = performance.now(); if (c.m.delete(idOf(path))) mark(path); }
@@ -100,27 +107,26 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
   async function fetchCol(p) {
     var rows = [], from = 0, t0 = performance.now();
     for (;;) {
-      var r = await sb.from('docs').select('path,data,rev').eq('parent', p).order('path').range(from, from + 999);
+      var r = await sb.from('docs').select(SEL).eq('parent', p).order('path').range(from, from + 999);
       if (r.error) throw err(r.error);
       rows = rows.concat(r.data || []); if (!r.data || r.data.length < 1000) break; from += 1000;
     }
     var c = col(p), seen = new Set();
-    rows.forEach(function (x) { seen.add(idOf(x.path)); put(x.path, x.data, x.rev, true, t0); });
+    rows.forEach(function (x) { seen.add(idOf(x.path)); take(x, true, t0); });
     /* 받은 목록에 없는 문서는 지워졌거나 볼 수 없게 된 것 */
     Array.from(c.m.keys()).forEach(function (id) { if (!seen.has(id)) { var e = c.m.get(id); if (e && e.t < t0) { c.m.delete(id); mark(p + '/' + id); } } });
     c.full = true; c.t0 = t0;
     dirtyCols.add(p); if (!flushT) flushT = setTimeout(flush, 0); /* 다시 받은 뒤에는 늘 알림(중복은 걸러짐) */
   }
-  function noteRev() {}
   async function loadCol(p) {
     var c = col(p); if (c.full) return c;
     if (!c.loading) c.loading = (async function () { for (var i = 0; ; i++) { try { await fetchCol(p); return; } catch (e) { if (i >= 3) throw e; await new Promise(function (r) { setTimeout(r, 600 * (i + 1)); }); } } })().finally(function () { c.loading = null; });
     await c.loading; return c;
   }
   async function fetchDoc(path) {
-    var t0 = performance.now(), r = await sb.from('docs').select('path,data,rev').eq('path', path).maybeSingle();
+    var t0 = performance.now(), r = await sb.from('docs').select(SEL).eq('path', path).maybeSingle();
     if (r.error) throw err(r.error);
-    if (r.data) { noteRev(r.data.rev); put(path, r.data.data, r.data.rev, true, t0); }
+    if (r.data) take(r.data, true, t0);
     else { var c = cache[parentOf(path)]; if (c && c.m.has(idOf(path)) && !(tomb[path] > t0)) { c.m.delete(idOf(path)); mark(path); } }
     return snapDoc(path);
   }
@@ -144,13 +150,13 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
       id: id, path: path,
       get: async function () { await READY; return fetchDoc(path); },
       set: async function (d) {
-        await READY; var r = await sb.from('docs').upsert({ path: path, data: clean(d) }, { onConflict: 'path' }).select('path,data,rev').single();
-        if (r.error) throw err(r.error); noteRev(r.data.rev); put(path, r.data.data, r.data.rev); delete tomb[path];
+        await READY; var r = await sb.from('docs').upsert({ path: path, data: clean(d) }, { onConflict: 'path' }).select(SEL).single();
+        if (r.error) throw err(r.error); take(r.data); delete tomb[path];
       },
       update: async function (d) {
         await READY; var r = await sb.rpc('doc_merge', { p_path: path, p_patch: clean(d) });
         if (r.error) throw err(r.error); var row = Array.isArray(r.data) ? r.data[0] : r.data;
-        if (!row) throw { code: 'invalid_argument', message: 'missing' }; noteRev(row.rev); put(path, row.data, row.rev);
+        if (!row) throw { code: 'invalid_argument', message: 'missing' }; take(row);
       },
       delete: async function () { await READY; var r = await sb.from('docs').delete().eq('path', path); if (r.error) throw err(r.error); drop(path); },
       acquire: async function (o) { await READY; var r = await sb.rpc('doc_acquire', { p_path: path, p_holder: String(o && o.holder || 'tab'), p_ttl_ms: (o && o.ttlMs) | 0 || 30000 }); if (r.error) throw err(r.error); return r.data; },
@@ -178,7 +184,7 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
         READY.then(function () { return loadCol(p); }).then(function () { l.fire(); }, function (e) { if (onE) onE(err(e)); });
         return function () { if (colL[p]) colL[p].delete(l); };
       },
-      add: async function (d) { await READY; var id = genId(20), path = p + '/' + id; var r = await sb.from('docs').insert({ path: path, data: clean(d) }).select('path,data,rev').single(); if (r.error) throw err(r.error); noteRev(r.data.rev); put(path, r.data.data, r.data.rev); return docRef(path); },
+      add: async function (d) { await READY; var id = genId(20), path = p + '/' + id; var r = await sb.from('docs').insert({ path: path, data: clean(d) }).select(SEL).single(); if (r.error) throw err(r.error); take(r.data); return docRef(path); },
       doc: function (id) { return docRef(p + '/' + (id || genId(20))); }
     };
   }
@@ -190,10 +196,18 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
     var ch = sb.channel('docs-' + genId(8));
     ch.on('postgres_changes', { event: '*', schema: 'public', table: 'docs' }, function (pl) {
       var t = pl.eventType, n = pl.new || {}, o = pl.old || {};
-      if (t === 'DELETE') { if (o.path) { drop(o.path); if (o.path === 'staff/' + UID) resyncAll(); } return; }
+      if (t === 'DELETE') {
+        var gone = o.path || (o.rid && RID.get(o.rid));
+        if (!gone) { if (o.rid) GONE.add(o.rid); return; }
+        if (o.rid) {
+          RID.delete(o.rid); GONE.add(o.rid); var cur = cache[parentOf(gone)], e = cur && cur.m.get(idOf(gone));
+          if (e && e.rid && e.rid !== o.rid) return; /* 지운 뒤 같은 주소로 새로 만든 문서는 그대로 둔다 */
+        }
+        drop(gone); if (gone === 'staff/' + UID) resyncAll(); return;
+      }
       if (!n.path) return;
       if (n.data === undefined || n.data === null) { fetchDoc(n.path).catch(function () {}); return; }
-      noteRev(n.rev); put(n.path, n.data, n.rev); delete tomb[n.path];
+      take(n); delete tomb[n.path];
       if (t === 'INSERT' && n.path === 'staff/' + UID) resyncAll(); /* 승인되는 순간 볼 수 있는 자료가 늘어남 */
     });
     ch.subscribe(function (st) {
@@ -347,6 +361,7 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
       var type = (o && o.type) || f.type || 'application/octet-stream', s = await cFn({ action: 'sign', key: CK, type: type, size: f.size });
       var u = await sb.storage.from('blobs').uploadToSignedUrl(s.path, s.token, f, { contentType: type, upsert: false });
       if (u.error) throw err(u.error);
+      if (s.check) await cFn({ action: 'done', key: CK, id: s.id }); /* 서버가 파일 앞부분을 열어 종류를 확인(v228). 다르면 지우고 오류 */
       return { id: s.id, url: BLOB + s.id, sizeBytes: f.size, contentType: type };
     },
     delete: async function (id) { await READY; if (!CK) return { deleted: false }; await cFn({ action: 'del', key: CK, id: String(id) }); swPost({ type: 'forget', id: String(id) }); return { deleted: true }; },
@@ -376,7 +391,11 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
   function swPost(m) { try { var c = navigator.serviceWorker && navigator.serviceWorker.controller; if (c) c.postMessage(m); } catch (e) {} }
   async function swReady() {
     if (!('serviceWorker' in navigator)) return false;
-    navigator.serviceWorker.addEventListener('message', function (e) { if (e.data && e.data.type === 'token?' && e.ports && e.ports[0]) e.ports[0].postMessage({ token: TOKEN, key: CLIENT ? CK : null }); });
+    navigator.serviceWorker.addEventListener('message', function (e) {
+      var d = e.data || {}, pt = e.ports && e.ports[0]; if (!pt) return;
+      if (d.type === 'token?') pt.postMessage({ token: TOKEN, key: CLIENT ? CK : null });
+      else if (d.type === 'name?') { var a = /^[0-9a-f]{32}$/.test(d.id || '') && document.querySelector('a[href$="_blob/' + d.id + '"][data-name]'); pt.postMessage({ name: a ? a.getAttribute('data-name') : '' }); } /* 내려받는 파일의 이름 */
+    });
     try {
       var reg = await navigator.serviceWorker.register(CFG.base + 'sw.js', { scope: CFG.base });
       if (navigator.serviceWorker.controller) return true;
@@ -421,7 +440,7 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
     gate.querySelector('#sbxSwap').textContent = up ? '이미 계정이 있어요 · 로그인' : '처음이신가요? 가입하기';
     gate.querySelector('#sbxPw').setAttribute('autocomplete', up ? 'new-password' : 'current-password');
     [].forEach.call(gate.querySelectorAll('.sbx-su'), function (x) { x.hidden = !up; });
-    gateMsg(''); setTimeout(function () { var a = document.activeElement, i = gate.querySelector('#sbxId'); if (i && !(a && a.tagName === 'INPUT' && gate.contains(a))) i.focus(); }, 30); /* 이미 고른 칸의 커서는 빼앗지 않음 */
+    gateMsg(up ? '' : OUTMSG[outWhy()] || ''); setTimeout(function () { var a = document.activeElement, i = gate.querySelector('#sbxId'); if (i && !(a && a.tagName === 'INPUT' && gate.contains(a))) i.focus(); }, 30); /* 이미 고른 칸의 커서는 빼앗지 않음 */
   }
   /* 로그인 화면을 닫고 홈페이지로(로그인 전에만) */
   function hideGate() {
@@ -472,7 +491,7 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
       }
       var s = await sb.auth.signInWithPassword({ email: emailOf(id), password: pw });
       if (s.error) { gateMsg(/invalid/i.test(s.error.message) ? '아이디 또는 비밀번호가 맞지 않습니다.' : '로그인하지 못했습니다. 잠시 후 다시 시도해 주세요.', true); return; }
-      location.reload(); /* 깨끗한 상태로 다시 시작 */
+      setAct(); setOut(''); location.reload(); /* 깨끗한 상태로 다시 시작 */
     } catch (x) { gateMsg('서버에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.', true); }
     finally { busy = false; btn.disabled = false; }
   }
@@ -505,7 +524,8 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
     item('내 비밀번호 바꾸기', function () {
       modal('내 비밀번호 바꾸기', [{ id: 'sbxN1', label: '새 비밀번호 (8자 이상)', type: 'password', ac: 'new-password' }, { id: 'sbxN2', label: '새 비밀번호 확인', type: 'password', ac: 'new-password' }], '바꾸기', async function (v) {
         if (v.sbxN1.length < 8) throw new Error('8자 이상으로 적어 주세요.'); if (v.sbxN1 !== v.sbxN2) throw new Error('확인이 다릅니다.');
-        var r = await sb.auth.updateUser({ password: v.sbxN1 }); if (r.error) throw new Error('바꾸지 못했습니다. 잠시 후 다시 시도해 주세요.'); return '비밀번호를 바꿨습니다.';
+        var r = await sb.auth.updateUser({ password: v.sbxN1 }); if (r.error) throw new Error('바꾸지 못했습니다. 잠시 후 다시 시도해 주세요.');
+        var o = await sb.auth.signOut({ scope: 'others' }).catch(function () { return {}; }); return '비밀번호를 바꿨습니다.' + (o && !o.error ? ' 다른 기기에서는 로그아웃됩니다.' : '');
       });
     });
     if (OWNER) item('직원 비밀번호 초기화 (대표)', function () {
@@ -516,10 +536,91 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
         return '초기화했습니다. 직원에게 임시 비밀번호를 알려 주고, 들어간 뒤 「내 비밀번호 바꾸기」를 하도록 안내하세요.';
       });
     });
-    item('로그아웃', async function () { swPost({ type: 'logout' }); await sb.auth.signOut(); location.reload(); });
+    item('로그아웃', function () { endSession('logout'); });
     b.addEventListener('click', function (e) { e.stopPropagation(); menu.hidden = !menu.hidden; });
     document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target)) menu.hidden = true; });
     var wrap = el('div', { class: 'sbx-acctw' }, [b, menu]); top.appendChild(wrap);
+  }
+
+  /* ── 자동 로그아웃(v228) ──
+     마지막으로 쓴 때를 이 브라우저의 모든 탭이 함께 적는다(centum-sbx-act). 30분 동안 쓰지 않으면 2분 전에 알리고 로그아웃한다.
+     컴퓨터가 잠들었다 깨어난 때는 「쓴 때」를 새로 적기 전에 먼저 살핀다. 녹음 중이거나 녹음·영상을 듣는 동안은 쓰고 있는 것으로 본다. */
+  var IDLE = 30 * 60000, WARN = 2 * 60000, ACTK = 'centum-sbx-act', OUTK = 'centum-sbx-out', ending = false, actMem = 0, pingAt = 0, warnEl = null, warnBack = null, capTold = false, recs = new Set();
+  var OUTMSG = {
+    idle: '30분 동안 쓰지 않아 자동으로 로그아웃했습니다. 다시 로그인해 주세요.',
+    cap: '로그인한 지 16시간이 지나 로그아웃했습니다. 다시 로그인해 주세요.',
+    again: '보안을 위해 다시 로그인해 주세요.'
+  };
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function setAct() { actMem = Date.now(); try { localStorage.setItem(ACTK, String(actMem)); } catch (e) {} }
+  function setOut(w) { try { if (w) localStorage.setItem(OUTK, w + '|' + Date.now()); else localStorage.removeItem(OUTK); } catch (e) {} }
+  function outWhy() { var m = /^(\w+)\|(\d+)$/.exec(lsGet(OUTK) || ''); return m && Date.now() - m[2] < 12 * 3600000 ? m[1] : ''; }
+  function idleFor() { var a = +lsGet(ACTK) || 0; if (a > Date.now() + 300000) { setAct(); return 0; } return a ? Date.now() - a : Infinity; }
+  function playing() { return [].some.call(document.querySelectorAll('#intra audio,#intra video,#pvLayer audio,#pvLayer video'), function (m) { return !m.paused && !m.ended && !m.loop; }); }
+  function recording() { recs.forEach(function (r) { if (r.state === 'inactive') recs.delete(r); }); return recs.size > 0; }
+  /* 로그아웃: 화면을 가리고, 서버의 접속 장부를 닫고, 이 기기에 받아 둔 파일과 로그인 정보를 지운 뒤 다시 연다 */
+  async function endSession(why) {
+    if (ending) return; ending = true;
+    var cover = el('div', { class: 'sbx-gate', role: 'status', text: '로그아웃하는 중…' }); document.body.appendChild(cover); document.documentElement.classList.add('sbx-locked');
+    setOut(why === 'logout' ? '' : why); swPost({ type: 'logout' });
+    var lim = function (p) { return Promise.race([Promise.resolve(p).catch(function () {}), new Promise(function (r) { setTimeout(r, 3000); })]); };
+    if (sb) { if (SRV) await lim(sb.rpc('session_close', { p_why: why === 'again' ? 'logout' : why }).then(function (x) { return x; })); await lim(sb.auth.signOut({ scope: 'local' })); }
+    try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('centum-sbx-auth') === 0) localStorage.removeItem(k); }); localStorage.removeItem(ACTK); } catch (e) {}
+    try { var ks = await caches.keys(); await Promise.all(ks.filter(function (k) { return /^sbx-blobs-/.test(k); }).map(function (k) { return caches.delete(k); })); } catch (e) {}
+    /* 저절로 로그아웃된 때는 인트라넷 로그인 화면으로(까닭을 알 수 있게) */
+    if (why !== 'logout') { var it = document.getElementById('intra'); if (!staffHash() && it && !it.hidden) try { history.replaceState(null, '', location.pathname + location.search + '#intranet'); } catch (e) {} }
+    location.reload();
+  }
+  function warnHide() { if (warnEl) { warnEl.remove(); warnEl = null; if (warnBack && warnBack.isConnected) try { warnBack.focus({ preventScroll: true }); } catch (e) {} warnBack = null; } }
+  function warnShow(kind, left) {
+    var sec = Math.max(0, Math.ceil(left / 1000)), t = Math.floor(sec / 60) + '분 ' + ('0' + sec % 60).slice(-2) + '초';
+    if (warnEl && warnEl.dataset.k !== kind) warnHide();
+    if (!warnEl) {
+      warnEl = el('div', { class: 'sbx-modal', id: 'sbxIdle', role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': 'sbxIdleT', 'data-k': kind });
+      var go = el('button', { class: 'sbx-btn sbx-btn--line', type: 'button', id: 'sbxIdleOut', text: '지금 로그아웃' }), keep = el('button', { class: 'sbx-btn', type: 'button', id: 'sbxIdleKeep', text: kind === 'cap' ? '확인' : '계속 쓰기' });
+      go.addEventListener('click', function (e) { e.stopPropagation(); endSession('logout'); });
+      var on = function () { if (kind === 'cap') { capTold = true; warnHide(); } else if (tick()) { setAct(); warnHide(); active(); } };
+      keep.addEventListener('click', on); warnEl.addEventListener('mousedown', function (e) { if (e.target === warnEl) on(); }); warnEl.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); on(); } });
+      warnEl.appendChild(el('div', { class: 'sbx-card sbx-card--sm' }, [el('h2', { id: 'sbxIdleT', text: kind === 'cap' ? '곧 로그아웃됩니다' : '자리를 비우셨나요?' }), el('p', { class: 'sbx-sub', id: 'sbxIdleP' }), el('div', { class: 'sbx-row' }, [go, keep])]));
+      warnBack = document.activeElement; document.body.appendChild(warnEl); keep.focus();
+    }
+    warnEl.querySelector('#sbxIdleP').textContent = kind === 'cap' ? '로그인한 지 16시간이 되어 ' + t + ' 뒤에 로그아웃됩니다. 쓰던 글이 있으면 저장해 주세요.' : t + ' 뒤에 자동으로 로그아웃됩니다. 더 쓰시려면 「계속 쓰기」를 눌러 주세요.';
+  }
+  /* 지금 로그아웃할 때인지 살핀다. true = 계속 써도 됨 */
+  function tick() {
+    if (ending) return false;
+    if (recording() || playing()) active(true);
+    var idle = idleFor(), cap = SRV && SRV.capAt ? SRV.capAt - Date.now() : Infinity;
+    if (idle >= IDLE) { endSession('idle'); return false; }
+    if (cap <= 0) { endSession('cap'); return false; }
+    if (idle >= IDLE - WARN) warnShow('idle', IDLE - idle);
+    else if (cap <= 5 * 60000 && !capTold) warnShow('cap', cap);
+    else warnHide();
+    return true;
+  }
+  function active(quiet) {
+    if (ending || (!quiet && idleFor() >= IDLE && !tick())) return; /* 깨어난 직후의 첫 움직임으로 되살아나지 않게: 먼저 살핀다 */
+    var w = warnEl && warnEl.dataset.k === 'idle';
+    if (w && !quiet) return; /* 알림이 떠 있으면 단추를 누를 때까지 그대로(마우스만 스쳐도 닫히면 누르려던 단추 대신 그 뒤의 것이 눌린다) */
+    if (quiet || Date.now() - actMem > 5000) { setAct(); if (w) warnHide(); }
+    if (SRV && Date.now() - pingAt > 5 * 60000) ping();
+  }
+  /* 서버에 「쓰고 있음」을 알리고, 서버가 더는 안 된다고 하면 로그아웃 */
+  async function ping() {
+    pingAt = Date.now(); var r; try { r = await sb.rpc('session_ping'); } catch (e) { return; }
+    if (r.error) return; if (r.data !== 'ok') endSession(r.data === 'idle' || r.data === 'cap' ? r.data : 'again');
+  }
+  var soonAt = 0;
+  function checkSoon() { if (!SRV || ending || Date.now() - soonAt < 15000) return; soonAt = Date.now(); ping(); } /* 막힌 일이 있으면 로그인이 살아 있는지 확인 */
+  function idleWatch() {
+    var mx = null, my = null; /* 화면이 바뀌며 저절로 생기는 마우스 움직임(자리가 그대로)과 새 글로 저절로 내려가는 스크롤은 「쓰고 있음」으로 치지 않는다 */
+    window.addEventListener('pointermove', function (e) { if (e.screenX === mx && e.screenY === my) return; var first = mx === null; mx = e.screenX; my = e.screenY; if (!first) active(); }, { passive: true, capture: true });
+    ['pointerdown', 'keydown', 'wheel', 'touchstart', 'touchmove'].forEach(function (n) { window.addEventListener(n, function () { active(); }, { passive: true, capture: true }); });
+    ['focus', 'pageshow', 'online'].forEach(function (n) { window.addEventListener(n, function () { tick(); }); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) tick(); });
+    window.addEventListener('storage', function (e) { if (e.key === ACTK && warnEl && idleFor() < IDLE - WARN) warnHide(); }); /* 다른 탭에서 쓰면 알림을 닫는다 */
+    setInterval(tick, 1000 * 5); setInterval(function () { if (warnEl) tick(); }, 1000);
+    if (window.MediaRecorder) { var st = MediaRecorder.prototype.start; MediaRecorder.prototype.start = function () { recs.add(this); return st.apply(this, arguments); }; }
   }
 
   /* ── 시작 ── */
@@ -528,6 +629,11 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
       var i = 0; (function next() { if (i >= urls.length) { rej(new Error('lib')); return; } var s = document.createElement('script'); s.src = urls[i++]; s.onload = function () { res(); }; s.onerror = function () { s.remove(); next(); }; document.head.appendChild(s); })();
     });
   }
+  function noServer() {
+    var b = el('button', { class: 'sbx-btn', type: 'button', text: '다시 시도' }); b.addEventListener('click', function () { location.reload(); });
+    document.body.appendChild(el('div', { class: 'sbx-gate', id: 'sbxNoSrv', role: 'alert' }, [el('div', { class: 'sbx-card sbx-card--sm' }, [el('h2', { text: '서버에 연결하지 못했습니다' }), el('p', { class: 'sbx-sub', text: '인터넷 연결을 확인한 뒤 다시 시도해 주세요. 로그인은 그대로 남아 있습니다.' }), b])]));
+    document.documentElement.classList.add('sbx-locked');
+  }
   async function boot() {
     if (CLIENT) { bootClientMode(); return; }
     try { if (!window.supabase) await loadScript(CFG.lib); } catch (e) { LIBFAIL = true; publicHome(); return; } /* 못 불러와도 홈페이지는 보이게(v208) */
@@ -535,7 +641,16 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
     var s = (await sb.auth.getSession()).data.session;
     if (!s) { publicHome(); return; }
     TOKEN = s.access_token; UID = s.user.id;
-    sb.auth.onAuthStateChange(function (ev, ss) { TOKEN = ss ? ss.access_token : null; swPost({ type: 'token', token: TOKEN }); if (ss && sb.realtime && sb.realtime.setAuth) sb.realtime.setAuth(ss.access_token); if (ev === 'SIGNED_OUT') location.reload(); });
+    if (idleFor() >= IDLE) { endSession(lsGet(ACTK) ? 'idle' : 'again'); return; } /* 오래 쓰지 않은 로그인: 자료를 받기 전에 로그아웃 */
+    for (var i = 0; ; i++) {
+      var so = await sb.rpc('session_open');
+      if (!so.error) { if (so.data.state !== 'ok') { SRV = so.data; endSession(so.data.state === 'idle' || so.data.state === 'cap' ? so.data.state : 'again'); return; } SRV = so.data; SEL = 'rid,path,data,rev'; pingAt = Date.now(); break; }
+      if (so.error.code === 'PGRST202') break; /* 서버 규칙을 넣기 전(그 함수가 없음) */
+      if (i >= 4) { noServer(); return; }
+      await new Promise(function (r) { setTimeout(r, 700 * (i + 1)); });
+    }
+    setAct(); idleWatch();
+    sb.auth.onAuthStateChange(function (ev, ss) { TOKEN = ss ? ss.access_token : null; swPost({ type: 'token', token: TOKEN }); if (ss && sb.realtime && sb.realtime.setAuth) sb.realtime.setAuth(ss.access_token); if (ev === 'SIGNED_OUT' && !ending) { ending = true; location.reload(); } });
     var pr = await sb.from('profiles').select('id,name,login').eq('id', UID).maybeSingle();
     PROF = pr.data || { id: UID, name: (s.user.user_metadata && s.user.user_metadata.name) || '직원', login: (s.user.user_metadata && s.user.user_metadata.login) || '' };
     var ow = await sb.from('app_owner').select('user_id').eq('user_id', UID).maybeSingle(); OWNER = !!ow.data;
@@ -546,7 +661,7 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
     readyRes();
     var tries = 0, t = setInterval(function () { acctUi(); if (document.getElementById('sbxAcct') || ++tries > 60) clearInterval(t); }, 500);
   }
-  window.__sbx = { get client() { return sb; }, get uid() { return UID; }, get owner() { return OWNER; }, get mode() { return CLIENT ? 'client' : 'staff'; }, get key() { return CK; }, resync: resyncAll };
+  window.__sbx = { get client() { return sb; }, get uid() { return UID; }, get owner() { return OWNER; }, get mode() { return CLIENT ? 'client' : 'staff'; }, get key() { return CK; }, get srv() { return SRV; }, resync: resyncAll, tick: tick, end: endSession };
   boot();
 })();
 </script><title>센텀 법무사 사무소</title>

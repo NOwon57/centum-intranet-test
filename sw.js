@@ -5,12 +5,12 @@ const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 const TRK_FN = 'swift-endpoint'; /* 의뢰인 파일 함수(대시보드에서 만든 이름) */
 const BASE = new URL(self.registration.scope).pathname;
 const PFX = BASE + '_blob/';
-const CACHE = 'sbx-blobs-v1';
+const CACHE = 'sbx-blobs-v2';
 let TOKEN = null;
 let CKEY = null; /* 의뢰인 진행 조회: 로그인 대신 조회 키로 그 사람 서류만 받음 */
 
 self.addEventListener('install', () => self.skipWaiting());
-self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => /^sbx-blobs-/.test(k) && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('message', (e) => {
   const m = e.data || {};
   if (m.type === 'token') TOKEN = m.token || null;
@@ -61,10 +61,37 @@ async function getBlob(id) {
   return res;
 }
 
+/* ── 파일을 안전하게 열기(v228) ──
+   이 주소(/_blob/…)는 인트라넷과 같은 주소라, 파일 속에 든 코드가 여기서 실행되면 직원 로그인 정보를 읽을 수 있다.
+   그래서 화면에 바로 여는 것은 사진·PDF·글·소리·영상뿐이고, 그 밖(HTML·SVG·XML·한글·엑셀·압축 등)은 늘 내려받기로 준다.
+   종류를 속여도(예: 사진이라 적힌 HTML) nosniff 때문에 적힌 종류로만 다룬다. */
+const OPEN = /^(image\/(jpeg|pjpeg|png|gif|webp|bmp|avif|heic|heif)|application\/pdf|text\/plain|(audio|video)\/[a-z0-9.+-]+)$/;
+const INFRAME = /^(document|iframe|frame|embed|object)$/;
+/* 내려받는 파일 이름: 링크가 있는 화면에 물어본다(모르면 파일 번호) */
+async function askName(id) {
+  const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+  const got = await Promise.all(cs.map((c) => new Promise((res) => {
+    const mc = new MessageChannel(), to = setTimeout(() => res(''), 500);
+    mc.port1.onmessage = (ev) => { clearTimeout(to); res(String((ev.data && ev.data.name) || '')); };
+    c.postMessage({ type: 'name?', id }, [mc.port2]);
+  })));
+  return (got.find((x) => x) || id).replace(/[\u0000-\u001f\u007f\\/:*?"<>|\u202a-\u202e\u2066-\u2069]/g, '_').slice(0, 150);
+}
+async function guard(r, req, id) {
+  if (!r.ok) return r;
+  const raw = r.headers.get('Content-Type') || 'application/octet-stream', type = raw.split(';')[0].trim().toLowerCase();
+  const nav = req.mode === 'navigate' || INFRAME.test(req.destination), open = OPEN.test(type);
+  const h = { 'Content-Type': raw, 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'private, max-age=31536000, immutable', 'Referrer-Policy': 'no-referrer' };
+  if (!open) h['Content-Security-Policy'] = "default-src 'none'; sandbox";
+  else if (/^(image|text)\//.test(type)) h['Content-Security-Policy'] = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:";
+  if (nav && !open) { h['Content-Type'] = 'application/octet-stream'; h['Content-Disposition'] = "attachment; filename*=UTF-8''" + encodeURIComponent(await askName(id)); }
+  return new Response(r.body, { status: 200, headers: h });
+}
+
 self.addEventListener('fetch', (e) => {
   const u = new URL(e.request.url);
   if (u.origin !== self.location.origin || !u.pathname.startsWith(PFX) || e.request.method !== 'GET') return;
   const id = u.pathname.slice(PFX.length);
   if (!/^[0-9a-f]{32}$/.test(id)) return;
-  e.respondWith(getBlob(id).catch(() => new Response('파일을 받지 못했습니다.', { status: 502, headers: { 'Content-Type': 'text/plain; charset=utf-8' } })));
+  e.respondWith(getBlob(id).then((r) => guard(r, e.request, id)).catch(() => new Response('파일을 받지 못했습니다.', { status: 502, headers: { 'Content-Type': 'text/plain; charset=utf-8' } })));
 });
