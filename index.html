@@ -49,7 +49,7 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
    · user: 아이디+비밀번호 로그인(Supabase Auth). 처음 가입한 계정이 대표 개발자.
    · assets: 비공개 파일 보관함(blobs). 화면의 /_blob/<id> 주소는 sw.js가 로그인 정보를 붙여 받아 온다.
    · AI(sample)·알림톡 실제 발송은 이 시험 서버에서 꺼 둔다.
-   · 로그인 유지(v228): 30분 동안 쓰지 않거나 로그인한 지 16시간이 지나면 저절로 로그아웃. 서버도 접속 장부로 같은 것을 따로 확인한다. */
+   · 로그인 유지(v228): 6시간(v230, 전에는 30분) 동안 쓰지 않거나 로그인한 지 16시간이 지나면 저절로 로그아웃. 서버도 접속 장부로 같은 것을 따로 확인한다. */
 (function () {
   'use strict';
   var CFG = window.__SBX;
@@ -565,11 +565,12 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
   }
 
   /* ── 자동 로그아웃(v228) ──
-     마지막으로 쓴 때를 이 브라우저의 모든 탭이 함께 적는다(centum-sbx-act). 30분 동안 쓰지 않으면 2분 전에 알리고 로그아웃한다.
+     마지막으로 쓴 때를 이 브라우저의 모든 탭이 함께 적는다(centum-sbx-act). 6시간 동안 쓰지 않으면 2분 전에 알리고 로그아웃한다.
+     시간을 바꿀 때는 서버 규칙(20261227_idle_6h.sql의 370분 = 화면보다 10분 길게)과 자동 시험용 가짜 서버도 함께 바꾼다(README의 「자동 로그아웃」 줄).
      컴퓨터가 잠들었다 깨어난 때는 「쓴 때」를 새로 적기 전에 먼저 살핀다. 녹음 중이거나 녹음·영상을 듣는 동안은 쓰고 있는 것으로 본다. */
-  var IDLE = 30 * 60000, WARN = 2 * 60000, ACTK = 'centum-sbx-act', OUTK = 'centum-sbx-out', ending = false, actMem = 0, pingAt = 0, warnEl = null, warnBack = null, capTold = false, recs = new Set();
+  var IDLE = 6 * 3600000, WARN = 2 * 60000, ACTK = 'centum-sbx-act', OUTK = 'centum-sbx-out', ending = false, actMem = 0, pingAt = 0, warnEl = null, warnBack = null, capTold = false, recs = new Set();
   var OUTMSG = {
-    idle: '30분 동안 쓰지 않아 자동으로 로그아웃했습니다. 다시 로그인해 주세요.',
+    idle: '6시간 동안 쓰지 않아 자동으로 로그아웃했습니다. 다시 로그인해 주세요.',
     cap: '로그인한 지 16시간이 지나 로그아웃했습니다. 다시 로그인해 주세요.',
     again: '보안을 위해 다시 로그인해 주세요.'
   };
