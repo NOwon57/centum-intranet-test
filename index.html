@@ -42,7 +42,7 @@ html.sbx-client #client .intra__top a.brand[data-view="site"]{pointer-events:non
 html.sbx-client #site,html.sbx-client #intra{display:none!important}
 .sbx-home{color:#6b625a;font-weight:500;text-decoration:none;margin-top:8px}
 .sbx-home[hidden]{display:none}
-</style></head><body><script>window.__SBX={"url": "https://tgnzmwvfvackjldwngxn.supabase.co", "key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRnbnptd3ZmdmFja2psZHduZ3huIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NzY1NDEsImV4cCI6MjEwODI1MjU0MX0.YgpXVAHXFibMACKUxGV6UegoZMvTFwSFma_xkdjYHQU", "base": "/centum-intranet-test/", "trkFn": "swift-endpoint", "lib": ["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js", "https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"]};</script><script>/* ═══ 센텀 인트라넷 · Supabase 시험 서버 연결 부품 ═══
+</style></head><body><script>window.__SBX={"url": "https://tgnzmwvfvackjldwngxn.supabase.co", "key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRnbnptd3ZmdmFja2psZHduZ3huIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NzY1NDEsImV4cCI6MjEwODI1MjU0MX0.YgpXVAHXFibMACKUxGV6UegoZMvTFwSFma_xkdjYHQU", "trkFn": "swift-endpoint", "lib": ["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js", "https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"]};(function(c){c.base=new URL('.',location.href).pathname;window.__BL=c.base+'_blob/';window.__BLRE=new RegExp('^'+window.__BL.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')+'[0-9a-f]{32}$')})(window.__SBX);</script><script>/* ═══ 센텀 인트라넷 · Supabase 시험 서버 연결 부품 ═══
    인트라넷 화면은 Claude 아티팩트 저장소(window.claude.use('db'|'user'|'assets'|'downloads'|'secret'))를 부르도록 만들어져 있다.
    이 파일은 같은 모양의 함수를 Supabase(서울)로 이어 준다. 화면 코드는 그대로 둔다.
    · db: public.docs 표(경로 = 문서 주소) + 실시간 반영. 읽기·쓰기 권한은 서버 보안 규칙(RLS)이 판단한다.
@@ -7619,7 +7619,7 @@ function wsTplSheet(t){var nm=h('input',{type:'text',maxlength:'40',value:t.titl
     C.db.collection('tasktpls').doc(wsId()).set({name:v,items:its.map(function(c){return{text:c.text,step:typeof c.step==='number'?c.step:null}}),steps:st.map(function(s){return{uid:s.uid,label:s.label||''}}),by:ME,at:Date.now()}).then(function(){return wsLoadTpls()}).then(function(){renderWs()}).catch(fail);wsToast('「'+v+'」 양식을 저장했습니다.')})}
 /* 업무 파일을 의뢰인 파일함에 공개: 파일을 따로 복사해 넣는다(업무 파일을 지워도 의뢰인 쪽 파일은 남는다) */
 async function wsPublishFile(t,f,c,noteEl){
-  try{var res=await fetch('/centum-intranet-test/_blob/'+f.asset);if(!res.ok)throw new Error('gone');var blob=await res.blob(),type=f.type||TYPES[((f.name||'').split('.').pop()||'').toLowerCase()]||blob.type;
+  try{var res=await fetch((__BL)+f.asset);if(!res.ok)throw new Error('gone');var blob=await res.blob(),type=f.type||TYPES[((f.name||'').split('.').pop()||'').toLowerCase()]||blob.type;
     var up=await C.assets.upload(new File([blob],f.name||'파일',{type:type}),{type:type});
     await tref(c.access.key).collection('files').add({name:f.name||'파일',asset:up.id,size:up.sizeBytes,type:up.contentType,from:'staff',uid:ME,at:Date.now()});
     var d={files:{}};d.files[f.id]={pub:Date.now()};await wsUp(t,d,'pub',{note:f.name});wsToast('「'+f.name+'」 파일을 의뢰인 파일함에 넣었습니다.')}
@@ -8237,7 +8237,7 @@ function wsDetail(m,t){var arc=!!t.archived,kind=wsKind(t),grp=kind==='group',ca
     return h('button',{class:'ws-btn ws-btn--sm',type:'button','data-pub':f.id,text:'의뢰인에게 공개',onclick:function(){var sel=h('select',null);pubCs.forEach(function(c){sel.appendChild(h('option',{value:c.id,text:wsCaseName(c)}))});
       wsSheet('어느 의뢰인에게 공개할까요?',[wsLab('의뢰인 업무',sel),h('div',{style:'font-size:calc(12.5px + var(--fzs));color:var(--muted)',text:'「'+(f.name||'')+'」 파일을 고른 의뢰인의 파일함에 넣습니다. 그 의뢰인이 볼 수 있게 됩니다.'})],'공개',function(){var c=wsCase(sel.value);if(c)wsPublishFile(t,f,c,fn)},'ws-btn--go')}})}
   wsFiles(t).forEach(function(f){fl.appendChild(h('div',{class:'ws-frow'},h('span',{class:'ws-chip',text:((f.name||'').split('.').pop()||'').toUpperCase().slice(0,4)}),
-    pvAttrs(h('a',{href:'/centum-intranet-test/_blob/'+f.asset,target:'_blank',rel:'noopener',text:f.name||'(이름 없음)'}),f,f.by,f.at),f.pub?h('span',{class:'ws-chip ws-chip--ok',text:'의뢰인에게 공개함'}):null,h('span',{class:'m',text:nameOf(f.by)+' · '+fmtDate(f.at||0).slice(5)+' · '+fmtSize(f.size||0)}),
+    pvAttrs(h('a',{href:(__BL)+f.asset,target:'_blank',rel:'noopener',text:f.name||'(이름 없음)'}),f,f.by,f.at),f.pub?h('span',{class:'ws-chip ws-chip--ok',text:'의뢰인에게 공개함'}):null,h('span',{class:'m',text:nameOf(f.by)+' · '+fmtDate(f.at||0).slice(5)+' · '+fmtSize(f.size||0)}),
     pubBtn(f),
     C&&C.downloads?h('button',{class:'ws-btn ws-btn--sm',type:'button',text:'내려받기',onclick:function(e){saveFile(f,e.currentTarget,fn)}}):null,
     can&&C&&C.assets&&(f.by===ME||OWNER||t.by===ME)?h('button',{class:'ws-x',type:'button','aria-label':'파일 삭제',text:'×',onclick:function(){var d={files:{}};d.files[f.id]={del:true};wsUp(t,d);if(!f.keep)C.assets.delete(f.asset).catch(function(){})}}):null))});
@@ -8564,7 +8564,7 @@ function rtArea(ta,opts){opts=opts||{};if(ta.__rt)return ta.__rt;var wrap=h('div
    지금 보는 형식: 사진·PDF(pdf.js로 쪽마다 그림)·글(txt·csv)·영상·소리. 한글(HWP)·PPT 등 문서는 서버 이전 뒤에 지원한다. */
 var PV={on:false,a:null,list:[],i:0,hover:null,lift:null,hintT:0,from:null,fit:'page'};
 var PV_RE={img:/^(png|jpe?g|gif|webp|bmp|avif)$/i,pdf:/^pdf$/i,txt:/^(txt|csv|tsv|log|md|json)$/i,vid:/^(mp4|webm|mov|m4v|ogv)$/i,aud:/^(mp3|wav|m4a|ogg|oga|aac|flac)$/i};
-function pvIsFile(a){return !!a&&a.tagName==='A'&&!a.hasAttribute('data-idl')&&/^\/centum-intranet-test\/_blob\/[0-9a-f]{32}$/.test(a.getAttribute('href')||'')&&!a.closest('#pvLayer')} /* 미리보기 창 안의 '새 탭' 링크는 제외 */
+function pvIsFile(a){return !!a&&a.tagName==='A'&&!a.hasAttribute('data-idl')&&__BLRE.test(a.getAttribute('href')||'')&&!a.closest('#pvLayer')} /* 미리보기 창 안의 '새 탭' 링크는 제외 */
 /* 파일 링크에 미리보기 정보를 붙인다(이름·크기·종류·올린 사람·날짜) */
 function pvAttrs(a,f,by,at){if(!a||!f)return a;a.setAttribute('data-pv','1');if(idLk(f))a.setAttribute('data-idl','1');a.setAttribute('data-name',String(f.name||''));if(+f.size)a.setAttribute('data-size',String(+f.size));if(f.type)a.setAttribute('data-type',String(f.type));if(by)a.setAttribute('data-by',String(by));if(at)a.setAttribute('data-at',String(at));return a}
 function pvInfo(a){var url=a.getAttribute('href'),name=a.getAttribute('data-name')||a.textContent.trim()||'파일',ext=(name.indexOf('.')>=0?name.split('.').pop():'').toLowerCase(),ty=a.getAttribute('data-type')||'';
@@ -8572,7 +8572,7 @@ function pvInfo(a){var url=a.getAttribute('href'),name=a.getAttribute('data-name
   return {url:url,asset:url.slice(7),name:name,ext:ext,kind:kind,size:+a.getAttribute('data-size')||0,by:a.getAttribute('data-by')||'',at:+a.getAttribute('data-at')||0,type:ty}}
 /* 앞뒤로 넘길 목록: 같은 목록(대화창·파일 목록·표·메모) 안의 파일 링크 */
 function pvGroup(a){var g=a.closest('[data-pvg]')||a.closest('#msgs,#wsFiles,.ws-blocks,ul,ol,tbody')||document.body,seen={};
-  return [].filter.call(g.querySelectorAll('a[href^="/centum-intranet-test/_blob/"]'),function(x){if(!pvIsFile(x)||seen[x.getAttribute('href')]&&x!==a)return false;if(x.offsetParent===null&&x!==a)return false;seen[x.getAttribute('href')]=1;return true})}
+  return [].filter.call(g.querySelectorAll('a[href^="'+__BL+'"]'),function(x){if(!pvIsFile(x)||seen[x.getAttribute('href')]&&x!==a)return false;if(x.offsetParent===null&&x!==a)return false;seen[x.getAttribute('href')]=1;return true})}
 function pvTyping(t){return !!t&&t.nodeType===1&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable)}
 var PV_HOVER=window.matchMedia?window.matchMedia('(hover: hover)'):{matches:true};
 /* 마우스를 대면: 살짝 떠오르고 잠시 뒤 안내 */
@@ -8582,7 +8582,7 @@ function pvHoverSet(a){if(PV.lift&&(!a||PV.on||pvLiftEl(a)!==PV.lift)){PV.lift.c
   if(!a||PV.on)return;PV.lift=pvLiftEl(a);PV.lift.classList.add('pv-lift');if(!PV_HOVER.matches)return;
   PV.hintT=setTimeout(function(){if(PV.hover!==a||PV.on||!a.isConnected)return;var x=pvHintEl(),r=a.getBoundingClientRect();x.hidden=false;var w=x.offsetWidth,hh=x.offsetHeight;
     x.style.left=Math.max(8,Math.min(r.left,window.innerWidth-w-8))+'px';x.style.top=(r.top-hh-8<4?r.bottom+8:r.top-hh-8)+'px'},380)}
-document.addEventListener('mouseover',function(e){var a=e.target.closest&&e.target.closest('a[href^="/centum-intranet-test/_blob/"]');if(a&&pvIsFile(a)){if(a!==PV.hover)pvHoverSet(a)}});
+document.addEventListener('mouseover',function(e){var a=e.target.closest&&e.target.closest('a[href^="'+__BL+'"]');if(a&&pvIsFile(a)){if(a!==PV.hover)pvHoverSet(a)}});
 document.addEventListener('mouseout',function(e){if(!PV.hover)return;var to=e.relatedTarget;if(to&&PV.hover.contains(to))return;if(e.target===PV.hover||PV.hover.contains(e.target))pvHoverSet(null)});
 /* 열기·닫기 */
 function pvLayer(){var L=document.getElementById('pvLayer');if(L)return L;
@@ -8738,14 +8738,14 @@ function pvToTask(f){var list=WS.tasks.filter(function(t){return wsCan(t)&&t.sta
     if(!sel.value){setTimeout(function(){if(!$('#caseDlg').hidden&&typeof closeCase==='function')closeCase();setTab('ws');wsNewSheet({title:f.name.replace(/\.[^.]+$/,'').slice(0,80),file:file,fileNote:'「'+f.name+'」 파일도 업무 파일로 함께 넣습니다(원본은 그대로 둡니다).'})},0);return}
     var t=wsT(sel.value);if(!t)return '업무를 찾을 수 없습니다.';if(wsFiles(t).some(function(x){return x.asset===f.asset}))return '이미 그 업무에 들어 있는 파일입니다.';
     var d={files:{}};d.files[wsId()]=file;wsUp(t,d,'file',{note:f.name});wsToast('「'+(t.title||'업무')+'」에 파일을 넣었습니다.')},'ws-btn--go')}
-document.addEventListener('contextmenu',function(e){var a=e.target.closest&&e.target.closest('a[href^="/centum-intranet-test/_blob/"]');if(!pvIsFile(a))return;e.preventDefault();pvHoverSet(null);pvMenu(a,e.clientX,e.clientY)});
+document.addEventListener('contextmenu',function(e){var a=e.target.closest&&e.target.closest('a[href^="'+__BL+'"]');if(!pvIsFile(a))return;e.preventDefault();pvHoverSet(null);pvMenu(a,e.clientX,e.clientY)});
 /* 휴대폰: 파일을 길게 누르면 메뉴 */
 (function(){var T=0,sx=0,sy=0,tgt=null,fired=false;
-  document.addEventListener('touchstart',function(e){var a=e.target.closest&&e.target.closest('a[href^="/centum-intranet-test/_blob/"]');if(!pvIsFile(a)||e.touches.length!==1)return;tgt=a;fired=false;sx=e.touches[0].clientX;sy=e.touches[0].clientY;clearTimeout(T);
+  document.addEventListener('touchstart',function(e){var a=e.target.closest&&e.target.closest('a[href^="'+__BL+'"]');if(!pvIsFile(a)||e.touches.length!==1)return;tgt=a;fired=false;sx=e.touches[0].clientX;sy=e.touches[0].clientY;clearTimeout(T);
     T=setTimeout(function(){fired=true;pvMenu(a,sx,sy+12);if(navigator.vibrate)try{navigator.vibrate(10)}catch(err){}},520)},{passive:true});
   document.addEventListener('touchmove',function(e){if(!tgt)return;var t=e.touches[0];if(Math.abs(t.clientX-sx)>10||Math.abs(t.clientY-sy)>10){clearTimeout(T);tgt=null}},{passive:true});
   document.addEventListener('touchend',function(e){clearTimeout(T);if(fired&&tgt){e.preventDefault()}tgt=null},{passive:false});
-  document.addEventListener('click',function(e){if(fired){var a=e.target.closest&&e.target.closest('a[href^="/centum-intranet-test/_blob/"]');if(a){e.preventDefault();e.stopPropagation()}fired=false}},true)})();
+  document.addEventListener('click',function(e){if(fired){var a=e.target.closest&&e.target.closest('a[href^="'+__BL+'"]');if(a){e.preventDefault();e.stopPropagation()}fired=false}},true)})();
 /* 파일 미리보기 끝(js) */
 /* ── 통화 기록(상담 상세 · 의뢰인 업무 상세): 바로 녹음 · 녹음 파일 올리기 · 받아쓰기 · 통화 내용 메모 · AI 요약 ──
    저장(문서 = consultations/<id> 또는 cases/<id>):
@@ -8791,8 +8791,8 @@ async function clStore(blob,mime,name){var raw=CL_RAW[mime];
   if(blob.size>CL_MAX_B64)throw {code:'too_large'};var j=JSON.stringify({v:1,mime:mime,name:name,b64:clB64(await blob.arrayBuffer())});
   var up2=await C.assets.upload(new Blob([j],{type:'application/json'}),{type:'application/json'});return {asset:up2.id,enc:'b64',size:blob.size}}
 var CL_URL={};
-async function clBlob(e){var r=await fetch('/centum-intranet-test/_blob/'+e.asset);if(!r.ok)throw new Error('gone');if(e.enc!=='b64')return r.blob();var j=await r.json();return new Blob([clUnB64(j.b64)],{type:j.mime||e.mime||'audio/mpeg'})}
-async function clPlayUrl(e){if(e.enc!=='b64')return '/centum-intranet-test/_blob/'+e.asset;if(!CL_URL[e.asset])CL_URL[e.asset]=URL.createObjectURL(await clBlob(e));return CL_URL[e.asset]}
+async function clBlob(e){var r=await fetch((__BL)+e.asset);if(!r.ok)throw new Error('gone');if(e.enc!=='b64')return r.blob();var j=await r.json();return new Blob([clUnB64(j.b64)],{type:j.mime||e.mime||'audio/mpeg'})}
+async function clPlayUrl(e){if(e.enc!=='b64')return (__BL)+e.asset;if(!CL_URL[e.asset])CL_URL[e.asset]=URL.createObjectURL(await clBlob(e));return CL_URL[e.asset]}
 /* 내려받기: 아티팩트가 내려 주는 형식이 정해져 있어 m4a는 mp4로, mp3·wav 등은 원래 파일을 zip(압축 없이)에 담아 준다 */
 var CL_CRC=null;
 function clCrc(u){if(!CL_CRC){CL_CRC=new Uint32Array(256);for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;CL_CRC[n]=c>>>0}}
@@ -8808,7 +8808,7 @@ async function clSave(e){var b=await clBlob(e),nm=String(e.name||'통화녹음')
   if(e.enc!=='b64')return C.downloads.save({filename:base+(e.mime==='audio/webm'?'.webm':'.mp4'),data:b});
   if(!/\.[A-Za-z0-9]{2,5}$/.test(nm))nm+='.'+(Object.keys(CL_EXT).filter(function(k){return CL_EXT[k]===e.mime})[0]||'mp3');
   return C.downloads.save({filename:base+'.zip',data:clZip(nm,new Uint8Array(await b.arrayBuffer()))})}
-async function clText(asset){var r=await fetch('/centum-intranet-test/_blob/'+asset);if(!r.ok)throw new Error('gone');return r.text()}
+async function clText(asset){var r=await fetch((__BL)+asset);if(!r.ok)throw new Error('gone');return r.text()}
 /* 글 파일 읽기: UTF-8이 아니면 EUC-KR로 */
 async function clReadTxt(f){var b=new Uint8Array(await f.arrayBuffer());try{return new TextDecoder('utf-8',{fatal:true}).decode(b).replace(/^﻿/,'')}catch(e){try{return new TextDecoder('euc-kr').decode(b)}catch(e2){return new TextDecoder().decode(b)}}}
 /* AI에 보내기 전에 가린다 */
@@ -8886,14 +8886,14 @@ function callMount(host,o){
     Object.keys(rowsEl).forEach(function(k){if(!seen[k]){var li=rowsEl[k].li;if(li.parentNode)li.parentNode.removeChild(li);delete rowsEl[k]}})}
   function row(e){var ed=canEdit(),fl=canFile(),ext=((e.name||'').split('.').pop()||'').toUpperCase().slice(0,4),tx=clTxOf(e),
       meta=[e.dur?clDur(e.dur):'',e.size?fmtSize(e.size):'',who(e),e.at?fmtDate(e.at).slice(5)+' '+fmtTime(e.at):'',e.src==='rec'?'바로 녹음':''].filter(Boolean).join(' · '),
-      nm=e.enc==='b64'?h('span',{class:'fname',text:e.name||'녹음'}):pvAttrs(h('a',{class:'fname',href:'/centum-intranet-test/_blob/'+e.asset,target:'_blank',rel:'noopener',text:e.name||'녹음'}),{name:e.name||'녹음',size:e.size,type:e.mime||'audio/mp4'},e.by,e.at),
+      nm=e.enc==='b64'?h('span',{class:'fname',text:e.name||'녹음'}):pvAttrs(h('a',{class:'fname',href:(__BL)+e.asset,target:'_blank',rel:'noopener',text:e.name||'녹음'}),{name:e.name||'녹음',size:e.size,type:e.mime||'audio/mp4'},e.by,e.at),
       acts=h('span',{class:'cl__acts'}),li=h('li',{class:'cl__it','data-id':e.id});
     if(C&&C.downloads)acts.appendChild(h('button',{class:'btn btn--sm btn--line',type:'button',text:'내려받기',title:e.enc==='b64'?'zip 파일에 담아 내려받습니다':'',onclick:async function(ev){var b=ev.currentTarget,T=tgt();b.disabled=true;
       try{await clSave(e)}catch(err){var c=err&&err.code;if(c!=='declined')say(T,'bad',c==='rate_limited'?'이미 내려받기 창이 열려 있습니다. 그 창을 닫은 뒤 다시 눌러 주세요.':c==='rejected_extension'||c==='extension_not_enabled'?'이 화면에서는 이 형식을 내려받을 수 없습니다.':'내려받지 못했습니다. 잠시 뒤 다시 시도해 주세요.')}b.disabled=false}}));
     if(ed&&fl)acts.appendChild(delBtn('삭제',function(){remove(e)}));
     li.appendChild(h('div',{class:'cl__row'},h('span',{class:'ext',text:ext}),nm,h('span',{class:'frow__meta',text:meta}),acts));
     li.appendChild(player(e));li.appendChild(txBox(e,tx,ed&&fl));return li}
-  function player(e){if(e.enc!=='b64'){var a=h('audio',{controls:true,preload:'none',src:'/centum-intranet-test/_blob/'+e.asset});a.addEventListener('error',function(){bad(a)});return a}
+  function player(e){if(e.enc!=='b64'){var a=h('audio',{controls:true,preload:'none',src:(__BL)+e.asset});a.addEventListener('error',function(){bad(a)});return a}
     var w=h('div',{class:'cl__pl'}),b=h('button',{class:'btn btn--sm btn--line',type:'button',text:'▶ 재생 준비',onclick:async function(){b.disabled=true;b.textContent='불러오는 중…';
       try{var a=h('audio',{controls:true,src:await clPlayUrl(e)});a.addEventListener('error',function(){bad(a)});w.replaceChild(a,b);a.play().catch(function(){})}catch(err){b.disabled=false;b.textContent='▶ 다시 시도'}}});w.appendChild(b);return w}
   function bad(a){if(!a.parentNode||(a.nextSibling&&a.nextSibling.className==='cl__perr'))return;a.parentNode.insertBefore(h('p',{class:'cl__perr',text:'이 브라우저에서 재생할 수 없는 형식입니다. 「내려받기」로 받아 들어 주세요.'}),a.nextSibling)}
@@ -9346,7 +9346,7 @@ function wsNoteMain(m){var shared=WS.cur.k==='s',n=WS.noteSel&&(shared?wsSharedO
     return box}
   function imgEl(b){var cap=h('textarea',{class:'ws-bt ws-cap',rows:'1',maxlength:'200',placeholder:'사진 설명(선택)','aria-label':'사진 설명'});cap.value=b.x;cap.readOnly=ro;
     cap.addEventListener('input',function(){if(cap.value.indexOf('\n')>=0)cap.value=cap.value.replace(/\n/g,' ');b.x=cap.value;size(cap);wsNoteSave(n)});
-    return h('figure',{class:'ws-fig'},pvAttrs(h('a',{href:'/centum-intranet-test/_blob/'+b.a,target:'_blank',rel:'noopener','aria-label':'이미지 크게 보기 (Space 미리보기)'},h('img',{src:'/centum-intranet-test/_blob/'+b.a,alt:b.x||'메모 이미지'})),{name:b.x||'메모 이미지',type:'image/*'}),!ro||b.x?cap:null)}
+    return h('figure',{class:'ws-fig'},pvAttrs(h('a',{href:(__BL)+b.a,target:'_blank',rel:'noopener','aria-label':'이미지 크게 보기 (Space 미리보기)'},h('img',{src:(__BL)+b.a,alt:b.x||'메모 이미지'})),{name:b.x||'메모 이미지',type:'image/*'}),!ro||b.x?cap:null)}
   function draw(fid,pos){closeMenu();bl.textContent='';var num=0,single=n.blocks.length===1;
     n.blocks.forEach(function(b){if(b.t==='ol')num++;else num=0;
       var row=h('div',{class:'ws-bl ws-bl--'+b.t+(b.t==='todo'&&b.d?' is-done':''),'data-id':b.id});
@@ -9573,7 +9573,7 @@ function f2BillHtml(b){var s=b.snap||{},E=f2Esc,W=function(n){return (Math.round
     '<h2>비용 내역</h2><table><tr><th style="width:36px">#</th><th>항목</th><th>분류</th><th class="r">금액</th><th class="r">부가세</th><th class="r">합계</th></tr>'+it+
     '<tr class="tot"><td colspan="5">총 비용'+(s.vat?' (부가세 '+W(s.vat)+'원 포함)':'')+'</td><td class="r">'+W(s.total)+'원</td></tr></table>'+sc+
     (s.account?'<div class="acct">입금 계좌: <b>'+E(s.account)+'</b><br><small>입금하실 때 예금주를 꼭 확인해 주세요.</small></div>':'')+
-    '<div class="foot"><b>'+E(o.name||'')+'</b>'+(o.ceo?' 대표 '+E(o.ceo):'')+(o.sign&&/^[0-9a-f]{32}$/.test(o.sign)?'<img class="sign" src="'+location.origin+'/centum-intranet-test/_blob/'+o.sign+'" alt="서명">':'')+(o.seal&&/^[0-9a-f]{32}$/.test(o.seal)?'<img class="seal" src="'+location.origin+'/centum-intranet-test/_blob/'+o.seal+'" alt="직인">':'')+'<br>'+(o.addr?E(o.addr)+'<br>':'')+(o.tel?'전화 '+E(o.tel):'')+(o.biz?' · 사업자등록번호 '+E(o.biz):'')+'</div></body></html>'}
+    '<div class="foot"><b>'+E(o.name||'')+'</b>'+(o.ceo?' 대표 '+E(o.ceo):'')+(o.sign&&/^[0-9a-f]{32}$/.test(o.sign)?'<img class="sign" src="'+location.origin+(__BL)+o.sign+'" alt="서명">':'')+(o.seal&&/^[0-9a-f]{32}$/.test(o.seal)?'<img class="seal" src="'+location.origin+(__BL)+o.seal+'" alt="직인">':'')+'<br>'+(o.addr?E(o.addr)+'<br>':'')+(o.tel?'전화 '+E(o.tel):'')+(o.biz?' · 사업자등록번호 '+E(o.biz):'')+'</div></body></html>'}
 function f2Print(html){var f=h('iframe',{style:'position:fixed;right:0;bottom:0;width:0;height:0;border:0','aria-hidden':'true'});document.body.appendChild(f);var d=f.contentWindow.document;d.open();d.write(html);d.close();
   setTimeout(function(){try{f.contentWindow.focus();f.contentWindow.print()}catch(e){}setTimeout(function(){f.remove()},60000)},300)}
 
@@ -9827,7 +9827,7 @@ function fileList(ul,list,o){
     if(C&&C.downloads)acts.appendChild(h('button',{class:'btn btn--sm btn--line',type:'button',text:'내려받기',onclick:function(e){saveFile(f,e.currentTarget,o.noteEl).then(function(ok){if(ok&&got)markGot(o,f)})}}));
     if((o.viewer==='staff'||!got)&&C&&C.assets)acts.appendChild(delBtn('삭제',function(){dropTrackFile(o.key,f,o.noteEl)}));
     ul.appendChild(h('li',{class:'frow'+(isNew?' frow--new':'')},h('span',{class:'ext',text:((f.name||'').split('.').pop()||'').toUpperCase().slice(0,4)}),
-      h('div',{class:'frow__main'},h('span',{class:'frow__top'},pvAttrs(h('a',{class:'fname',href:'/centum-intranet-test/_blob/'+f.asset,target:'_blank',rel:'noopener',text:f.name||'(이름 없음)',onclick:function(){if(got)setTimeout(function(){markGot(o,f)},0)},onpvopen:function(){if(got)setTimeout(function(){markGot(o,f)},0)}}),f,f.from==='client'?'client':(f.by||f.uid||''),f.at),isNew?h('span',{class:'pill pill--new',text:'새 파일'}):null,f.ckT?h('span',{class:'pill ftag',text:(o.viewer==='client'?'요청 서류 · ':'체크리스트 · ')+f.ckT}):f.dgT?h('span',{class:'pill ftag',text:(o.viewer==='client'?'안내 서류 · ':'줄 서류 · ')+f.dgT}):null),
+      h('div',{class:'frow__main'},h('span',{class:'frow__top'},pvAttrs(h('a',{class:'fname',href:(__BL)+f.asset,target:'_blank',rel:'noopener',text:f.name||'(이름 없음)',onclick:function(){if(got)setTimeout(function(){markGot(o,f)},0)},onpvopen:function(){if(got)setTimeout(function(){markGot(o,f)},0)}}),f,f.from==='client'?'client':(f.by||f.uid||''),f.at),isNew?h('span',{class:'pill pill--new',text:'새 파일'}):null,f.ckT?h('span',{class:'pill ftag',text:(o.viewer==='client'?'요청 서류 · ':'체크리스트 · ')+f.ckT}):f.dgT?h('span',{class:'pill ftag',text:(o.viewer==='client'?'안내 서류 · ':'줄 서류 · ')+f.dgT}):null),
         h('span',{class:'frow__meta'},h('b',{class:got?'frow__in':'frow__out',text:got?'받음':'보냄'}),' · '+fmtDate(f.at||0)+' '+fmtTime(f.at||0)+' · '+fmtSize(f.size||0)+(peer?' · '+(o.viewer==='client'?'사무소에서 확인함':'의뢰인이 내려받음'):''))),acts));
   });return n}
 /* 받은 파일 / 준 파일을 두 칸으로. 돌려주는 값은 받은 파일 중 「새 파일」 수 */
@@ -10456,7 +10456,7 @@ function drawClientCk(){var card=$('#ccCkCard'),box=$('#ccCk');if(!card||!box)re
     var fin=h('input',{type:'file',multiple:true,hidden:true}),fcam=h('input',{type:'file',accept:'image/*',capture:'environment',hidden:true});fcam.addEventListener('change',function(){var a=[].slice.call(fcam.files||[]);fcam.value='';if(a.length&&room>0)sendFiles(K.key,a.slice(0,1),'client',nt,K.caseId,{ck:key,ckT:x.t.slice(0,60)})});
     fin.addEventListener('change',function(){var a=[].slice.call(fin.files||[]);fin.value='';if(!a.length)return;
       var over=a.length-room;sendFiles(K.key,a.slice(0,room),'client',nt,K.caseId,{ck:key,ckT:x.t.slice(0,60)}).then(function(){if(over>0)note(nt,'bad','이 항목에는 '+room+'개만 더 올릴 수 있어 '+room+'개만 보냈습니다. 나머지 '+over+'개는 보내지 않았습니다.')})});
-    var fu=null;if(mine.length){fu=h('ul',{class:'cck__files'});mine.forEach(function(f){fu.appendChild(h('li',null,h('a',{href:'/centum-intranet-test/_blob/'+f.asset,target:'_blank',rel:'noopener',text:f.name||'파일'}),h('span',{class:'sub',style:'margin:0;font-size:calc(12px + var(--fzs))',text:fmtDate(f.at||0)+' '+fmtTime(f.at||0)}),
+    var fu=null;if(mine.length){fu=h('ul',{class:'cck__files'});mine.forEach(function(f){fu.appendChild(h('li',null,h('a',{href:(__BL)+f.asset,target:'_blank',rel:'noopener',text:f.name||'파일'}),h('span',{class:'sub',style:'margin:0;font-size:calc(12px + var(--fzs))',text:fmtDate(f.at||0)+' '+fmtTime(f.at||0)}),
       !x.done&&canUp?h('button',{class:'btn btn--sm btn--del',type:'button','aria-label':'보낸 파일 삭제: '+(f.name||''),text:'삭제',onclick:function(){dropTrackFile(K.key,f,nt)}}):null))})}
     grp.appendChild(h('li',{class:'cck'+(x.done?' is-done':''),'data-ck':key},h('div',{class:'cck__top'},h('b',{text:x.t}),h('span',{class:'pill '+st[1],text:st[0]}),
         !x.done&&canUp&&room>0?h('button',{class:'btn btn--sm',type:'button','data-ckup':key,text:'서류 올리기',onclick:function(){fin.click()}}):null,fin,
@@ -11195,7 +11195,7 @@ function msgMenu(m,x,y,src){if(m.gone||m.bad)return;var mine=m.uid===ME,k=S.chan
   items.push({label:'답장',fn:function(){setReply({chan:S.chan,i:m.id,u:m.uid,t:snipOf(m)});$('#msgText').focus()}});
   if(m.text)items.push({label:'복사',fn:function(){var t=rtText(m.text);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){wsToast('복사했습니다.')},function(){wsToast('복사하지 못했습니다.')});else wsToast('이 브라우저에서는 복사할 수 없습니다.')}});
   if(!taskRef(m.task)&&(m.text||(m.file&&m.file.asset)))items.push({label:'업무로 만들기',fn:function(){wsFromChat(m)}});
-  if(m.file&&m.file.asset)items.push({label:'파일 미리보기',key:'Space',fn:function(){var a=src&&src.querySelector('a[href^="/centum-intranet-test/_blob/"]');if(a&&typeof pvOpen==='function')pvOpen(a)}});
+  if(m.file&&m.file.asset)items.push({label:'파일 미리보기',key:'Space',fn:function(){var a=src&&src.querySelector('a[href^="'+__BL+'"]');if(a&&typeof pvOpen==='function')pvOpen(a)}});
   if(k==='!'&&!msgSched(m)){var cpn=crSum(S.chan.slice(1)).pin,pd=!!cpn&&cpn.mid===m.id;items.push({label:pd?'고정 풀기':'업무방 위에 고정',fn:function(){crPin(S.chan.slice(1),pd?null:m)}})}
   if(ch&&k!=='!'&&OWNER&&!msgSched(m)){var c=chanOf(S.chan),pinned=c&&c.pin&&c.pin.mid===m.id;items.push({label:pinned?'고정 풀기':'상단에 고정(공지)',fn:function(){chanPin(S.chan,pinned?null:m)}})}
   var win=msgOwnWin(m);
@@ -11295,7 +11295,7 @@ document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(rx
 function fileChip(f,by,at){ /* 메시지에 적힌 값은 믿지 않는다: 모양이 맞을 때만 파일 주소로 쓴다 */
   var name=typeof f.name==='string'&&f.name?f.name:'(이름 없음)',ok=typeof f.asset==='string'&&/^[0-9a-f]{32}$/.test(f.asset),clean={name:name,asset:f.asset,size:+f.size||0};
   return h('div',{class:'fchip'},h('span',{class:'ext',text:(name.split('.').pop()||'').toUpperCase().slice(0,4)}),
-    ok?pvAttrs(h('a',{class:'fname',href:'/centum-intranet-test/_blob/'+f.asset,target:'_blank',rel:'noopener',text:name}),{name:name,size:clean.size,type:typeof f.type==='string'?f.type:''},by,at):h('span',{class:'fname',text:name}),h('span',{class:'frow__meta',text:fmtSize(clean.size)}),
+    ok?pvAttrs(h('a',{class:'fname',href:(__BL)+f.asset,target:'_blank',rel:'noopener',text:name}),{name:name,size:clean.size,type:typeof f.type==='string'?f.type:''},by,at):h('span',{class:'fname',text:name}),h('span',{class:'frow__meta',text:fmtSize(clean.size)}),
     ok&&C&&C.downloads?h('button',{class:'btn btn--sm btn--line',type:'button',text:'내려받기',onclick:function(e){saveFile(clean,e.currentTarget,$('#msgNote'))}}):null)}
 /* ── 업무방(v158): 의뢰인 업무마다 하나씩 있는 사무소 안 대화방. 그 업무를 고칠 수 있는 사람(canEditCase)만 들어온다.
    메신저의 채널과 같은 모양으로 저장한다(암호화하지 않음 — 의뢰인 업무 자료와 같은 수준, 서버가 같은 권한으로 막는다).
@@ -11991,7 +11991,7 @@ function fxRound(c,r,i,ok,ctx){var no=(i+1)+'차 보정',done=fxIsD(r.date),dd=f
   var mw=h('div',{class:'fx__memo'}),ta=h('textarea',{class:'inp','data-f':'rmemo',maxlength:'5000',rows:'3',placeholder:'보정 내용, 준비할 자료, 처리한 내용을 적어 둡니다','aria-label':no+' 메모'});ta.value=r.m||'';mw.appendChild(ta);el.appendChild(mw);rtArea(ta);ta.readOnly=!ok;
   ta.addEventListener('change',function(){var v=ta.value;if(v===(r.m||'')||(!r.m&&!rtText(v).trim()))return;r.m=v;fxSave(c,r,{m:v})});
   var fs=fxFiles(r),fu=h('ul',{class:'fx__files'});
-  fs.forEach(function(f){var a=h('a',{href:'/centum-intranet-test/_blob/'+f.asset,target:'_blank',rel:'noopener','data-ro-ok':'1',text:f.name||'파일'});pvAttrs(a,f,f.by,f.at);
+  fs.forEach(function(f){var a=h('a',{href:(__BL)+f.asset,target:'_blank',rel:'noopener','data-ro-ok':'1',text:f.name||'파일'});pvAttrs(a,f,f.by,f.at);
     fu.appendChild(h('li',null,a,h('span',{class:'sub',text:[+f.size?fmtSize(+f.size):'',f.at?fmtDate(f.at):'',f.by&&S.staff[f.by]?nameOf(f.by):''].filter(Boolean).join(' · ')}),
       ok?h('button',{class:'btn btn--sm btn--del',type:'button','aria-label':'파일 빼기: '+(f.name||''),text:'빼기',onclick:function(){var fm={};fm[f.id]={del:true,delAt:Date.now(),delBy:ME||null};fxSave(c,r,{files:fm})}}):null))});
   var nts=D.fxNt||(D.fxNt={}),nt=nts[key]||(nts[key]=h('div',{class:'note',role:'status',hidden:true})),fin=h('input',{type:'file',multiple:true,hidden:true,'data-f':'rfile'});
@@ -12438,7 +12438,7 @@ document.addEventListener('scroll',function(e){if(!MA.cur||MA.mx==null||maHold()
 S.pf={};var PFSIG='',PFB=false;
 var PF_DEF='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#ebe3da"/><circle cx="32" cy="25" r="11.5" fill="#bcae9f"/><path d="M10 60c1.8-12.6 10.6-20 22-20s20.2 7.4 22 20z" fill="#bcae9f"/></svg>');
 function pfOf(uid){var v=uid&&S.pf&&S.pf[uid];return v&&typeof v.a==='string'&&/^[A-Za-z0-9_-]{6,80}$/.test(v.a)?v:null}
-function pfUrl(uid){var v=pfOf(uid);return v?'/centum-intranet-test/_blob/'+v.a:''}
+function pfUrl(uid){var v=pfOf(uid);return v?(__BL)+v.a:''}
 function avFill(el,uid){var u=pfUrl(uid),im=el.firstElementChild,cur=im&&im.tagName==='IMG'?im.getAttribute('src'):'';
   if(u&&cur===u)return;if(!u&&!cur&&el.classList.contains('pfav--none'))return;
   el.textContent='';el.classList.toggle('pfav--none',!u);
@@ -13268,7 +13268,7 @@ var S4_HINT={in:'방문·이메일·카카오톡으로 받은 서류를 직원�
 /* ── v189 파일 줄: 낮고 넓게(한 줄 이름 + 꼬리표 · 누가·언제·크기), 많으면 8개 + 더 보기, 마우스를 올리면 살짝 떠오름 ── */
 var S4_FMAX=8;
 function s4FList(c,b,ok,list,title,empty,dir){var ul=h('ul',{class:'s4-fl','data-dir':dir}),nw=list.filter(function(f){return s4NewHere(f,b)}).length,fk=b.id+':'+dir,all=(D.s4fall=D.s4fall||{})[fk],shown=all||list.length<=S4_FMAX+1?list:list.slice(0,S4_FMAX);
-  shown.forEach(function(f){var a=h('a',{class:'s4-fl__n',href:'/centum-intranet-test/_blob/'+f.asset,target:'_blank',rel:'noopener','data-ro-ok':'1',title:f.name||'',text:f.name||'파일',onclick:function(){setTimeout(function(){s4Seen(f)},0)},onpvopen:function(){setTimeout(function(){s4Seen(f)},0)}});pvAttrs(a,f,f.who==='client'?'client':f.who,f.at);
+  shown.forEach(function(f){var a=h('a',{class:'s4-fl__n',href:(__BL)+f.asset,target:'_blank',rel:'noopener','data-ro-ok':'1',title:f.name||'',text:f.name||'파일',onclick:function(){setTimeout(function(){s4Seen(f)},0)},onpvopen:function(){setTimeout(function(){s4Seen(f)},0)}});pvAttrs(a,f,f.who==='client'?'client':f.who,f.at);
     var who=f.who==='client'?'의뢰인':f.who&&S.staff[f.who]?nameOf(f.who):'사무소',tag=f.dir==='in'&&f.src==='int'?['by','대신 받음']:null;
     ul.appendChild(h('li',{class:'s4-fr'+(s4NewHere(f,b)?' is-new':''),'data-fdir':f.dir},s4FIcon(f),
       h('div',{class:'s4-fl__m'},h('span',{class:'s4-fr__l1'},a,s4NewHere(f,b)?h('span',{class:'s4-tag s4-tag--new',text:'새 파일'}):null,tag?h('span',{class:'s4-tag s4-tag--'+tag[0],text:tag[1]}):null),
@@ -13295,7 +13295,7 @@ var S4_FT={pdf:['pdf','PDF'],jpg:['img','JPG'],jpeg:['img','JPG'],png:['img','PN
 function s4FType(f){var e=String(f.name||'').split('.').pop().toLowerCase(),t=S4_FT[e];if(!t&&/^image\//.test(f.type||''))t=['img','IMG'];return t||['etc',(e||'파일').toUpperCase().slice(0,4)]}
 /* 파일 칸 아이콘: 그림이면 작은 미리보기, 아니면 종류별 색. 신분증 사진은 눌러야 보이고 볼 때마다 서버에 기록되므로 작은 미리보기를 띄우지 않는다 */
 function s4FIcon(f){var t=s4FType(f),w=h('span',{class:'s4-fi s4-fi--'+t[0],'aria-hidden':'true'},h('b',{text:t[1]}));
-  if(t[0]==='img'&&typeof f.asset==='string'&&f.tag!=='id'){var im=h('img',{src:'/centum-intranet-test/_blob/'+f.asset,alt:'',loading:'lazy',decoding:'async'});im.addEventListener('error',function(){im.remove()});w.appendChild(im)}return w}
+  if(t[0]==='img'&&typeof f.asset==='string'&&f.tag!=='id'){var im=h('img',{src:(__BL)+f.asset,alt:'',loading:'lazy',decoding:'async'});im.addEventListener('error',function(){im.remove()});w.appendChild(im)}return w}
 function s4BoxDetail(c,b,ok){var fs=s4BFiles(c,b),st=s4State(c,b,fs),late=s4Late(b),r=b.req||null,nt=s4Nt(b),t=s4Tpl(b),el=h('section',{class:'s4-bd s4-bd--'+st+' s4-bd--list','data-bxd':b.id,'aria-label':b.name+' 상세'});
   var inL=fs.filter(function(f){return f.dir==='in'}).sort(function(a,b2){return (s4NewHere(b2,b)?1:0)-(s4NewHere(a,b)?1:0)}),outL=fs.filter(function(f){return f.dir!=='in'}),nw=inL.filter(function(f){return s4NewHere(f,b)}).length,nreq=r&&r.n||0;
   /* 머리: 이름 · 상태 · 한 줄 요약 · 단추 한 줄(⋯) */
@@ -13364,7 +13364,7 @@ function s4Draw(c,force){var box=$('#cdStep');if(!box||!c)return;cdReqDraw(c,for
   if(sc)sc.scrollTop=sy;cdReadOnly(!ok);
   var re=D.s4refocus||fk;D.s4refocus=null;if(re){var el=null;try{el=box.querySelector(re)}catch(e){}if(el&&!el.disabled&&el.focus)el.focus({preventScroll:true})}}
 /* ── 파일(어느 단계에서나 같은 한 칸, v214): 바로 올리기 + 최근 파일. 의뢰인에게 서류를 요청하는 것은 「대화·서류」 탭(cdReqDraw) ── */
-function s4FA(f){var a=h('a',{href:'/centum-intranet-test/_blob/'+f.asset,target:'_blank',rel:'noopener','data-ro-ok':'1',text:f.name||'파일',onclick:function(){setTimeout(function(){s4Seen(f)},0)},onpvopen:function(){setTimeout(function(){s4Seen(f)},0)}});pvAttrs(a,f,f.who,f.at);
+function s4FA(f){var a=h('a',{href:(__BL)+f.asset,target:'_blank',rel:'noopener','data-ro-ok':'1',text:f.name||'파일',onclick:function(){setTimeout(function(){s4Seen(f)},0)},onpvopen:function(){setTimeout(function(){s4Seen(f)},0)}});pvAttrs(a,f,f.who,f.at);
   a.addEventListener('click',function(e){if(typeof pvOpen!=='function'||e.ctrlKey||e.metaKey||e.shiftKey||e.defaultPrevented)return;e.preventDefault();pvOpen(a)});return a}
 function s4FWho(f){return f.who==='client'?'의뢰인':f.who&&S.staff[f.who]?nameOf(f.who)+(f.src==='int'&&f.dir==='in'?' (대신 받음)':''):'사무소'}
 function s4FKind(k){return h('span',{class:'s4-kind s4-kind--'+k,text:S4_KN[k].replace('의뢰인에게 ','').replace(' 파일','')})}
@@ -13624,14 +13624,14 @@ function s4RcpHtml(c,ps){var E=f2Esc,W=function(n){return (Math.round(n)||0).toL
     '<table class="meta"><tr><th>성명</th><td>'+E(c.client||'')+' 귀하</td></tr><tr><th>사건</th><td>'+E(c.title||'')+(ci.no?' · '+E((ci.court?ci.court+' ':'')+ci.no):'')+'</td></tr><tr class="amt"><th>금액</th><td>일금 '+wonKor(sum)+'원정 <small>(₩'+W(sum)+')</small></td></tr></table>'+
     '<h2>내역</h2><table><tr><th style="width:36px">#</th><th style="width:110px">받은 날</th><th>내용</th><th style="width:90px">방법</th><th class="r" style="width:120px">금액(원)</th></tr>'+rows+'<tr class="tot"><td colspan="4">합계</td><td class="r">'+W(sum)+'</td></tr></table>'+
     '<p class="say">위 금액을 정히 영수합니다.</p><p class="day">'+td.slice(0,4)+'년 '+(+td.slice(5,7))+'월 '+(+td.slice(8,10))+'일</p>'+
-    '<div class="foot"><b>'+E(o.name||'')+'</b>'+(o.ceo?' 대표 '+E(o.ceo):'')+(o.sign&&/^[0-9a-f]{32}$/.test(o.sign)?'<img class="sign" src="'+location.origin+'/centum-intranet-test/_blob/'+o.sign+'" alt="서명">':'')+(o.seal&&/^[0-9a-f]{32}$/.test(o.seal)?'<img class="seal" src="'+location.origin+'/centum-intranet-test/_blob/'+o.seal+'" alt="직인">':'')+'<br>'+(o.addr?E(o.addr)+'<br>':'')+(o.tel?'전화 '+E(o.tel):'')+(o.biz?' · 사업자등록번호 '+E(o.biz):'')+'</div></body></html>'}
+    '<div class="foot"><b>'+E(o.name||'')+'</b>'+(o.ceo?' 대표 '+E(o.ceo):'')+(o.sign&&/^[0-9a-f]{32}$/.test(o.sign)?'<img class="sign" src="'+location.origin+(__BL)+o.sign+'" alt="서명">':'')+(o.seal&&/^[0-9a-f]{32}$/.test(o.seal)?'<img class="seal" src="'+location.origin+(__BL)+o.seal+'" alt="직인">':'')+'<br>'+(o.addr?E(o.addr)+'<br>':'')+(o.tel?'전화 '+E(o.tel):'')+(o.biz?' · 사업자등록번호 '+E(o.biz):'')+'</div></body></html>'}
 function s4Receipt(c,ps){if(!ps.length){wsToast('출력할 입금이 없습니다.');return}D.s4rcp=s4RcpHtml(c,ps);f2Print(D.s4rcp)}
 
 /* ══ v223: 의뢰인 업무 정리표 ══
    한 의뢰인의 인적사항 · 수임 계약·수임료 · 수임 영수증(입금 건별) · 보정 내역(+ 고르면 진행 메모)을 A4 한 문서로 정리해 PDF(인쇄 창) 또는 Word(.docx)로 받는다.
    사용자 결정(2026-12-17): 주민등록번호는 전체 표시 → 받을 때마다 수정 기록에 「정리표 받음: PDF · 주민등록번호 전체 포함」으로 남긴다. 받는 사람은 업무 창을 열 수 있는 직원(canViewCase).
    v229: 전체 번호는 만들기 직전에 rrnGet으로 받아 opt.rrn에 담는다. 볼 수 없는 사람(idOk 아님)이 받는 정리표는 뒷자리를 가린다. */
-function dsBlobUrl(id){return id&&/^[0-9a-f]{32}$/.test(id)?'/centum-intranet-test/_blob/'+id:''} /* 상대 주소(fetch·화면 모두 이 모양을 받는다) */
+function dsBlobUrl(id){return id&&/^[0-9a-f]{32}$/.test(id)?(__BL)+id:''} /* 상대 주소(fetch·화면 모두 이 모양을 받는다) */
 function dsRrn(v){var d=String(v||'').replace(/\D/g,'');return d.length===13?d.slice(0,6)+'-'+d.slice(6):String(v||'')}
 function dsRr(c,opt){return !piOf(c).rrn?'':opt&&opt.rrn&&opt.rrn[c.id]?'full':'mask'}
 var DS_RL={full:'주민등록번호 전체 표시',mask:'주민등록번호 뒷자리 가림','':''};
@@ -13951,7 +13951,7 @@ function s4FilesTab(c,ok,pane){var all=s4AllFiles(c),F=D.s4f=D.s4f||{kind:'',box
 function s4Path(r){var bn=r.b&&r.b.name&&!r.b.gen?r.b.name:'';return ({got:'받은 파일',gave:'준 파일',own:'사무소 안'}[r.kind]+'/'+(bn?bn.replace(/[\\\/:*?"<>|]/g,'_')+'/':'')+(r.f.name||'파일')).replace(/\/+/g,'/')}
 async function s4Zip(items,name,btn){if(!C||!C.downloads){wsToast('이 화면에서는 파일을 내려받을 수 없습니다.');return}if(btn)btn.disabled=true;var files=[],used={},bad=0,all=items.length,zc=curCase();items=items.filter(function(it){return !idLk(it.f)});
   for(var i=0;i<items.length;i++){var it=items[i],p=it.path,n=1;while(used[p]){var dot=it.path.lastIndexOf('.');p=dot>0?it.path.slice(0,dot)+' ('+(++n)+')'+it.path.slice(dot):it.path+' ('+(++n)+')'}used[p]=1;
-    if(btn)btn.textContent='모으는 중… '+(i+1)+'/'+items.length;try{var res=await fetch('/centum-intranet-test/_blob/'+it.f.asset);if(!res.ok)throw 0;files.push({name:p,data:new Uint8Array(await res.arrayBuffer())})}catch(e){bad++}}
+    if(btn)btn.textContent='모으는 중… '+(i+1)+'/'+items.length;try{var res=await fetch((__BL)+it.f.asset);if(!res.ok)throw 0;files.push({name:p,data:new Uint8Array(await res.arrayBuffer())})}catch(e){bad++}}
   try{if(files.length)await C.downloads.save({filename:name.replace(/[\\\/:*?"<>|]/g,'_'),data:zipStore(files)});if(zc&&files.length)logAct('files',['cases/'+zc.id],files.length+'개');if(bad)wsToast(bad+'개 파일은 가져오지 못했습니다.');else if(all>items.length)wsToast('신분증 사진 '+(all-items.length)+'개는 담당자와 대표만 받을 수 있어 뺐습니다.')}catch(e){if(!e||e.code!=='declined')wsToast('내려받지 못했습니다. 잠시 후 다시 시도해 주세요.')}
   if(btn){btn.disabled=false;var cc=curCase();if(cc&&D.s4tab==='files')s4Draw(cc,true)}}
 function s4MoveSheet(c,rs){if(!rs.length){wsToast('옮길 파일을 고르세요(보정 메모 파일·옛 단계 파일은 옮길 수 없습니다).');return}var bs=s4ReqList(c).concat([s4GenBox(c)]),sel=h('select',{'aria-label':'옮길 요청'});
@@ -14080,9 +14080,9 @@ function ccBoxCard(b,ex,canUp,many){var fs=K.files||[],mine=fs.filter(function(f
     card.appendChild(h('button',{class:'ccb__row ccb__more',type:'button','data-ccbxmore':b.id,'aria-expanded':'false',onclick:function(){K.bxOpen[b.id]=true;drawClientCk()}},h('span',{text:'열어서 보내기'}),h('span',{'aria-hidden':'true',text:'›'})));return card}
   if(b.docs||b.desc){var dl=String(b.docs||'').split('\n').map(function(x){return x.replace(/^[\s·•\-*]+/,'').trim()}).filter(Boolean),dc=h('div',{class:'ccb__docs'},h('span',{class:'ccb__dh',text:'보내 주실 서류'}));
     if(dl.length)dc.appendChild(h('ul',{class:'ccb__dt'},dl.map(function(x){return h('li',{text:x})})));if(b.desc)dc.appendChild(h('p',{class:'ccb__dd',text:String(b.desc)}));card.appendChild(dc)}
-  if(office.length){var ol=h('div',{class:'ccb__f'});office.forEach(function(f){var a=h('a',{class:'ccb__row',href:'/centum-intranet-test/_blob/'+f.asset,target:'_blank',rel:'noopener',onclick:function(){if(K.key)markGot({viewer:'client',key:K.key},f)}},h('span',{class:'ccb__n',text:f.name||'파일'}),h('span',{class:'ccb__dl',text:'내려받기'}));pvAttrs(a,f,'',f.at);ol.appendChild(a)});
+  if(office.length){var ol=h('div',{class:'ccb__f'});office.forEach(function(f){var a=h('a',{class:'ccb__row',href:(__BL)+f.asset,target:'_blank',rel:'noopener',onclick:function(){if(K.key)markGot({viewer:'client',key:K.key},f)}},h('span',{class:'ccb__n',text:f.name||'파일'}),h('span',{class:'ccb__dl',text:'내려받기'}));pvAttrs(a,f,'',f.at);ol.appendChild(a)});
     card.appendChild(h('div',null,h('div',{class:'ccb__lab',text:'사무소에서 보낸 파일'}),ol))}
-  if(mine.length){var ml=h('div',{class:'ccb__f'});mine.forEach(function(f){ml.appendChild(h('div',{class:'ccb__row'},h('a',{class:'ccb__n',href:'/centum-intranet-test/_blob/'+f.asset,target:'_blank',rel:'noopener',text:f.name||'파일'}),h('span',{class:'ccb__at',text:fmtDate(f.at||0).slice(5)}),
+  if(mine.length){var ml=h('div',{class:'ccb__f'});mine.forEach(function(f){ml.appendChild(h('div',{class:'ccb__row'},h('a',{class:'ccb__n',href:(__BL)+f.asset,target:'_blank',rel:'noopener',text:f.name||'파일'}),h('span',{class:'ccb__at',text:fmtDate(f.at||0).slice(5)}),
       canUp?h('button',{class:'ccb__x',type:'button','aria-label':'보낸 파일 지우기: '+(f.name||''),text:'지우기',onclick:function(){dropTrackFile(K.key,f,nt)}}):null))});
     card.appendChild(h('div',null,h('div',{class:'ccb__lab'},'내가 보낸 파일 ',h('span',{class:'ccb__cnt',text:String(mine.length)})),ml))}
   if(canUp){card.appendChild(ccUpBtns(function(a){sendFiles(K.key,a,'client',nt,K.caseId,{bx:b.id,bxT:String(b.name).slice(0,60)})},{id:b.id,label:'사진 찍기 · 파일 올리기'}));
@@ -14156,8 +14156,8 @@ async function renderMsgs(forceBottom){
     /* 방금 온(보낸) 메시지에만 움직임을 준다. 다시 그려져도 움직임이 처음부터 되풀이되지 않게 처음 그린 때를 기억한다. */
     var ak=m.id||String(m.at),first=animSeen[ak],el=anim&&m.at>nowT-15000&&(!first||nowT-first<420)?(mine?' msg--send':' msg--in'):'';if(!first)animSeen[ak]=first=anim&&m.at>nowT-15000?nowT:1;
     var mel=h('div',{class:'msg'+(mine?' mine':'')+(cont?' msg--cont':'')+el+(rxOpen===m.id?' msg--rx':'')+(m.gone?' msg--gone':'')+(sch?' msg--sch':'')+(m.sys?' msg--sys':''),'data-mid':m.id||null,'data-at':m.at?String(m.at):null,style:el&&nowT-first>0?'--el:'+(first-nowT)+'ms':null},mine?null:cont?h('span',{class:'msg__gap'}):(m.uid&&!m.bad?avEl(m.uid,'msg__sys msg__pf'):h('span',{class:'msg__sys',text:m.bad?'?':'센'})),bd);
-    if(ME&&m.id&&!m.gone&&!m.bad&&!sch&&!m.sys){mel.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('a[href^="/centum-intranet-test/_blob/"]'))return;var sel=window.getSelection();if(sel&&String(sel).trim())return;e.preventDefault();msgMenu(m,e.clientX,e.clientY,mel)});
-      var lp=0,lx=0,ly=0;mel.addEventListener('touchstart',function(e){if(e.touches.length!==1||(e.target.closest&&e.target.closest('a[href^="/centum-intranet-test/_blob/"],button')))return;lx=e.touches[0].clientX;ly=e.touches[0].clientY;clearTimeout(lp);lp=setTimeout(function(){msgMenu(m,lx,ly,mel)},520)},{passive:true});
+    if(ME&&m.id&&!m.gone&&!m.bad&&!sch&&!m.sys){mel.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('a[href^="'+__BL+'"]'))return;var sel=window.getSelection();if(sel&&String(sel).trim())return;e.preventDefault();msgMenu(m,e.clientX,e.clientY,mel)});
+      var lp=0,lx=0,ly=0;mel.addEventListener('touchstart',function(e){if(e.touches.length!==1||(e.target.closest&&e.target.closest('a[href^="'+__BL+'"],button')))return;lx=e.touches[0].clientX;ly=e.touches[0].clientY;clearTimeout(lp);lp=setTimeout(function(){msgMenu(m,lx,ly,mel)},520)},{passive:true});
       mel.addEventListener('touchmove',function(e){if(Math.abs(e.touches[0].clientX-lx)+Math.abs(e.touches[0].clientY-ly)>10)clearTimeout(lp)},{passive:true});mel.addEventListener('touchend',function(){clearTimeout(lp)});mel.addEventListener('touchcancel',function(){clearTimeout(lp)});mel.addEventListener('click',msgTap)}
     box.appendChild(mel);
   });
@@ -14275,7 +14275,7 @@ async function upload(files){
   if(bad.length)note(upNote,'bad',(ok?ok+'개를 올렸습니다. ':'')+'올리지 못한 파일: '+bad.join(', ')+'. HWP·DOCX·XLSX 문서는 PDF로 저장한 뒤 올려 주세요.');
   else note(upNote,'ok',ok+'개 파일을 「'+cat+'」에 올렸습니다.');
 }
-async function saveFile(f,btn,noteEl){btn.disabled=true;try{var res=await fetch('/centum-intranet-test/_blob/'+f.asset);if(!res.ok)throw new Error('gone');var blob=await res.blob();await C.downloads.save({filename:f.name,data:blob});btn.disabled=false;return true}
+async function saveFile(f,btn,noteEl){btn.disabled=true;try{var res=await fetch((__BL)+f.asset);if(!res.ok)throw new Error('gone');var blob=await res.blob();await C.downloads.save({filename:f.name,data:blob});btn.disabled=false;return true}
   catch(e){if(!e||e.code!=='declined')note(noteEl||upNote,'bad','「'+f.name+'」 파일을 내려받지 못했습니다.')}btn.disabled=false;return false}
 async function removeFile(f){try{await C.db.collection('files').doc(f.id).delete();await C.assets.delete(f.asset).catch(function(){})}catch(e){fail(e)}} /* 다른 곳에서 아직 쓰는 파일이면 서버가 파일은 남긴다 */
 var fileSeq=0;
@@ -14296,7 +14296,7 @@ async function renderFiles(){
       if(C&&C.downloads)acts.appendChild(h('button',{class:'btn btn--sm btn--line',type:'button',text:'내려받기',onclick:function(e){saveFile(f,e.currentTarget)}}));
       if(C&&C.assets)acts.appendChild(delBtn('삭제',function(){removeFile(f)}));
       tb.appendChild(h('tr',null,
-        h('td',null,h('span',{class:'ext',text:ext}),pvAttrs(h('a',{class:'fname',href:'/centum-intranet-test/_blob/'+f.asset,target:'_blank',rel:'noopener',text:f.name||'(이름 없음)'}),f,f.uid,f.at)),
+        h('td',null,h('span',{class:'ext',text:ext}),pvAttrs(h('a',{class:'fname',href:(__BL)+f.asset,target:'_blank',rel:'noopener',text:f.name||'(이름 없음)'}),f,f.uid,f.at)),
         h('td',{text:f.cat||'공용'}),h('td',{class:'num',text:fmtSize(f.size||0)}),
         h('td',{text:f.uid&&C&&C.me&&f.uid===C.me.id?'나':nameOf(f.uid)}),h('td',{class:'num',text:fmtDate(f.at||0)}),h('td',null,acts)));
     });
@@ -14387,7 +14387,7 @@ function renderExp(){f2Dash();plTilesSync();
         h('div',null,h('div',{class:'cs__hd'},h('h3',{text:nameOf(it.uid)+' · '+wonFull(it.amount)}),h('span',{class:'pill pill--new',text:'승인 대기'}),h('span',{class:'pill',text:it.cat}),
             h('span',{class:'pill',style:'border:0;padding:0',text:'사용일 '+it.date.replace(/-/g,'.')+(it.pay?' · '+it.pay:'')})),
           h('div',{class:'cs__contact',style:'user-select:text'},h('span',{text:it.memo||'(내용 없음)'}),
-            r?pvAttrs(h('a',{class:'exp__rc',href:'/centum-intranet-test/_blob/'+r.asset,target:'_blank',rel:'noopener',text:'영수증 보기'}),r,it.uid,it.at):h('span',{class:'frow__meta',text:'영수증 없음'}))),
+            r?pvAttrs(h('a',{class:'exp__rc',href:(__BL)+r.asset,target:'_blank',rel:'noopener',text:'영수증 보기'}),r,it.uid,it.at):h('span',{class:'frow__meta',text:'영수증 없음'}))),
         h('div',{class:'cs__act'},h('button',{class:'btn btn--sm',type:'button',text:'승인',onclick:function(e){decideExp(it,'approved','',e.currentTarget)}}),why,
           delBtn('반려',function(){decideExp(it,'rejected',why.value.trim())},'한 번 더 누르면 반려'))))})}
   /* 고른 기간 */
@@ -14419,7 +14419,7 @@ function renderExp(){f2Dash();plTilesSync();
       if(e.lid&&e.rid)acts.appendChild(h('button',{class:'btn btn--sm btn--line',type:'button',text:e.status==='approved'?'승인 취소':'반려 취소',onclick:function(ev){undoExp(e,ev.currentTarget)}}));
       if(e.lid)acts.appendChild(delBtn('삭제',function(){removeLedger(e)}))}
     else if(e.status!=='approved'){acts.appendChild(h('button',{class:'btn btn--sm btn--line',type:'button',text:e.status==='rejected'?'고쳐서 다시 올리기':'수정',onclick:function(){openExp(e)}}));acts.appendChild(delBtn('삭제',function(){removeMine(e)}))}
-    if(r){rc.appendChild(pvAttrs(h('a',{class:'fname',href:'/centum-intranet-test/_blob/'+r.asset,target:'_blank',rel:'noopener',text:'영수증 보기'}),r,e.uid,e.at));
+    if(r){rc.appendChild(pvAttrs(h('a',{class:'fname',href:(__BL)+r.asset,target:'_blank',rel:'noopener',text:'영수증 보기'}),r,e.uid,e.at));
       if(C&&C.downloads)rc.appendChild(h('button',{class:'btn btn--sm btn--line',type:'button',style:'margin-left:6px',text:'내려받기',onclick:function(ev){saveFile({name:r.name,asset:r.asset},ev.currentTarget,$('#exListNote'))}}))}
     else rc.appendChild(h('span',{class:'frow__meta',text:'없음'}));
     tb.appendChild(h('tr',null,h('td',{class:'num',text:e.date.replace(/-/g,'.')}),h('td',{class:'num exp__amt',text:wonFull(e.amount)}),h('td',null,h('span',{class:'pill',text:e.cat})),h('td',{text:e.memo}),h('td',{text:e.pay}),
@@ -14604,7 +14604,7 @@ function docRow(d,noteEl,del){var nm=typeof d.name==='string'&&d.name?d.name:'(�
   if(C&&C.downloads)acts.appendChild(h('button',{class:'btn btn--sm btn--line',type:'button',text:'내려받기',onclick:function(e){saveFile({name:nm,asset:d.asset},e.currentTarget,noteEl)}}));
   if(del)acts.appendChild(delBtn('삭제',function(){del(d)}));
   return h('li',{class:'frow'},h('span',{class:'ext',text:(nm.split('.').pop()||'').toUpperCase().slice(0,4)}),
-    h('div',{class:'frow__main'},pvAttrs(h('a',{class:'fname',href:'/centum-intranet-test/_blob/'+d.asset,target:'_blank',rel:'noopener',text:nm}),{name:nm,size:+d.size||0,type:typeof d.type==='string'?d.type:''},d.by||d.uid||'',d.at),h('span',{class:'frow__meta',text:(HR_KINDS.indexOf(d.kind)>=0?d.kind:'기타')+' · '+fmtSize(+d.size||0)+' · '+fmtDate(d.at||0)})),acts)}
+    h('div',{class:'frow__main'},pvAttrs(h('a',{class:'fname',href:(__BL)+d.asset,target:'_blank',rel:'noopener',text:nm}),{name:nm,size:+d.size||0,type:typeof d.type==='string'?d.type:''},d.by||d.uid||'',d.at),h('span',{class:'frow__meta',text:(HR_KINDS.indexOf(d.kind)>=0?d.kind:'기타')+' · '+fmtSize(+d.size||0)+' · '+fmtDate(d.at||0)})),acts)}
 /* 마이페이지 */
 async function loadMyProf(){if(myProfLoaded||!C||!C.db||!ME)return;
   try{var sn=await hrRef(ME).get(),d=sn.exists?sn.data():{};PROF.forEach(function(f){$('#'+f[1]).value=typeof d[f[0]]==='string'?d[f[0]]:''});
@@ -14988,7 +14988,7 @@ getCtx().then(function(c){
 
 /* ── 사진: 홈페이지 표시 + 인트라넷 관리(대표) ──
    photos/<id> = {title, body, asset(올린 사진) 또는 src(함께 게시한 예시 사진 파일), order, at, by}. 읽기는 누구나, 쓰기는 대표만(접근 규칙). */
-function phUrl(p){return typeof p.asset==='string'&&/^[0-9a-f]{32}$/.test(p.asset)?'/centum-intranet-test/_blob/'+p.asset:typeof p.src==='string'&&/^gallery-[1-9]\.webp$/.test(p.src)?'img/'+p.src:''}
+function phUrl(p){return typeof p.asset==='string'&&/^[0-9a-f]{32}$/.test(p.asset)?(__BL)+p.asset:typeof p.src==='string'&&/^gallery-[1-9]\.webp$/.test(p.src)?'img/'+p.src:''}
 function phList(){return S.photos.filter(function(p){return typeof p.title==='string'&&p.title&&phUrl(p)}).sort(function(a,b){return (+a.order||0)-(+b.order||0)||(a.at||0)-(b.at||0)})}
 var phAt=-1;
 var galOpen=false,galN=0,galT=0;
@@ -15398,10 +15398,10 @@ async function lbSealBlob(file){var url=URL.createObjectURL(file);try{var im=awa
     return await new Promise(function(ok){cv.toBlob(ok,'image/png')})}finally{URL.revokeObjectURL(url)}}
 function officeSheet(){if(!canOffice()){wsToast('사무소 정보는 대표 법무사만 고칠 수 있습니다.');return}var o=f2Office(),f={},img={seal:o.seal,sign:o.sign},nt=h('div',{class:'note',role:'status',hidden:true,id:'ofcNt'});
   OFC_F.forEach(function(x){var i=h('input',{type:x[0]==='email'?'email':'text',maxlength:x[0]==='addr'||x[0]==='account'?'120':'60',placeholder:x[2],'aria-label':x[1],'data-of':x[0]});i.value=o[x[0]]||'';if(x[0]==='name'&&!S.office&&!(typeof lbOffice==='function'&&lbOffice().name))i.value='';f[x[0]]=i});
-  function pick(k,lab,tip){var im=h('img',{class:'lb-seal',alt:lab,hidden:!img[k],'data-ofimg':k});if(img[k])im.src='/centum-intranet-test/_blob/'+img[k];
+  function pick(k,lab,tip){var im=h('img',{class:'lb-seal',alt:lab,hidden:!img[k],'data-ofimg':k});if(img[k])im.src=(__BL)+img[k];
     var fin=h('input',{type:'file',accept:'image/*',hidden:true,'data-offile':k}),rm=h('button',{class:'btn btn--sm btn--line',type:'button',text:lab+' 빼기',hidden:!img[k],onclick:function(){img[k]='';im.hidden=true;rm.hidden=true}});
     fin.addEventListener('change',async function(){var fl=fin.files&&fin.files[0];fin.value='';if(!fl)return;if(!C||!C.assets){note(nt,'bad','그림은 편집 권한이 있는 계정에서만 올릴 수 있습니다.');return}
-      note(nt,'',lab+'을(를) 다듬어 올리는 중…');try{var b=await lbSealBlob(fl),r=await C.assets.upload(b);img[k]=r.id;im.src=r.url||'/centum-intranet-test/_blob/'+r.id;im.hidden=false;rm.hidden=false;note(nt,'','올렸습니다. 「저장」을 누르면 적용됩니다.')}catch(e){note(nt,'bad',lab+'을(를) 올리지 못했습니다(그림 파일인지 확인해 주세요).')}});
+      note(nt,'',lab+'을(를) 다듬어 올리는 중…');try{var b=await lbSealBlob(fl),r=await C.assets.upload(b);img[k]=r.id;im.src=r.url||(__BL)+r.id;im.hidden=false;rm.hidden=false;note(nt,'','올렸습니다. 「저장」을 누르면 적용됩니다.')}catch(e){note(nt,'bad',lab+'을(를) 올리지 못했습니다(그림 파일인지 확인해 주세요).')}});
     return h('div',{class:'ofc-img'},h('div',{class:'s4-lab',text:lab+' '+tip}),im,h('div',{class:'lb-sealrow'},h('button',{class:'btn btn--sm btn--line',type:'button','data-ofpick':k,text:img[k]?lab+' 바꾸기':lab+' 올리기',onclick:function(){fin.click()}}),rm,fin))}
   wsSheet('사무소 정보',[wsLab('사무소 이름',f.name),h('div',{class:'ws-row2'},wsLab('대표자',f.ceo),wsLab('사업자등록번호',f.biz)),h('div',{class:'ws-row2'},wsLab('대표전화',f.tel),wsLab('팩스',f.fax)),wsLab('이메일',f.email),wsLab('주소',f.addr),wsLab('입금 계좌 (비용계산서·안내에 보임)',f.account),
     h('div',{class:'ws-row2'},pick('seal','직인','(흰 바탕은 투명하게)'),pick('sign','서명','(흰 바탕은 투명하게)')),nt,
@@ -15415,7 +15415,7 @@ function officeSheet(){if(!canOffice()){wsToast('사무소 정보는 대표 법�
 /* 사무소 정보 칸(직원 관리 맨 위 · 사무소 장부 오른쪽): 누구나 보고, 고치기는 대표만 */
 function officeCard(id,cls){var o=f2Office(),ok=canOffice(),c=h('section',{class:'card '+(cls||'')+' ofc-card',id:id},h('div',{class:'s4-hd'},h('h4',{text:'사무소 정보'}),h('span',{class:'sub',text:ok?'대표 법무사가 관리':'대표 법무사만 고칠 수 있습니다'}),h('span',{class:'s4-sp'}),ok?h('button',{class:'btn btn--sm btn--line',type:'button','data-ofedit':'1',text:'고치기',onclick:function(){officeSheet()}}):null));
   var dl=h('dl',{class:'info lg-biz'});OFC_F.forEach(function(x){if(o[x[0]])dl.appendChild(h('div',null,h('dt',{text:x[1]}),h('dd',{text:o[x[0]]})))});c.appendChild(dl);
-  var ims=h('div',{class:'ofc-ims'});[['seal','직인'],['sign','서명']].forEach(function(x){ims.appendChild(h('figure',null,o[x[0]]?h('img',{class:'lb-seal lb-seal--sm',src:'/centum-intranet-test/_blob/'+o[x[0]],alt:x[1]}):h('span',{class:'lb-seal lb-seal--sm ofc-none',text:'없음'}),h('figcaption',{class:'sub',text:x[1]})))});c.appendChild(ims);
+  var ims=h('div',{class:'ofc-ims'});[['seal','직인'],['sign','서명']].forEach(function(x){ims.appendChild(h('figure',null,o[x[0]]?h('img',{class:'lb-seal lb-seal--sm',src:(__BL)+o[x[0]],alt:x[1]}):h('span',{class:'lb-seal lb-seal--sm ofc-none',text:'없음'}),h('figcaption',{class:'sub',text:x[1]})))});c.appendChild(ims);
   if(!o.biz&&!o.seal)c.appendChild(h('p',{class:'sub',style:'margin:8px 0 0',text:ok?'사업자등록번호·직인·서명을 적어 두면 비용계산서와 영수증에 찍힙니다.':'아직 사업자등록번호·직인이 없습니다.'}));return c}
 function officeDraw(){var b=$('#ofcCard');if(!b)return;var n=officeCard('ofcCardIn','');b.textContent='';b.appendChild(n)}
 /* ═══ 사무소 장부(v217): 법무사 모두와 대표가 함께 보는 장부 하나 — finbook/main/fincfg/main · finbook/main/fintx/<id>. 예전 법무사별 장부(staffreq/<법무사>/…)는 lgMig가 한 번 옮겨 적는다 ═══ */
@@ -15905,9 +15905,9 @@ function ccChatFiles(){return (K.files||[]).filter(function(f){return f&&typeof 
 function ccChatList(){var l=(K.msgs||[]).slice();ccChatFiles().forEach(function(f){l.push({id:'f_'+f.id,from:f.from==='client'?'client':'staff',uid:f.uid||'',at:f.at,_file:f})});
   return l.sort(function(a,b){return (a.at||0)-(b.at||0)})}
 function ccFileBubble(f,viewer){var img=/^image\/(jpeg|png|gif|webp)$/.test(f.type||''),got=viewer==='client'?f.from!=='client':f.from==='client',
-  a=h('a',{class:'cfm'+(img?' cfm--img':''),href:'/centum-intranet-test/_blob/'+f.asset,target:'_blank',rel:'noopener','data-cfm':f.id||'',onclick:function(){if(got&&K.key)setTimeout(function(){markGot({viewer:'client',key:K.key},f)},0)}});
+  a=h('a',{class:'cfm'+(img?' cfm--img':''),href:(__BL)+f.asset,target:'_blank',rel:'noopener','data-cfm':f.id||'',onclick:function(){if(got&&K.key)setTimeout(function(){markGot({viewer:'client',key:K.key},f)},0)}});
   pvAttrs(a,f,f.from==='client'?'client':(f.uid||''),f.at);
-  if(img)a.appendChild(h('img',{src:'/centum-intranet-test/_blob/'+f.asset,alt:f.name||'사진',loading:'lazy',decoding:'async'}));
+  if(img)a.appendChild(h('img',{src:(__BL)+f.asset,alt:f.name||'사진',loading:'lazy',decoding:'async'}));
   else{var ext=String(f.name||'').split('.').pop().toUpperCase().slice(0,4)||'파일';a.appendChild(h('span',{class:'cfm__ext'+(ext==='PDF'?' is-pdf':''),text:ext}));
     a.appendChild(h('span',{class:'cfm__t'},h('b',{text:f.name||'파일'}),h('span',{text:[+f.size?fmtSize(+f.size):'','눌러서 열기'].filter(Boolean).join(' · ')})))}
   return a}

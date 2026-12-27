@@ -1,0 +1,10 @@
+# Cloudflare에 화면 파일로 올리지 않는 것(v232). 배포 저장소에서는 이름이 .assetsignore
+.git
+.github
+.gitignore
+.assetsignore
+.wrangler
+node_modules
+README.md
+wrangler.jsonc
+cloudflare

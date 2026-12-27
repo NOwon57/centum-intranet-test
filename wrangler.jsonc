@@ -1,0 +1,18 @@
+{
+  // 시험 서버를 Cloudflare에 올리는 설정(v232). 배포 저장소의 맨 위에 놓인다.
+  // 배포 저장소 main에 올리면 Cloudflare가 저절로 가져가 다시 올린다. 비밀 값은 여기에 적지 않는다.
+  "name": "centum-intranet-test",            // Cloudflare 화면의 이름과 같아야 한다(저장소 이름이 그대로 들어감)
+  "compatibility_date": "2026-12-20",
+  "main": "cloudflare/gate.js",
+  "workers_dev": false,                       // *.workers.dev 주소로는 열지 않는다
+  "preview_urls": false,
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/", "/index.html"]  // 맨 앞 주소만 gate.js를 거친다(어느 주소로 왔는지 가르려고)
+  },
+  "routes": [
+    { "pattern": "test.centumlaw.kr", "custom_domain": true },        // 시험 서버
+    { "pattern": "test-device.centumlaw.kr", "custom_domain": true }  // 기기 확인(여기에만 기기 인증서를 묻게 켠다)
+  ]
+}
