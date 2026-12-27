@@ -8,13 +8,15 @@ const PFX = BASE + '_blob/';
 const CACHE = 'sbx-blobs-v3'; /* v229: 예전에 저장해 둔 신분증 사진이 남지 않게 새로 시작한다 */
 let TOKEN = null;
 let CKEY = null; /* 의뢰인 진행 조회: 로그인 대신 조회 키로 그 사람 서류만 받음 */
+let CPASS = null; /* 본인 확인을 마친 기기의 통과표(v233): 이것이 없으면 서버가 파일을 주지 않는다 */
+const keep = (d) => { if (/^[0-9a-f]{40}$/.test(d.key || '')) { CKEY = d.key; CPASS = /^[0-9a-f]{64}$/.test(d.pass || '') ? d.pass : null; } };
 
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => /^sbx-blobs-/.test(k) && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('message', (e) => {
   const m = e.data || {};
   if (m.type === 'token') TOKEN = m.token || null;
-  else if (m.type === 'client' && /^[0-9a-f]{40}$/.test(m.key || '')) CKEY = m.key;
+  else if (m.type === 'client') keep(m);
   else if (m.type === 'claim') self.clients.claim();
   else if (m.type === 'logout') { TOKEN = null; caches.delete(CACHE); }
   else if (m.type === 'forget' && /^[0-9a-f]{32}$/.test(m.id || '')) caches.open(CACHE).then((c) => c.delete(PFX + m.id));
@@ -29,7 +31,7 @@ async function askToken() {
     cs.forEach((c) => {
       const mc = new MessageChannel();
       mc.port1.onmessage = (ev) => {
-        const d = ev.data || {}; if (/^[0-9a-f]{40}$/.test(d.key || '')) CKEY = d.key;
+        const d = ev.data || {}; keep(d);
         clearTimeout(to); if (d.token || !--left) res(d.token || null); else to = setTimeout(() => res(null), 1500);
       };
       c.postMessage({ type: 'token?' }, [mc.port2]);
@@ -39,7 +41,7 @@ async function askToken() {
 
 /* 의뢰인: trk-file 함수가 그 조회 키의 서류인지 확인하고 5분짜리 주소를 준다 */
 async function pullClient(id) {
-  const a = await fetch(SB_URL + '/functions/v1/' + TRK_FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }, body: JSON.stringify({ action: 'url', key: CKEY, id }) });
+  const a = await fetch(SB_URL + '/functions/v1/' + TRK_FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }, body: JSON.stringify({ action: 'url', key: CKEY, id, pass: CPASS || undefined }) });
   if (!a.ok) return new Response('', { status: 404 });
   const b = await a.json().catch(() => null);
   if (!b || !b.url) return new Response('', { status: 404 });

@@ -42,11 +42,39 @@ html.sbx-client #client .intra__top a.brand[data-view="site"]{pointer-events:non
 html.sbx-client #site,html.sbx-client #intra{display:none!important}
 .sbx-home{color:#6b625a;font-weight:500;text-decoration:none;margin-top:8px}
 .sbx-home[hidden]{display:none}
-</style></head><body><script>window.__SBX={"url": "https://tgnzmwvfvackjldwngxn.supabase.co", "key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRnbnptd3ZmdmFja2psZHduZ3huIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NzY1NDEsImV4cCI6MjEwODI1MjU0MX0.YgpXVAHXFibMACKUxGV6UegoZMvTFwSFma_xkdjYHQU", "trkFn": "swift-endpoint", "lib": ["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js", "https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"]};(function(c){c.base=new URL('.',location.href).pathname;window.__BL=c.base+'_blob/';window.__BLRE=new RegExp('^'+window.__BL.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')+'[0-9a-f]{32}$')})(window.__SBX);</script><script>/* ═══ 센텀 인트라넷 · Supabase 시험 서버 연결 부품 ═══
+
+/* v233 초대 번호 · 인증 번호 · 2단계 인증 등록 창 */
+.sbx-inv{letter-spacing:.12em!important;font-weight:600!important;text-transform:uppercase}
+.sbx-inv::placeholder{letter-spacing:.04em;font-weight:400;text-transform:none}
+.sbx-otp{min-height:60px!important;font-size:26px!important;letter-spacing:.28em;text-align:center;font-weight:600!important;font-variant-numeric:tabular-nums!important}
+.sbx-ck{display:flex;gap:9px;align-items:center;font-size:14.5px;color:#15120f;cursor:pointer}
+.sbx-ck[hidden]{display:none}
+.sbx-ck input{flex:none;width:19px;height:19px;margin:3px;accent-color:#15120f}
+.sbx-enr{width:100%;max-width:470px;max-height:100%;overflow-y:auto;box-sizing:border-box;margin:auto;padding:26px 28px;background:#fff;border-radius:14px;font-size:15.5px;line-height:1.6;color:#15120f}
+.sbx-gate>.sbx-enr{border:1px solid #e9e1d9;box-shadow:0 30px 70px -40px rgba(21,18,15,.45);max-height:none}
+.sbx-enr h2{margin:0 0 4px;font-size:21px;font-weight:700;letter-spacing:-.03em}
+.sbx-enr__p{margin:0;color:#6b625a}
+.sbx-enr__p+.sbx-enr__p{margin-top:6px}
+.sbx-enr li .sbx-enr__p{margin-top:8px;font-size:14px}
+.sbx-enr ol{margin:14px 0 0;padding-left:24px;list-style:decimal}
+.sbx-enr li{margin:0 0 12px;list-style:decimal}
+.sbx-enr__q{display:flex;gap:16px;align-items:center;margin-top:8px}
+.sbx-enr__qr{flex:none;display:grid;place-items:center;min-width:149px;min-height:149px;max-width:180px;border:1px solid #e9e1d9;background:#fff;font-size:13px;color:#6b625a;overflow:hidden}
+.sbx-enr__qr svg{display:block}
+.sbx-enr__k{min-width:0;font-size:14px;color:#6b625a}
+.sbx-enr__k b{display:block;color:#15120f;letter-spacing:.06em;overflow-wrap:anywhere;user-select:all}
+.sbx-enr__k a{display:inline-block;margin-top:8px;color:#a4551f;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.sbx-enr__k a[hidden]{display:none}
+.sbx-enr .sbx-otp{display:block;width:100%;min-height:54px!important;margin-top:6px;padding:6px 14px;box-sizing:border-box;border:1px solid #e1d6cb;border-radius:10px;background:#fff;color:#15120f;font:inherit;font-size:23px!important;letter-spacing:.26em}
+.sbx-enr .sbx-otp:focus{outline:2px solid #a4551f;outline-offset:1px;border-color:#a4551f}
+.sbx-enr .sbx-row{margin-top:14px}
+@media (max-width:640px){.sbx-f input{font-size:16px}.sbx-enr{padding:22px 20px}.sbx-enr__q{gap:12px}.sbx-row{flex-wrap:wrap}}
+</style></head><body><script>window.__SBX={"url": "https://tgnzmwvfvackjldwngxn.supabase.co", "key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRnbnptd3ZmdmFja2psZHduZ3huIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NzY1NDEsImV4cCI6MjEwODI1MjU0MX0.YgpXVAHXFibMACKUxGV6UegoZMvTFwSFma_xkdjYHQU", "app": "센텀 인트라넷 시험", "trkFn": "swift-endpoint", "lib": ["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js", "https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"]};(function(c){c.base=new URL('.',location.href).pathname;window.__BL=c.base+'_blob/';window.__BLRE=new RegExp('^'+window.__BL.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')+'[0-9a-f]{32}$')})(window.__SBX);</script><script>/* ═══ 센텀 인트라넷 · Supabase 시험 서버 연결 부품 ═══
    인트라넷 화면은 Claude 아티팩트 저장소(window.claude.use('db'|'user'|'assets'|'downloads'|'secret'))를 부르도록 만들어져 있다.
    이 파일은 같은 모양의 함수를 Supabase(서울)로 이어 준다. 화면 코드는 그대로 둔다.
    · db: public.docs 표(경로 = 문서 주소) + 실시간 반영. 읽기·쓰기 권한은 서버 보안 규칙(RLS)이 판단한다.
-   · user: 아이디+비밀번호 로그인(Supabase Auth). 처음 가입한 계정이 대표 개발자.
+   · user: 아이디+비밀번호 로그인(Supabase Auth). 가입은 대표가 만든 초대 번호로만(v233. 새 서버의 첫 대표 계정은 SQL Editor의 app.first_invite()로 만든 번호로).
+   · 2단계 인증(v233): 켠 사람은 비밀번호 다음에 휴대폰 인증 앱의 6자리 번호를 넣어야 들어온다. 넣기 전에는 서버가 자료를 주지 않는다(session_open의 state가 mfa · enroll).
    · assets: 비공개 파일 보관함(blobs). 화면의 /_blob/<id> 주소는 sw.js가 로그인 정보를 붙여 받아 온다.
    · AI(sample)·알림톡 실제 발송은 이 시험 서버에서 꺼 둔다.
    · 로그인 유지(v228): 6시간(v230, 전에는 30분) 동안 쓰지 않으면 저절로 로그아웃. 쓰는 동안은 며칠이든 그대로(v231, 전에는 로그인한 지 16시간이면 로그아웃). 서버도 접속 장부로 같은 것을 따로 확인한다. */
@@ -57,6 +85,9 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
   var BLOB = CFG.base + '_blob/';
   var sb = null, UID = null, PROF = null, OWNER = false, TOKEN = null;
   var SRV = null; /* 서버 보안 규칙(20261226_security_1.sql)이 들어간 서버면 session_open이 준 값. 넣기 전 서버면 null(예전 방식으로 움직임) */
+  var HALF = ''; /* v233 비밀번호만 맞은 로그인: 'mfa' 인증 번호를 넣어야 함 · 'enroll' 2단계 인증을 먼저 등록해야 함 */
+  var APP = CFG.app || '센텀 인트라넷'; /* 휴대폰 인증 앱에 보이는 이름(시험 서버와 운영 서버를 함께 등록해도 헷갈리지 않게 서버마다 다르게) */
+  function s4() { return !!(SRV && SRV.v >= 2); } /* 초대 · 2단계 인증 · 기록 보기가 있는 서버(20261227_security_4.sql) */
   var SEL = 'path,data,rev'; /* 새 서버에서는 'rid,path,data,rev' — 지워짐 알림에는 뜻 없는 번호(rid)만 온다 */
   var readyRes, READY = new Promise(function (r) { readyRes = r; });
 
@@ -273,6 +304,18 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
     rrn: async function (ids, why) { await READY; var r = await sb.rpc('rrn_get', { p_ids: ids, p_why: why || '' }); if (r.error) throw err(r.error); return r.data || {}; },
     log: function (act, paths, note) { READY.then(function () { return sb.rpc('log_act', { p_act: act, p_paths: paths, p_note: note || '' }); }).then(function () {}, function () {}); }
   };
+  /* ── 직원 초대 · 2단계 인증 관리 · 열람·접속 기록(sec, v233) ── 대표만. 누가 불렀는지는 서버가 그때마다 다시 확인한다 */
+  async function call(fn, args) { await READY; var r = await sb.rpc(fn, args || {}); if (r.error) throw err(r.error); return r.data; }
+  var sec = {
+    staff: function () { return call('staff_sec'); },
+    invites: function () { return call('invite_list'); },
+    invite: function (name, role) { return call('invite_new', { p_name: name, p_role: role }); },
+    inviteCancel: function (id) { return call('invite_cancel', { p_id: id }); },
+    mfaReset: function (uid) { return call('mfa_reset', { p_uid: uid }); },
+    mfaAll: function (on) { return call('mfa_policy', { p_all: !!on }); },
+    log: function (q) { return call('audit_list', { p: q || {} }); },
+    logMark: function () { return call('audit_mark'); }
+  };
   var downloads = {
     save: async function (o) {
       var data = o && o.data, blob = data instanceof Blob ? data : new Blob([data], { type: (o && (o.mimeType || o.type)) || 'application/octet-stream' });
@@ -291,6 +334,34 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
   var CK = null; /* 지금 보고 있는 조회 키 */
   var TRK = /^track\/([0-9a-f]{40})\/(.+)$/;
   var cc = Object.create(null), cw = new Set(), cTimer = 0;
+  /* ── 의뢰인 본인 확인(trk, v233) ── 처음 여는 기기마다 생년월일(없으면 휴대폰 뒤 4자리)을 확인하면 서버가 30일짜리 통과표를 준다. 통과표 없이는 서버가 아무것도 주지 않는다.
+     통과표는 이 기기에만 두고, 조회 키는 앞 12자만 적는다(그것만으로는 조회할 수 없다). */
+  var PASSK = 'centum-sbx-pass', passes = null;
+  function passAll() {
+    if (!passes) { try { passes = JSON.parse(lsGet(PASSK) || '{}') || {}; } catch (e) { passes = {}; } }
+    Object.keys(passes).forEach(function (k) { if (!(passes[k] && passes[k][1] > Date.now())) delete passes[k]; }); return passes;
+  }
+  function passOf(key) { var e = key && passAll()[key.slice(0, 12)]; return e ? e[0] : null; }
+  function passSet(key, t) { var m = passAll(), k = key.slice(0, 12); if (t) m[k] = [t, Date.now() + 30 * 86400000]; else delete m[k]; try { localStorage.setItem(PASSK, JSON.stringify(m)); } catch (e) {} }
+  function withPass(key, a) { var t = passOf(key); if (t) a.p_pass = t; return a; }
+  function cTell() { if (CK) swPost({ type: 'client', key: CK, pass: passOf(CK) }); }
+  /* 쓰던 중에 통과표가 끝났으면(30일) 본인 확인부터 다시 */
+  function cErr(key, e) { if (/denied: pass/.test(String(e && e.message || '')) && passOf(key)) { passSet(key, null); location.reload(); } return err(e); }
+  var trk = {
+    /* {state: open 열어도 됨 · ask 확인해야 함(by: birth · phone) · locked 잠김(min분) · nocheck 확인할 정보가 없음 · none 없는 키 · rate} */
+    need: async function (key) {
+      await READY; var r = await sb.rpc('trk_need', withPass(key, { p_key: key }));
+      if (r.error) { if (r.error.code === 'PGRST202') return { state: 'open' }; throw err(r.error); } /* 서버 규칙을 넣기 전: 예전처럼 바로 연다 */
+      if (r.data.state !== 'open' && r.data.state !== 'rate' && passOf(key)) passSet(key, null);
+      return r.data;
+    },
+    open: async function (key, answer) {
+      await READY; var r = await sb.rpc('trk_open', { p_key: key, p_answer: String(answer || '') }); if (r.error) throw err(r.error);
+      var d = r.data || {}; if (d.ok) { passSet(key, d.pass); CK = key; cTell(); }
+      return { ok: !!d.ok, why: d.why, left: d.left, min: d.min };
+    },
+    forget: function (key) { if (key) passSet(key, null); }
+  };
   function cSnapDoc(path) {
     var e = cc[path];
     return { id: idOf(path), exists: !!e, data: function () { return e ? e.d : undefined; }, metadata: { fromCache: false }, _rev: e ? e.rev : 0 };
@@ -300,14 +371,14 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
   async function cRead(path, isCol) {
     var m = cKeyOf(path); if (!m) return isCol ? [] : null;
     var rel = m[2]; if (isCol ? !/^(chat|files)$/.test(rel) : !/^info\/(main|read)$/.test(rel)) return isCol ? [] : null;
-    var r = await sb.rpc('trk_read', { p_key: m[1], p_rel: rel }); if (r.error) throw err(r.error);
+    var r = await sb.rpc('trk_read', withPass(m[1], { p_key: m[1], p_rel: rel })); if (r.error) throw cErr(m[1], r.error);
     var rows = cRows(r.data);
     if (isCol) { cc[path] = rows; return rows; }
     if (rows[0]) cc[path] = rows[0]; else delete cc[path]; return rows[0] || null;
   }
   async function cWrite(op, path, data) {
     var m = cKeyOf(path); if (!m) throw { code: 'invalid_argument', message: 'denied' };
-    var r = await sb.rpc('trk_write', { p_key: m[1], p_op: op, p_rel: m[2], p_data: clean(data || {}) }); if (r.error) throw err(r.error);
+    var r = await sb.rpc('trk_write', withPass(m[1], { p_key: m[1], p_op: op, p_rel: m[2], p_data: clean(data || {}) })); if (r.error) throw cErr(m[1], r.error);
     setTimeout(cPoll, 30); return (r.data || [])[0] || null;
   }
   function cQuery(p, q) {
@@ -372,6 +443,7 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
     search: async function () { return []; }
   };
   async function cFn(body) {
+    var t = passOf(CK); if (t) body.pass = t;
     var r = await sb.functions.invoke(CFG.trkFn || 'trk-file', { body: body }), b = r.data;
     if (r.error) { try { b = await r.error.context.json(); } catch (x) { b = null; } }
     if (!b || !b.ok) { var c = b && b.error; throw { code: c === 'too_large' ? 'too_large' : c === 'rate' ? 'quota_or_state' : 'invalid_argument', message: c || 'failed' }; }
@@ -397,7 +469,7 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
     readyRes();
     /* 조회 화면이 아닌 곳(#intranet 등)으로 가면 직원용으로 다시 연다 */
     window.addEventListener('hashchange', function () { var hsh = location.hash || ''; if (!/^#(mypage|t=[0-9a-f]{40})$/.test(hsh)) location.reload(); });
-    setInterval(function () { if (CK) swPost({ type: 'client', key: CK }); }, 3000);
+    setInterval(cTell, 3000);
   }
 
   window.claude = {
@@ -405,7 +477,7 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
       if (n === 'sample') return null; /* AI는 시험 서버에서 꺼 둠 */
       await READY;
       if (PUBLIC) return null; /* 로그인 전 홈페이지: 사무소 자료는 읽지 않는다(상담 신청 등은 전화 안내로) */
-      return (CLIENT ? { db: cdb, user: cuser, assets: cassets, downloads: downloads } : { db: db, user: user, assets: assets, downloads: downloads, secret: secret })[n] || null;
+      return (CLIENT ? { db: cdb, user: cuser, assets: cassets, downloads: downloads, trk: trk } : { db: db, user: user, assets: assets, downloads: downloads, secret: secret, sec: s4() ? sec : null })[n] || null;
     }
   };
 
@@ -417,7 +489,7 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
     if (!('serviceWorker' in navigator)) return false;
     navigator.serviceWorker.addEventListener('message', function (e) {
       var d = e.data || {}, pt = e.ports && e.ports[0]; if (!pt) return;
-      if (d.type === 'token?') freshToken().then(function (t) { pt.postMessage({ token: t, key: CLIENT ? CK : null }); });
+      if (d.type === 'token?') freshToken().then(function (t) { pt.postMessage({ token: t, key: CLIENT ? CK : null, pass: CLIENT ? passOf(CK) : null }); });
       else if (d.type === 'name?') { var a = /^[0-9a-f]{32}$/.test(d.id || '') && document.querySelector('a[href$="_blob/' + d.id + '"][data-name]'); pt.postMessage({ name: a ? a.getAttribute('data-name') : '' }); } /* 내려받는 파일의 이름 */
     });
     try {
@@ -433,6 +505,12 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
   var LOGIN = /^[a-z0-9][a-z0-9._-]{2,29}$/;
   function emailOf(l) { return l + '@login.' + REF + '.supabase.co'; }
   function el(tag, attrs, kids) { var e = document.createElement(tag); for (var k in attrs || {}) { if (k === 'text') e.textContent = attrs[k]; else if (k === 'html') e.innerHTML = attrs[k]; else e.setAttribute(k, attrs[k]); } (kids || []).forEach(function (c) { if (c) e.appendChild(c); }); return e; }
+  /* 번호 칸: 숫자만 6자리, 세 자리씩 띄워 보여 준다(482 913) */
+  function digits(v) { return String(v || '').replace(/[^0-9]/g, ''); }
+  function otpBind(i) { i.addEventListener('input', function (e) { if (e.isComposing) return; var v = digits(i.value).slice(0, 6); i.value = v.length > 3 ? v.slice(0, 3) + ' ' + v.slice(3) : v; }); return i; }
+  function otpInput(id) { return otpBind(el('input', { id: id, class: 'sbx-otp', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: '7' })); }
+  function normInv(v) { return String(v || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8); }
+  function handheld() { return !!(window.matchMedia && matchMedia('(max-width:640px)').matches); }
   var gate = null;
   function gateMsg(t, bad) { var n = gate.querySelector('.sbx-note'); n.textContent = t || ''; n.hidden = !t; n.className = 'sbx-note' + (bad ? ' is-bad' : ''); }
   function showGate(mode) {
@@ -440,31 +518,45 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
       gate = el('div', { class: 'sbx-gate', id: 'sbxGate', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'sbxT' });
       gate.innerHTML = '<div class="sbx-card"><div class="sbx-brand">센텀 인트라넷 <span>시험 서버</span></div><h1 id="sbxT"></h1><p class="sbx-sub" id="sbxSub"></p>' +
         '<form class="sbx-form" id="sbxForm" novalidate>' +
-        '<label class="sbx-f"><span>아이디</span><input id="sbxId" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" placeholder="영문 소문자·숫자 3~30자"></label>' +
+        '<label class="sbx-f sbx-su"><span>초대 번호</span><input id="sbxInv" class="sbx-inv" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="예) K7M2-X9PA"></label>' +
+        '<label class="sbx-f sbx-pw"><span>아이디</span><input id="sbxId" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" placeholder="영문 소문자·숫자 3~30자"></label>' +
         '<label class="sbx-f sbx-su"><span>이름</span><input id="sbxName" autocomplete="name" maxlength="20" placeholder="예) 홍길동"></label>' +
-        '<label class="sbx-f"><span>비밀번호</span><input id="sbxPw" type="password" autocomplete="current-password" maxlength="72" placeholder="8자 이상"></label>' +
+        '<label class="sbx-f sbx-pw"><span>비밀번호</span><input id="sbxPw" type="password" autocomplete="current-password" maxlength="72" placeholder="8자 이상"></label>' +
         '<label class="sbx-f sbx-su"><span>비밀번호 확인</span><input id="sbxPw2" type="password" autocomplete="new-password" maxlength="72"></label>' +
+        '<label class="sbx-f sbx-mf"><span>6자리 번호</span><input id="sbxCode" class="sbx-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="7"></label>' +
+        '<label class="sbx-ck sbx-mf"><input type="checkbox" id="sbxKeep" checked><span id="sbxKeepT"></span></label>' +
         '<div class="sbx-note" role="status" hidden></div>' +
         '<button class="sbx-btn" type="submit" id="sbxGo"></button></form>' +
         '<button class="sbx-link" type="button" id="sbxSwap"></button>' +
         '<button class="sbx-link sbx-home" type="button" id="sbxHome">← 홈페이지로 돌아가기</button>' +
         '<p class="sbx-warn">시험용 서버입니다. 실제 의뢰인 자료는 넣지 마세요.</p></div>';
       document.body.appendChild(gate);
-      gate.querySelector('#sbxSwap').addEventListener('click', function () { showGate(gate.dataset.mode === 'in' ? 'up' : 'in'); if (LIBFAIL) gateMsg(LIBMSG, true); });
+      gate.querySelector('#sbxSwap').addEventListener('click', function () {
+        if (gate.dataset.mode === 'mfa') {
+          if (this.dataset.help) { endSession('logout'); return; }
+          this.dataset.help = '1'; this.textContent = '다른 아이디로 로그인';
+          gateMsg('번호가 계속 안 맞으면 휴대폰의 날짜와 시간이 「자동」으로 되어 있는지 확인해 주세요. 휴대폰을 바꾸거나 잃어버렸으면 대표에게 「인증 초기화」를 부탁해 주세요.'); return;
+        }
+        showGate(gate.dataset.mode === 'in' ? 'up' : 'in'); if (LIBFAIL) gateMsg(LIBMSG, true);
+      });
+      otpBind(gate.querySelector('#sbxCode'));
+      gate.querySelector('#sbxInv').addEventListener('input', function (e) { if (e.isComposing) return; var v = normInv(this.value); this.value = v.length > 4 ? v.slice(0, 4) + '-' + v.slice(4) : v; });
       gate.querySelector('#sbxForm').addEventListener('submit', onSubmit);
       gate.querySelector('#sbxHome').addEventListener('click', hideGate);
       gate.addEventListener('keydown', function (e) { if (e.key === 'Escape' && PUBLIC) hideGate(); });
     }
     gate.querySelector('#sbxHome').hidden = !PUBLIC;
     gate.dataset.mode = mode; gate.hidden = false; document.documentElement.classList.add('sbx-locked');
-    var up = mode === 'up';
-    gate.querySelector('#sbxT').textContent = up ? '가입하기' : '로그인';
-    gate.querySelector('#sbxSub').textContent = up ? '가입한 뒤 대표가 승인하면 인트라넷을 쓸 수 있습니다. 맨 처음 가입하는 계정이 대표 개발자가 됩니다.' : '아이디와 비밀번호로 들어갑니다.';
-    gate.querySelector('#sbxGo').textContent = up ? '가입하고 들어가기' : '로그인';
-    gate.querySelector('#sbxSwap').textContent = up ? '이미 계정이 있어요 · 로그인' : '처음이신가요? 가입하기';
-    gate.querySelector('#sbxPw').setAttribute('autocomplete', up ? 'new-password' : 'current-password');
-    [].forEach.call(gate.querySelectorAll('.sbx-su'), function (x) { x.hidden = !up; });
-    gateMsg(up ? '' : OUTMSG[outWhy()] || ''); setTimeout(function () { var a = document.activeElement, i = gate.querySelector('#sbxId'); if (i && !(a && a.tagName === 'INPUT' && gate.contains(a))) i.focus(); }, 30); /* 이미 고른 칸의 커서는 빼앗지 않음 */
+    var up = mode === 'up', mf = mode === 'mfa', q = function (x) { return gate.querySelector(x); }, sub = q('#sbxSub'), swap = q('#sbxSwap');
+    q('#sbxT').textContent = up ? '가입하기' : mf ? '인증 번호' : '로그인';
+    sub.textContent = up ? '대표에게 받은 초대 번호가 있어야 가입할 수 있습니다. 가입한 뒤 대표가 승인하면 들어올 수 있습니다.' : mf ? '휴대폰의 인증 앱을 열어 ' : '아이디와 비밀번호로 들어갑니다.';
+    if (mf) { sub.appendChild(el('b', { text: APP })); sub.appendChild(document.createTextNode(' 아래에 보이는 6자리 번호를 적어 주세요.')); }
+    q('#sbxGo').textContent = up ? '가입하고 들어가기' : mf ? '들어가기' : '로그인';
+    delete swap.dataset.help; swap.textContent = up ? '이미 계정이 있어요 · 로그인' : mf ? '휴대폰이 없거나 번호가 안 맞아요' : '처음이신가요? 가입하기';
+    q('#sbxKeepT').textContent = '이 ' + (handheld() ? '휴대폰' : '컴퓨터') + '에서는 12시간 동안 다시 묻지 않기';
+    q('#sbxPw').setAttribute('autocomplete', up ? 'new-password' : 'current-password');
+    [['.sbx-su', up], ['.sbx-pw', !mf], ['.sbx-mf', mf]].forEach(function (x) { [].forEach.call(gate.querySelectorAll(x[0]), function (n) { n.hidden = !x[1]; }); });
+    gateMsg(up || mf ? '' : OUTMSG[outWhy()] || ''); setTimeout(function () { var a = document.activeElement, i = q(up ? '#sbxInv' : mf ? '#sbxCode' : '#sbxId'); if (i && !(a && a.tagName === 'INPUT' && gate.contains(a) && a.offsetParent)) i.focus(); }, 30); /* 이미 고른 칸의 커서는 빼앗지 않음 */
   }
   /* 로그인 화면을 닫고 홈페이지로(로그인 전에만) */
   function hideGate() {
@@ -476,7 +568,7 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
   }
   var LIBMSG = '필요한 프로그램을 불러오지 못했습니다. 인터넷 연결을 확인하고 새로 고쳐 주세요.';
   /* 로그인 전 로그인 화면 열기: 연결 프로그램을 못 불러왔으면 그 안내를 함께(홈페이지는 그대로 볼 수 있음) */
-  function gateIn() { showGate('in'); if (LIBFAIL) { gateMsg(LIBMSG, true); gate.querySelector('#sbxGo').disabled = true; } }
+  function gateIn() { if (HALF === 'enroll') { enrollWin({ forced: true }); return; } showGate(HALF === 'mfa' ? 'mfa' : 'in'); if (LIBFAIL) { gateMsg(LIBMSG, true); gate.querySelector('#sbxGo').disabled = true; } }
   function publicHome() {
     PUBLIC = true; window.__sbxPublic = true; readyRes(); /* __sbxPublic: 로그인 전에는 화면 쪽이 주소만 보고 인트라넷·조회 화면을 열지 않게 */
     document.addEventListener('click', function (e) {
@@ -493,14 +585,16 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
       if (staffHash()) { gateIn(); return; }
       if (/^#(mypage|t=[0-9a-f]{40})$/.test(hh)) { location.reload(); return; } /* 「앞으로」로 진행 조회에 다시 오면 의뢰인 모드로 */
       if (gate && !gate.hidden) { gate.hidden = true; document.documentElement.classList.remove('sbx-locked'); } /* 「뒤로」: 로그인 화면을 닫고 홈페이지 */
+      var en = document.getElementById('sbxEnroll'); if (en) { en.remove(); document.documentElement.classList.remove('sbx-locked'); }
     });
     if (staffHash()) gateIn();
   }
   var busy = false;
   async function onSubmit(e) {
-    e.preventDefault(); if (busy) return;
-    var up = gate.dataset.mode === 'up', id = gate.querySelector('#sbxId').value.trim().toLowerCase(), pw = gate.querySelector('#sbxPw').value,
+    e.preventDefault(); if (busy) return; if (gate.dataset.mode === 'mfa') { onCode(); return; }
+    var up = gate.dataset.mode === 'up', inv = normInv(gate.querySelector('#sbxInv').value), id = gate.querySelector('#sbxId').value.trim().toLowerCase(), pw = gate.querySelector('#sbxPw').value,
       nm = gate.querySelector('#sbxName').value.trim(), pw2 = gate.querySelector('#sbxPw2').value;
+    if (up && inv.length !== 8) { gateMsg('대표에게 받은 초대 번호 8자리를 적어 주세요.', true); gate.querySelector('#sbxInv').focus(); return; }
     if (!LOGIN.test(id)) { gateMsg('아이디는 영문 소문자·숫자(., _, - 가능)로 3~30자입니다.', true); return; }
     if (pw.length < 8) { gateMsg('비밀번호는 8자 이상입니다.', true); return; }
     if (up && !nm) { gateMsg('이름을 적어 주세요.', true); return; }
@@ -508,10 +602,10 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
     busy = true; var btn = gate.querySelector('#sbxGo'); btn.disabled = true; gateMsg(up ? '가입하는 중…' : '들어가는 중…');
     try {
       if (up) {
-        var r = await sb.functions.invoke('auth-admin', { body: { action: 'signup', login: id, name: nm, password: pw } });
+        var r = await sb.functions.invoke('auth-admin', { body: { action: 'signup', code: inv, login: id, name: nm, password: pw } });
         var body = r.data;
         if (r.error) { try { body = await r.error.context.json(); } catch (x) { body = null; } }
-        if (!body || !body.ok) { var c = body && body.error; gateMsg(c === 'login_taken' ? '이미 쓰는 아이디입니다. 다른 아이디를 골라 주세요.' : c === 'bad_password' ? '비밀번호는 8자 이상입니다.' : '가입하지 못했습니다. 잠시 후 다시 시도해 주세요.', true); return; }
+        if (!body || !body.ok) { var c = body && body.error; gateMsg(c === 'bad_code' ? '초대 번호가 맞지 않습니다. 이미 썼거나 3일이 지난 번호일 수 있으니 대표에게 새 번호를 받아 주세요.' : c === 'rate' ? '초대 번호를 여러 번 틀려 10분 동안 막혔습니다. 잠시 후 다시 시도해 주세요.' : c === 'login_taken' ? '이미 쓰는 아이디입니다. 다른 아이디를 골라 주세요.' : c === 'bad_password' ? '비밀번호는 8자 이상입니다.' : '가입하지 못했습니다. 잠시 후 다시 시도해 주세요.', true); return; }
       }
       var s = await sb.auth.signInWithPassword({ email: emailOf(id), password: pw });
       if (s.error) { gateMsg(/invalid/i.test(s.error.message) ? '아이디 또는 비밀번호가 맞지 않습니다.' : '로그인하지 못했습니다. 잠시 후 다시 시도해 주세요.', true); return; }
@@ -520,38 +614,140 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
     finally { busy = false; btn.disabled = false; }
   }
 
-  /* ── 계정 단추(비밀번호 바꾸기 · 대표: 직원 비밀번호 초기화 · 로그아웃) ── */
-  function modal(title, fields, okText, run) {
+  /* ── 2단계 인증(v233) ──
+     「이 컴퓨터에서는 12시간 동안 다시 묻지 않기」를 고르면 서버가 준 표를 이 기기에 둔다(사람마다 하나). 표만으로는 들어올 수 없고, 비밀번호가 맞은 다음에만 번호를 대신한다. */
+  var TRUSTK = 'centum-sbx-trust';
+  function trustMap() { try { var m = JSON.parse(lsGet(TRUSTK) || '{}') || {}; Object.keys(m).forEach(function (k) { if (!(m[k] && m[k][1] > Date.now())) delete m[k]; }); return m; } catch (e) { return {}; } }
+  function trustSet(t) { var m = trustMap(); if (t) m[UID] = [t, Date.now() + 12 * 3600000]; else delete m[UID]; try { localStorage.setItem(TRUSTK, JSON.stringify(m)); } catch (e) {} }
+  async function trustIn() {
+    var t = trustMap()[UID]; if (!t) return false;
+    try { var r = await sb.rpc('mfa_open', { p_trust: t[0] }); if (r.error) return false; if (r.data.state === 'ok') return true; } catch (e) { return false; }
+    trustSet(null); return false;
+  }
+  function codeMsg(d) {
+    return d.why === 'locked' ? '번호를 여러 번 틀려 ' + d.min + '분 동안 막혔습니다. 잠시 후 다시 시도해 주세요.'
+      : d.why === 'used' ? '방금 쓴 번호입니다. 앱의 번호가 바뀌면 새 번호를 적어 주세요.'
+      : d.why === 'format' ? '앱에 보이는 6자리 숫자를 적어 주세요.'
+      : '번호가 맞지 않습니다. 앱에 지금 보이는 번호를 적어 주세요.' + (d.left > 0 && d.left < 3 ? ' ' + d.left + '번 더 틀리면 잠시 막힙니다.' : '');
+  }
+  var NONET = '서버에 연결하지 못했습니다. 인터넷 연결을 확인해 주세요.';
+  /* 번호를 보낸 뒤 서버가 「이 로그인은 끝났다」고 하면 로그인부터 다시 */
+  function over(r) { var c = r.error ? String(r.error.code || '') : ''; if (r.error ? /^(42501|PGRST30\d)$/.test(c) : r.data && /^(anon|none|closed|gone|idle)$/.test(r.data.state || '')) { endSession(r.data && r.data.state === 'idle' ? 'idle' : 'again'); return true; } return false; }
+  async function onCode() {
+    var i = gate.querySelector('#sbxCode'), v = digits(i.value), btn = gate.querySelector('#sbxGo');
+    if (v.length !== 6) { gateMsg(codeMsg({ why: 'format' }), true); i.focus(); return; }
+    busy = true; btn.disabled = true; gateMsg('확인하는 중…');
+    try {
+      var r = await sb.rpc('mfa_open', { p_code: v, p_remember: gate.querySelector('#sbxKeep').checked });
+      if (over(r)) return; if (r.error) { gateMsg(NONET, true); return; }
+      if (r.data.state !== 'mfa') { if (r.data.trust) trustSet(r.data.trust); setAct(); setOut(''); location.reload(); return; }
+      i.value = ''; i.focus(); gateMsg(codeMsg(r.data), true);
+    } catch (x) { gateMsg(NONET, true); }
+    finally { busy = false; btn.disabled = false; }
+  }
+  /* 인증 앱으로 찍는 그림(QR) — 그리는 부품은 이 창을 열 때만 불러온다. 비밀은 다른 곳으로 보내지 않고 이 화면에서 바로 그린다 */
+  async function drawQr(box, text) {
+    if (!window.qrcode) await loadScript([CFG.base + 'lib/qrcode.js']);
+    var q = window.qrcode(0, 'L'), d = '', r, c, n; q.addData(text); q.make(); n = q.getModuleCount();
+    for (r = 0; r < n; r++) for (c = 0; c < n; c++) if (q.isDark(r, c)) d += 'M' + (c + 2) + ' ' + (r + 2) + 'h1v1h-1z';
+    var NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
+    s.setAttribute('viewBox', '0 0 ' + (n + 4) + ' ' + (n + 4)); s.setAttribute('width', (n + 4) * 3); s.setAttribute('height', (n + 4) * 3); s.setAttribute('shape-rendering', 'crispEdges'); /* 칸 하나가 꼭 3점(픽셀)이 되게: 흐려지면 카메라가 못 읽는다 */ p.setAttribute('d', d); p.setAttribute('fill', '#000'); s.appendChild(p); box.textContent = ''; box.appendChild(s);
+  }
+  /* 등록 창. o.forced: 대표가 「모든 직원」을 켜 두어 등록해야 들어갈 수 있을 때 · o.got: 이미 받은 새 비밀(휴대폰을 바꿀 때) */
+  function enrollWin(o) {
+    if (document.getElementById('sbxEnroll')) return;
+    var m = el('div', { class: o.forced ? 'sbx-gate' : 'sbx-modal', id: 'sbxEnroll', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'sbxEnT' }), f = el('form', { class: 'sbx-enr', novalidate: '' }), sec1 = '';
+    f.innerHTML = '<h2 id="sbxEnT">2단계 인증 등록</h2><p class="sbx-enr__p">비밀번호를 남이 알아도 이 휴대폰이 없으면 들어올 수 없게 합니다.</p><ol>' +
+      '<li>휴대폰에 <b>Google Authenticator</b> 앱을 설치합니다. 처음 열면 「계정 없이 사용」을 고르세요.</li>' +
+      '<li>앱에서 「+」를 누르고 아래 그림을 찍습니다.<div class="sbx-enr__q"><div class="sbx-enr__qr" id="sbxQr" role="img" aria-label="인증 앱으로 찍는 그림"></div><div class="sbx-enr__k">찍을 수 없으면 이 글자를 적으세요.<b id="sbxKey"></b><a id="sbxOtpA" hidden>이 휴대폰의 인증 앱에 바로 넣기</a></div></div><p class="sbx-enr__p" id="sbxEnTwo" hidden>대표 계정은 이 그림을 기기 두 대로 찍어 두세요. 하나를 잃어버려도 들어올 수 있습니다.</p></li>' +
+      '<li><label for="sbxEnC">앱에 보이는 6자리 번호를 적습니다.</label></li></ol>' +
+      '<div class="sbx-note" role="status" hidden></div><div class="sbx-row"><button class="sbx-btn sbx-btn--line" type="button" id="sbxEnNo"></button><button class="sbx-btn" type="submit" id="sbxEnGo">등록</button></div>';
+    var q = function (x) { return f.querySelector(x); }, nt = q('.sbx-note'), code = otpInput('sbxEnC'), go = q('#sbxEnGo');
+    q('li:last-child').appendChild(code); q('#sbxEnNo').textContent = o.forced ? '로그아웃' : '나중에'; q('#sbxEnTwo').hidden = !(OWNER || SRV.own);
+    function say(t, bad) { nt.hidden = !t; nt.textContent = t || ''; nt.className = 'sbx-note' + (bad ? ' is-bad' : ''); }
+    function close() { m.remove(); if (o.forced) document.documentElement.classList.remove('sbx-locked'); }
+    function put(d) {
+      sec1 = d.secret; q('#sbxKey').textContent = sec1.replace(/(.{4})(?=.)/g, '$1 ');
+      var u = 'otpauth://totp/' + encodeURIComponent(d.login) + '?secret=' + sec1 + '&issuer=' + encodeURIComponent(APP), a = q('#sbxOtpA'); a.href = u; a.hidden = !handheld();
+      drawQr(q('#sbxQr'), u).catch(function () { q('#sbxQr').textContent = '그림을 불러오지 못했습니다. 오른쪽 글자를 앱에 적어 주세요.'; });
+    }
+    async function start() {
+      go.disabled = true; try { var r = await sb.rpc('mfa_start', {}); if (over(r)) return; if (r.error || !r.data.ok) { say('등록을 시작하지 못했습니다. 잠시 후 다시 시도해 주세요.', true); return; } put(r.data); go.disabled = false; } catch (e) { say(NONET, true); }
+    }
+    q('#sbxEnNo').addEventListener('click', function () { if (o.forced) endSession('logout'); else close(); });
+    m.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !o.forced) { e.stopPropagation(); close(); } });
+    f.addEventListener('submit', async function (e) {
+      e.preventDefault(); var v = digits(code.value); if (go.disabled) return; if (v.length !== 6) { say(codeMsg({ why: 'format' }), true); code.focus(); return; }
+      go.disabled = true; say('확인하는 중…');
+      try {
+        var r = await sb.rpc('mfa_confirm', { p_code: v }); if (over(r)) return;
+        if (r.error) { say(NONET, true); return; }
+        if (r.data.ok) {
+          if (o.forced) { setAct(); setOut(''); location.reload(); return; }
+          SRV.mfa = true; mfaLabel(); trustSet(null);
+          f.innerHTML = '<h2 id="sbxEnT">2단계 인증을 켰습니다</h2><p class="sbx-enr__p">다음에 로그인할 때부터 비밀번호 다음에 앱의 6자리 번호를 묻습니다. 다른 기기에 로그인해 둔 곳에서도 한 번 묻습니다.</p><p class="sbx-enr__p"></p><div class="sbx-row"><button class="sbx-btn" type="button">확인</button></div>';
+          f.querySelectorAll('p')[1].textContent = OWNER ? '휴대폰을 바꿀 때는 옛 휴대폰의 번호로 「계정 ▾」의 「2단계 인증」에서 새로 등록하세요.' : '휴대폰을 바꾸거나 잃어버리면 대표에게 「인증 초기화」를 부탁해 주세요.';
+          f.querySelector('button').addEventListener('click', close); f.querySelector('button').focus(); try { document.dispatchEvent(new CustomEvent('sbx-mfa')); } catch (x) {} return;
+        }
+        code.value = ''; code.focus();
+        if (r.data.why === 'expired') { if (o.got) say('시간이 지나 다시 해야 합니다. 창을 닫고 처음부터 해 주세요.', true); else { await start(); say('시간이 지나 그림을 새로 만들었습니다. 앱에 먼저 넣은 것은 지우고 다시 찍어 주세요.', true); } }
+        else say(codeMsg({ why: 'bad' }) + ' 계속 안 맞으면 휴대폰의 날짜와 시간이 「자동」인지 확인해 주세요.', true);
+      } catch (x) { say(NONET, true); }
+      finally { if (go.isConnected) go.disabled = false; }
+    });
+    m.appendChild(f); document.body.appendChild(m); if (o.forced) document.documentElement.classList.add('sbx-locked');
+    if (o.got) put(o.got); else start();
+    setTimeout(function () { try { code.focus({ preventScroll: true }); } catch (e) {} }, 30);
+  }
+  var mfaItem = null;
+  function mfaLabel() { if (mfaItem) mfaItem.textContent = SRV.mfa ? '2단계 인증 (켬)' : '2단계 인증 등록'; }
+  /* 켜 둔 사람: 휴대폰 바꾸기 · 끄기. 둘 다 지금 앱의 번호를 먼저 확인한다 */
+  function mfaMenu() {
+    if (!SRV.mfa) { enrollWin({}); return; }
+    var ask = async function (fn, v) { var r = await sb.rpc(fn, { p_code: digits(v.sbxC1) }); if (over(r)) return {}; if (r.error) throw new Error(NONET); if (!r.data.ok) throw new Error(r.data.why === 'policy' ? '대표가 모든 직원에게 켜 두어 끌 수 없습니다.' : codeMsg(r.data)); return r.data; };
+    modal('2단계 인증', [{ id: 'sbxC1', label: '6자리 번호', otp: true }], '새 휴대폰 등록', async function (v) { var d = await ask('mfa_start', v); if (d.ok) enrollWin({ got: d }); return null; }, {
+      sub: '켜져 있습니다. 휴대폰을 바꾸거나 끄려면 지금 앱에 보이는 번호를 적어 주세요.',
+      alt: SRV.all ? null : { text: '끄기', run: async function (v) { var d = await ask('mfa_off', v); if (!d.ok) return null; SRV.mfa = false; mfaLabel(); trustSet(null); try { document.dispatchEvent(new CustomEvent('sbx-mfa')); } catch (x) {} return '2단계 인증을 껐습니다. 이제 비밀번호만으로 들어옵니다.'; } }
+    });
+  }
+
+  /* ── 계정 단추(비밀번호 바꾸기 · 2단계 인증 · 대표: 직원 비밀번호 초기화 · 로그아웃) ── */
+  function modal(title, fields, okText, run, opt) {
+    opt = opt || {};
     var m = el('div', { class: 'sbx-modal', role: 'dialog', 'aria-modal': 'true' }), card = el('form', { class: 'sbx-card sbx-card--sm', novalidate: '' });
-    card.appendChild(el('h2', { text: title }));
-    fields.forEach(function (f) { card.appendChild(el('label', { class: 'sbx-f' }, [el('span', { text: f.label }), el('input', { id: f.id, type: f.type || 'text', maxlength: '72', autocomplete: f.ac || 'off', placeholder: f.ph || '' })])); });
+    card.appendChild(el('h2', { text: title })); if (opt.sub) card.appendChild(el('p', { class: 'sbx-sub', style: 'margin:0', text: opt.sub }));
+    fields.forEach(function (f) { card.appendChild(el('label', { class: 'sbx-f' }, [el('span', { text: f.label }), f.otp ? otpInput(f.id) : el('input', { id: f.id, type: f.type || 'text', maxlength: '72', autocomplete: f.ac || 'off', placeholder: f.ph || '' })])); });
     var note = el('div', { class: 'sbx-note', role: 'status' }); note.hidden = true; card.appendChild(note);
-    var row = el('div', { class: 'sbx-row' }, [el('button', { class: 'sbx-btn sbx-btn--line', type: 'button', text: '닫기' }), el('button', { class: 'sbx-btn', type: 'submit', text: okText })]);
+    var row = el('div', { class: 'sbx-row' }, [el('button', { class: 'sbx-btn sbx-btn--line', type: 'button', text: '닫기' }), opt.alt && el('button', { class: 'sbx-btn sbx-btn--line', type: 'button', id: 'sbxAlt', text: opt.alt.text }), el('button', { class: 'sbx-btn', type: 'submit', text: okText })]);
     card.appendChild(row); m.appendChild(card); document.body.appendChild(m);
     function close() { m.remove(); }
     row.firstChild.addEventListener('click', close); m.addEventListener('click', function (e) { if (e.target === m) close(); });
     m.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
-    card.addEventListener('submit', async function (e) {
-      e.preventDefault(); var v = {}; fields.forEach(function (f) { v[f.id] = card.querySelector('#' + f.id).value; });
+    if (opt.alt) row.querySelector('#sbxAlt').addEventListener('click', function () { go(opt.alt.run); });
+    card.addEventListener('submit', function (e) { e.preventDefault(); go(run); });
+    async function go(run) {
+      if (row.lastChild.disabled) return; var v = {}; fields.forEach(function (f) { v[f.id] = card.querySelector('#' + f.id).value; });
       row.lastChild.disabled = true; note.hidden = false; note.className = 'sbx-note'; note.textContent = '처리하는 중…';
-      try { var msg = await run(v); note.textContent = msg || '완료했습니다.'; note.className = 'sbx-note is-ok'; setTimeout(close, 1400); }
+      try { var msg = await run(v); if (msg === null) { close(); return; } note.textContent = msg || '완료했습니다.'; note.className = 'sbx-note is-ok'; setTimeout(close, 1400); }
       catch (x) { note.textContent = (x && x.message) || '하지 못했습니다.'; note.className = 'sbx-note is-bad'; row.lastChild.disabled = false; }
-    });
+    }
     setTimeout(function () { var a = document.activeElement, i = card.querySelector('input'); if (i && !(a && a.tagName === 'INPUT' && card.contains(a))) i.focus(); }, 30); /* 이미 고른 칸의 커서는 빼앗지 않음 */
   }
   function acctUi() {
     var top = document.querySelector('#intra .intra__top .wrap'); if (!top || document.getElementById('sbxAcct')) return;
     var b = el('button', { class: 'btn btn--sm btn--ghost sbx-acct', id: 'sbxAcct', type: 'button', 'aria-haspopup': 'menu', text: '계정 ▾' });
     var menu = el('div', { class: 'sbx-menu', id: 'sbxMenu', role: 'menu' }); menu.hidden = true;
-    function item(t, fn) { var i = el('button', { type: 'button', role: 'menuitem', text: t }); i.addEventListener('click', function () { menu.hidden = true; fn(); }); menu.appendChild(i); }
+    function item(t, fn) { var i = el('button', { type: 'button', role: 'menuitem', text: t }); i.addEventListener('click', function () { menu.hidden = true; fn(); }); menu.appendChild(i); return i; }
     menu.appendChild(el('div', { class: 'sbx-who', text: (PROF.name || '') + ' · ' + (PROF.login || '') }));
     item('내 비밀번호 바꾸기', function () {
       modal('내 비밀번호 바꾸기', [{ id: 'sbxN1', label: '새 비밀번호 (8자 이상)', type: 'password', ac: 'new-password' }, { id: 'sbxN2', label: '새 비밀번호 확인', type: 'password', ac: 'new-password' }], '바꾸기', async function (v) {
         if (v.sbxN1.length < 8) throw new Error('8자 이상으로 적어 주세요.'); if (v.sbxN1 !== v.sbxN2) throw new Error('확인이 다릅니다.');
+        if (s4()) { var tk = await sb.rpc('pw_ticket'); if (tk.error || tk.data !== true) throw new Error('바꾸지 못했습니다. 다시 로그인한 뒤 시도해 주세요.'); } /* 2단계 인증을 켠 계정은 서버의 허락이 있어야 바뀐다 */
         var r = await sb.auth.updateUser({ password: v.sbxN1 }); if (r.error) throw new Error('바꾸지 못했습니다. 잠시 후 다시 시도해 주세요.');
-        var o = await sb.auth.signOut({ scope: 'others' }).catch(function () { return {}; }); return '비밀번호를 바꿨습니다.' + (o && !o.error ? ' 다른 기기에서는 로그아웃됩니다.' : '');
+        trustSet(null); var o = await sb.auth.signOut({ scope: 'others' }).catch(function () { return {}; }); return '비밀번호를 바꿨습니다.' + (o && !o.error ? ' 다른 기기에서는 로그아웃됩니다.' : '');
       });
     });
+    if (s4()) { mfaItem = item('', mfaMenu); mfaLabel(); }
     if (OWNER) item('직원 비밀번호 초기화 (대표)', function () {
       modal('직원 비밀번호 초기화', [{ id: 'sbxL', label: '직원 아이디' }, { id: 'sbxT1', label: '임시 비밀번호 (8자 이상)', ac: 'new-password' }], '초기화', async function (v) {
         var r = await sb.functions.invoke('auth-admin', { body: { action: 'reset', login: v.sbxL.trim().toLowerCase(), password: v.sbxT1 } }), body = r.data;
@@ -568,7 +764,7 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
 
   /* ── 자동 로그아웃(v228) ──
      마지막으로 쓴 때를 이 브라우저의 모든 탭이 함께 적는다(centum-sbx-act). 6시간 동안 쓰지 않으면 2분 전에 알리고 로그아웃한다.
-     시간을 바꿀 때는 서버 규칙(20261227_no_login_cap.sql의 370분 = 화면보다 10분 길게)과 자동 시험용 가짜 서버도 함께 바꾼다(README의 「자동 로그아웃」 줄).
+     시간을 바꿀 때는 서버 규칙(지금은 20261227_security_4.sql session_state의 370분 = 화면보다 10분 길게)과 자동 시험용 가짜 서버도 함께 바꾼다(README의 「자동 로그아웃」 줄).
      컴퓨터가 잠들었다 깨어난 때는 「쓴 때」를 새로 적기 전에 먼저 살핀다. 녹음 중이거나 녹음·영상을 듣는 동안은 쓰고 있는 것으로 본다. */
   var IDLE = 6 * 3600000, WARN = 2 * 60000, ACTK = 'centum-sbx-act', OUTK = 'centum-sbx-out', ending = false, actMem = 0, pingAt = 0, warnEl = null, warnBack = null, recs = new Set();
   var OUTMSG = {
@@ -582,19 +778,21 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
   function idleFor() { var a = +lsGet(ACTK) || 0; if (a > Date.now() + 300000) { setAct(); return 0; } return a ? Date.now() - a : Infinity; }
   function playing() { return [].some.call(document.querySelectorAll('#intra audio,#intra video,#pvLayer audio,#pvLayer video'), function (m) { return !m.paused && !m.ended && !m.loop; }); }
   function recording() { recs.forEach(function (r) { if (r.state === 'inactive') recs.delete(r); }); return recs.size > 0; }
-  /* 로그아웃: 화면을 가리고, 서버의 접속 장부를 닫고, 이 기기에 받아 둔 파일과 로그인 정보를 지운 뒤 다시 연다 */
+  /* 로그아웃: 화면을 가리고, 서버의 접속 장부를 닫고, 이 기기에 받아 둔 파일과 로그인 정보를 지운 뒤 다시 연다.
+     why: logout 직접 누름 · idle 6시간 · again 다시 로그인해야 함 · other 다른 탭에서 로그아웃함(까닭은 그 탭이 적은 대로 둔다) */
   async function endSession(why) {
     if (ending) return; ending = true;
     var cover = el('div', { class: 'sbx-gate', role: 'status', text: '로그아웃하는 중…' }); document.body.appendChild(cover); document.documentElement.classList.add('sbx-locked');
-    setOut(why === 'logout' ? '' : why); swPost({ type: 'logout' });
+    if (why !== 'other') setOut(why === 'logout' ? '' : why); swPost({ type: 'logout' });
     var lim = function (p) { return Promise.race([Promise.resolve(p).catch(function () {}), new Promise(function (r) { setTimeout(r, 3000); })]); };
-    if (sb) { if (SRV) await lim(sb.rpc('session_close', { p_why: why === 'again' ? 'logout' : why }).then(function (x) { return x; })); await lim(sb.auth.signOut({ scope: 'local' })); }
+    if (sb) { if (SRV) await lim(sb.rpc('session_close', { p_why: why === 'idle' ? 'idle' : 'logout' }).then(function (x) { return x; })); await lim(sb.auth.signOut({ scope: 'local' })); }
     try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf('centum-sbx-auth') === 0) localStorage.removeItem(k); }); localStorage.removeItem(ACTK); } catch (e) {}
     try { var ks = await caches.keys(); await Promise.all(ks.filter(function (k) { return /^sbx-blobs-/.test(k); }).map(function (k) { return caches.delete(k); })); } catch (e) {}
     /* 저절로 로그아웃된 때는 인트라넷 로그인 화면으로(까닭을 알 수 있게) */
-    if (why !== 'logout') { var it = document.getElementById('intra'); if (!staffHash() && it && !it.hidden) try { history.replaceState(null, '', location.pathname + location.search + '#intranet'); } catch (e) {} }
+    if (why !== 'logout') toGate();
     location.reload();
   }
+  function toGate() { var it = document.getElementById('intra'); if (!staffHash() && it && !it.hidden) try { history.replaceState(null, '', location.pathname + location.search + '#intranet'); } catch (e) {} }
   function warnHide() { if (warnEl) { warnEl.remove(); warnEl = null; if (warnBack && warnBack.isConnected) try { warnBack.focus({ preventScroll: true }); } catch (e) {} warnBack = null; } }
   function warnShow(left) {
     var sec = Math.max(0, Math.ceil(left / 1000)), t = Math.floor(sec / 60) + '분 ' + ('0' + sec % 60).slice(-2) + '초';
@@ -614,7 +812,7 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
     if (ending) return false;
     if (recording() || playing()) active(true);
     var idle = idleFor();
-    if (idle >= IDLE) { endSession('idle'); return false; }
+    if (idle >= IDLE) { endSession(lsGet(ACTK) ? 'idle' : 'other'); return false; } /* 쓴 때가 지워져 있으면 다른 탭에서 로그아웃한 것(v233 — 전에는 6시간 동안 쓰지 않았다고 잘못 알렸다) */
     if (idle >= IDLE - WARN) warnShow(IDLE - idle);
     else warnHide();
     return true;
@@ -629,7 +827,9 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
   /* 서버에 「쓰고 있음」을 알리고, 서버가 더는 안 된다고 하면 로그아웃 */
   async function ping() {
     pingAt = Date.now(); var r; try { r = await sb.rpc('session_ping'); } catch (e) { return; }
-    if (r.error) return; if (r.data !== 'ok') endSession(r.data === 'idle' ? 'idle' : 'again');
+    if (r.error || r.data === 'ok') return;
+    if (/^(mfa|enroll)$/.test(r.data)) { ending = true; toGate(); location.reload(); return; } /* 다른 기기에서 2단계 인증을 켰다: 이 화면도 번호를 한 번 넣어야 이어진다 */
+    endSession(r.data === 'idle' ? 'idle' : 'again');
   }
   var soonAt = 0;
   function checkSoon() { if (!SRV || ending || Date.now() - soonAt < 15000) return; soonAt = Date.now(); ping(); } /* 막힌 일이 있으면 로그인이 살아 있는지 확인 */
@@ -665,7 +865,12 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
     if (idleFor() >= IDLE) { endSession(lsGet(ACTK) ? 'idle' : 'again'); return; } /* 오래 쓰지 않은 로그인: 자료를 받기 전에 로그아웃 */
     for (var i = 0; ; i++) {
       var so = await sb.rpc('session_open');
-      if (!so.error) { if (so.data.state !== 'ok') { SRV = so.data; endSession(so.data.state === 'idle' ? 'idle' : 'again'); return; } SRV = so.data; SEL = 'rid,path,data,rev'; pingAt = Date.now(); break; }
+      if (!so.error) {
+        SRV = so.data; if (SRV.state === 'mfa' && await trustIn()) SRV.state = 'ok';
+        if (/^(mfa|enroll)$/.test(SRV.state)) { HALF = SRV.state; publicHome(); return; } /* 번호를 넣거나 등록을 마칠 때까지는 로그인하지 않은 것과 같다(홈페이지는 볼 수 있다) */
+        if (SRV.state !== 'ok') { endSession(SRV.state === 'idle' ? 'idle' : 'again'); return; }
+        SEL = 'rid,path,data,rev'; pingAt = Date.now(); break;
+      }
       if (so.error.code === 'PGRST202') break; /* 서버 규칙을 넣기 전(그 함수가 없음) */
       if (i >= 4) { noServer(); return; }
       await new Promise(function (r) { setTimeout(r, 700 * (i + 1)); });
@@ -683,7 +888,7 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
     readyRes();
     var tries = 0, t = setInterval(function () { acctUi(); if (document.getElementById('sbxAcct') || ++tries > 60) clearInterval(t); }, 500);
   }
-  window.__sbx = { get client() { return sb; }, get uid() { return UID; }, get owner() { return OWNER; }, get mode() { return CLIENT ? 'client' : 'staff'; }, get key() { return CK; }, get srv() { return SRV; }, resync: resyncAll, tick: tick, end: endSession };
+  window.__sbx = { get client() { return sb; }, get uid() { return UID; }, get owner() { return OWNER; }, get mode() { return CLIENT ? 'client' : 'staff'; }, get key() { return CK; }, get srv() { return SRV; }, get half() { return HALF; }, resync: resyncAll, tick: tick, end: endSession };
   boot();
 })();
 </script><title>센텀 법무사 사무소</title>
@@ -5346,6 +5551,49 @@ a.ccb__row:hover,.ccb__more:hover{border-color:var(--apricot-deep)}
 tr[data-fk] .pill--new{margin-left:14px}
 .s4-fr__l1 .s4-tag--new{margin-left:8px}
 .frow__top .pill--new{margin-left:10px}
+/* v233: 의뢰인 본인 확인 · 직원 초대 · 로그인 보안 · 열람·접속 기록 */
+#client #whoIn{font-size:22px;letter-spacing:.3em;text-align:center;min-height:58px;font-variant-numeric:tabular-nums}
+#client #whoIn:disabled{background:#f4f0eb;color:var(--muted)}
+.who__back{margin-top:10px;padding:8px 0;background:none;border:0;color:var(--muted);font:inherit;font-size:calc(13px + var(--fzs));text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.who__back:hover{color:var(--ink)}
+@media (max-width:720px){#cWho .btn{min-height:50px;width:100%}}
+#cWho .btn[disabled]:hover{background:var(--ink);border-color:var(--ink);color:var(--on-ink)} /* 휴대폰에서 누른 뒤 남는 「마우스 올림」 색 막기 */
+.btn--line.arm{background:var(--danger-soft);border-color:var(--danger);color:var(--danger)}
+.inv__code{font-weight:700;letter-spacing:.1em;font-size:16px;background:#fcf1e8;padding:3px 10px;font-variant-numeric:tabular-nums;user-select:all}
+.sec__c{padding:18px 20px}
+.sec__ck{display:flex;gap:10px;align-items:flex-start;font-size:calc(13.5px + var(--fzs))}
+.sec__ck input{width:20px;height:20px;accent-color:var(--ink);margin-top:2px;flex:none}
+.sec__ck .sub{display:block;margin:2px 0 0}
+.adt__bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 12px;background:#fff8ec;border:1px solid #f0d3a8;padding:12px 16px;margin-bottom:12px;font-size:calc(13px + var(--fzs))}
+.adt__bar>span{flex:1 1 320px;min-width:0}
+.adt__bar--ok{background:none;border:0;padding:0 2px;color:var(--muted)}
+.adt__f{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;align-items:center}
+.adt__f .inp{width:auto;min-width:128px;height:44px;min-height:0;padding:6px 12px;font-size:calc(13px + var(--fzs))}
+.adt__f input.inp{min-width:210px}
+.adt__f .btn{min-height:44px;padding:0 14px}
+.adt__f .btn[aria-pressed="true"]{background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.adt__card{padding:4px 0 0;overflow:hidden}
+.adt__t td{font-size:calc(13px + var(--fzs));padding:11px 12px;white-space:nowrap}
+.adt__t td:nth-child(4){white-space:normal;overflow-wrap:anywhere}
+.adt__t .pill{margin-left:6px}
+.adt__t tr.is-w td{background:#fff8ec}
+.adt__card>.empty{border:0}
+.adt__more{padding:12px 14px 0}
+.adt__ft{margin:0;padding:12px 14px}
+@media (max-width:640px){
+  .adt__f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .adt__f .inp,.adt__f input.inp{width:100%;min-width:0;font-size:16px}
+  .adt__f #adtK,.adt__f #adtQ{grid-column:1/-1}
+  .adt__f .btn{padding:0 8px}
+  .adt__t{min-width:0;display:block}.adt__t thead{display:none}.adt__t tbody{display:block}
+  .adt__t tr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 10px;padding:11px 14px;border-bottom:1px solid var(--line)}
+  .adt__t tr.is-w{background:#fff8ec}
+  .adt__t td,.adt__t tr.is-w td{display:block;border:0;padding:0;white-space:normal;background:none}
+  .adt__t td:nth-child(n+3){grid-column:1/-1}
+  .adt__t td:nth-child(3){font-weight:600}
+  .adt__t td:nth-child(1),.adt__t td:nth-child(5){color:var(--muted)}
+  .adt__t td:empty{display:none}
+  .adt__bar .btn{width:100%}}
 </style>
 <script>
 (function(){try{if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim')}catch(e){}})();
@@ -5914,12 +6162,29 @@ tr[data-fk] .pill--new{margin-left:14px}
       <form class="form" id="loginForm" novalidate>
         <div class="field"><label for="lgName">이름</label><input class="inp" id="lgName" autocomplete="name" maxlength="40" placeholder="홍길동"></div>
         <div class="field"><label for="lgCode">접수번호 (영문·숫자 8자리)</label><input class="inp" id="lgCode" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="예) K7M2X9PA" style="font-variant-numeric:tabular-nums;letter-spacing:.14em;text-transform:uppercase"></div>
+        <div class="field" id="lgBirthF" hidden><label for="lgBirth">생년월일 6자리</label><input class="inp" id="lgBirth" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="예) 850314" style="font-variant-numeric:tabular-nums;letter-spacing:.14em"></div>
         <div class="form__foot">
           <button class="btn" type="submit" id="lgBtn">조회하기</button>
           <div class="note" id="lgNote" role="status" hidden></div>
         </div>
       </form>
       <p class="help" id="cHelp">조회가 되지 않으면 <a class="tel" href="tel:0510000000">051-000-0000</a>으로 연락 주세요. 담당자가 바로 확인해 드립니다.</p>
+    </section>
+
+    <!-- 본인 확인(v233): 이 기기에서 처음 여는 조회 -->
+    <section class="login" id="cWho" hidden>
+      <span class="latin eyebrow">Case Desk</span>
+      <h1 class="h2">본인 확인</h1>
+      <p id="whoLead">다른 사람이 볼 수 없게, 처음 한 번만 의뢰인의 생년월일을 확인합니다.</p>
+      <form class="form" id="whoForm" novalidate>
+        <div class="field field--full"><label for="whoIn" id="whoLab">생년월일 6자리 (예: 850314)</label><input class="inp" id="whoIn" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="숫자 6자리" aria-describedby="whoNote"></div>
+        <div class="form__foot">
+          <button class="btn" type="submit" id="whoBtn">확인</button>
+          <div class="note" id="whoNote" role="status"></div>
+        </div>
+      </form>
+      <p class="help">조회가 되지 않으면 <a class="tel" href="tel:0510000000">051-000-0000</a>으로 연락 주세요. 담당자가 바로 확인해 드립니다.</p>
+      <button class="who__back" id="whoBack" type="button">이름과 접수번호로 조회하기</button>
     </section>
 
     <section class="mycase" id="cCase" hidden>
@@ -6309,8 +6574,15 @@ tr[data-fk] .pill--new{margin-left:14px}
 
       <!-- 직원 관리 (대표 전용) -->
       <section class="panel" id="tab-staff" hidden>
-        <div class="panel__head"><h2>직원 관리</h2><p>직원 등록과 승인은 대표만 할 수 있습니다. 승인된 직원만 인트라넷에 들어올 수 있습니다.</p><button class="btn btn--sm" id="staffToggle" type="button">+ 직원 직접 등록</button></div>
+        <div class="panel__head"><h2>직원 관리</h2><p id="staffIntro">직원 등록과 승인은 대표만 할 수 있습니다. 승인된 직원만 인트라넷에 들어올 수 있습니다.</p><button class="btn btn--sm" id="staffToggle" type="button">+ 직원 직접 등록</button></div>
         <div id="ofcCard"></div>
+        <!-- 직원 초대(v233): 서버가 초대를 받는 곳(C.sec)에서만 -->
+        <form class="card sheet" id="invForm" novalidate hidden>
+          <div class="field"><label for="ivName">초대할 사람 이름</label><input class="inp" id="ivName" maxlength="20" autocomplete="off" placeholder="예) 김하늘"></div>
+          <div class="field"><label for="ivRole">계급</label><select class="inp" id="ivRole"><option value="staff">직원</option><option value="lawyer">법무사</option></select></div>
+          <p class="sub field--full" style="margin:0">만든 번호를 본인에게만 알려 주세요. 로그인 화면의 「초대 번호로 가입」에서 이 번호를 넣고 아이디와 비밀번호를 정합니다. 3일 안에 한 번만 쓸 수 있습니다.</p>
+          <div class="field--full" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button class="btn btn--sm" type="submit" id="ivSave">초대 번호 만들기</button><button class="btn btn--sm btn--line" type="button" id="ivCancel">닫기</button><div class="note" id="ivNote" role="status" hidden></div></div>
+        </form>
         <form class="card sheet" id="staffForm" hidden>
           <div class="field field--full" id="sfSearch"><label for="sfQ">등록할 계정 찾기 (같은 조직의 Claude 계정 이름으로 검색)</label><input class="inp" id="sfQ" type="search" autocomplete="off" placeholder="이름 입력"><div class="filters" id="sfHits" style="margin:8px 0 0"></div></div>
           <div class="field field--full"><span class="lb">계정</span><div id="sfPick" style="font-size:calc(15px + var(--fzm));font-weight:500">아직 선택하지 않았습니다.</div></div>
@@ -6320,12 +6592,15 @@ tr[data-fk] .pill--new{margin-left:14px}
           <div class="field"><label for="sfRank">계급</label><select class="inp" id="sfRank"></select><span class="sub" id="sfRankNote" style="margin:4px 0 0;font-size:calc(12.5px + var(--fzs))"></span></div>
           <div class="field--full" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center"><button class="btn btn--sm" type="submit" id="sfSave">직원 등록</button><button class="btn btn--sm btn--line" type="button" id="sfCancel">닫기</button><div class="note" id="sfNote" hidden></div></div>
         </form>
-        <h3 class="ptitle" style="margin-top:0">승인 대기</h3>
+        <div id="invWrap" hidden><h3 class="ptitle" style="margin-top:0">보낸 초대</h3><div class="inbox" id="invList"></div></div>
+        <h3 class="ptitle" id="reqTitle" style="margin-top:0">승인 대기</h3>
         <div class="inbox" id="reqList"></div>
         <h3 class="ptitle">직원 목록</h3>
         <div class="inbox" id="staffList"></div>
+        <div id="secWrap" hidden></div>
         <h3 class="ptitle">계급별 권한</h3>
         <div class="card perm" id="permBox"></div>
+        <div id="adtWrap" hidden></div>
       </section>
     </div>
   </div>
@@ -6696,8 +6971,8 @@ if(document.documentElement.classList.contains('anim')){
 /* ── 플랫폼 기능 (데이터 저장, 사용자, 파일) ── */
 function cap(n){try{return (window.claude&&window.claude.use)?window.claude.use(n).catch(function(){return null}):Promise.resolve(null)}catch(e){return Promise.resolve(null)}}
 var ctxP=null;
-function getCtx(){if(!ctxP)ctxP=Promise.all([cap('db'),cap('user'),cap('assets'),cap('downloads'),cap('secret')]).then(async function(r){
-  var c={db:r[0],user:r[1],assets:r[2],downloads:r[3],secret:r[4],sample:null,me:null,canWrite:null};
+function getCtx(){if(!ctxP)ctxP=Promise.all([cap('db'),cap('user'),cap('assets'),cap('downloads'),cap('secret'),cap('sec'),cap('trk')]).then(async function(r){
+  var c={db:r[0],user:r[1],assets:r[2],downloads:r[3],secret:r[4],sec:r[5],trk:r[6],sample:null,me:null,canWrite:null};
   cap('sample').then(function(sm){c.sample=sm||null;if(sm)clAiReady()});
   if(c.user){c.me=await c.user.me();c.canWrite=await c.user.can('data.write')}
   C=c;return c});return ctxP}
@@ -6870,7 +7145,7 @@ function drawJoin(){
   $('#joinText').textContent=st==='pending'?'대표가 승인하면 이 화면이 자동으로 인트라넷으로 바뀝니다.':st==='rejected'?'내용을 확인해 다시 신청하거나 대표에게 문의해 주세요.':
     wasIn?'다시 이용하려면 등록을 새로 신청해 주세요.':'인트라넷은 대표가 승인한 직원만 이용할 수 있습니다. 아래 내용을 적어 등록을 신청해 주세요.';
 }
-function showJoin(){$('#join').hidden=false;drawJoin();
+function showJoin(){$('#join').hidden=false;drawJoin();if(C.sec&&!$('#jName').value)C.user.me().then(function(u){if(!$('#jName').value)$('#jName').value=u&&u.name||''},function(){}); /* 가입할 때 적은 이름을 다시 적지 않게(v233) */
   if(!reqUnsub)reqUnsub=C.db.collection('staffreq').doc(ME).onSnapshot(function(sn){myReq=sn.exists?sn.data():null;drawJoin()},function(){})}
 /* ── 보안문자(자동 입력 방지): 그림 속 글자를 사람이 읽어 입력해야 신청이 접수된다. 정답은 화면(HTML)에 글자로 남기지 않는다.
    숨긴 칸(사람은 보지 못함)이 채워져 있으면 자동 입력으로 보고 거절하고, 여러 번 틀리면 잠시 막는다.
@@ -6920,7 +7195,7 @@ function rankOpts(uid){var sel=$('#sfRank'),cur=uid?rankOf(uid):'staff',nt=$('#s
   list.forEach(function(r){sel.appendChild(h('option',{value:r,text:RANK[r]}))});sel.value=cur;
   sel.disabled=list.length<2||uid===ME&&!DEV;
   nt.textContent=cur==='owner'?'이 페이지 소유자입니다. 계급을 바꿀 수 없습니다.':cur==='chief'&&!DEV?'대표 법무사 지정·해제는 대표 개발자만 할 수 있습니다.':DEV?'대표 법무사는 한 명입니다. 새로 지정하면 지금 대표 법무사는 법무사가 됩니다.':''}
-$('#staffToggle').addEventListener('click',function(){if(staffForm.hidden||staffEdit)openStaffForm(null);else closeStaffForm()});
+$('#staffToggle').addEventListener('click',function(){if(C&&C.sec){invOpen($('#invForm').hidden);return}if(staffForm.hidden||staffEdit)openStaffForm(null);else closeStaffForm()});
 $('#sfCancel').addEventListener('click',closeStaffForm);
 $('#sfQ').addEventListener('input',async function(){var q=this.value.trim(),box=$('#sfHits'),hits=[];
   if(q&&C&&C.user&&C.user.search){try{hits=await C.user.search(q)}catch(e){hits=[]}}
@@ -6997,30 +7272,160 @@ async function savePerm(k,r,v,cb){if(!OWNER||!C||!C.db)return;var cur=JSON.parse
 function renderStaff(){officeDraw();
   if(!OWNER)return;renderPerm();
   /* 서버 규칙상 직원 명단·인사 장부는 대표 개발자만 쓸 수 있다. 대표 법무사는 명단을 보고 권한표를 정한다. */
-  $('#staffToggle').hidden=!DEV;var sn=$('#staffDevNote');if(!sn){sn=h('div',{class:'note',id:'staffDevNote'});$('#reqList').before(sn)}sn.hidden=DEV;
-  sn.textContent=DEV?'':'직원 등록·승인, 계급 변경, 인사 정보는 지금은 대표 개발자 계정에서만 저장됩니다. 아래 「계급별 권한」은 지금 바로 바꿀 수 있습니다.';
+  var sc=!!(C&&C.sec),put=function(id,t){var e=$(id);if(e.textContent!==t)e.textContent=t};
+  $('#staffToggle').hidden=!DEV;if(sc){put('#staffToggle','+ 직원 초대');put('#staffIntro','초대 번호를 받은 사람만 가입할 수 있고, 가입한 뒤 대표가 승인해야 들어올 수 있습니다.')}
+  var sn=$('#staffDevNote');if(!sn){sn=h('div',{class:'note',id:'staffDevNote'});$('#reqList').before(sn)}sn.hidden=DEV;
+  sn.textContent=DEV?'':sc?'직원 초대·승인, 계급 변경, 인증 초기화, 인사 정보는 대표 개발자 계정에서만 할 수 있습니다. 아래 「계급별 권한」은 지금 바로 바꿀 수 있습니다.':'직원 등록·승인, 계급 변경, 인사 정보는 지금은 대표 개발자 계정에서만 저장됩니다. 아래 「계급별 권한」은 지금 바로 바꿀 수 있습니다.';
   var pend=(S.reqs||[]).filter(function(r){return r.status==='pending'&&!S.staff[r.id]}).sort(function(a,b){return (a.at||0)-(b.at||0)});
-  if(!DEV)pend=[];var ns=$('#nStaff');ns.textContent=pend.length;ns.classList.toggle('hot',pend.length>0);
+  if(!DEV)pend=[];secSync(pend);invDraw();secDraw();var ns=$('#nStaff');ns.textContent=pend.length;ns.classList.toggle('hot',pend.length>0);
   var rl=$('#reqList');rl.textContent='';
   if(!pend.length)rl.appendChild(h('div',{class:'empty',text:S.ready.reqs?'승인을 기다리는 신청이 없습니다.':'불러오는 중…'}));
-  pend.forEach(function(r){var acct=P[r.id]&&P[r.id].name;
+  pend.forEach(function(r){var acct=P[r.id]&&P[r.id].name,su=SEC.users[r.id]||{};
     rl.appendChild(h('article',{class:'card cs case--hot'},
       h('div',null,h('div',{class:'cs__hd'},h('h3',{text:r.name||'(이름 없음)'}),h('span',{class:'pill pill--new',text:'승인 대기'}),r.dept?h('span',{class:'pill',text:r.dept}):null,r.title?h('span',{class:'pill',text:r.title}):null,
-          h('span',{class:'pill',style:'border:0;padding:0',text:fmtDate(r.at||0)+' '+fmtTime(r.at||0)+' 신청'})),
-        h('div',{class:'cs__contact',style:'user-select:text'},h('span',{text:'Claude 계정 이름: '+(acct||'확인되지 않음')}))),
+          h('span',{class:'pill',style:'border:0;padding:0',text:fmtDate(r.at||0)+' '+fmtTime(r.at||0)+' 신청'}),su.inv?h('span',{class:'pill',text:su.role==='lawyer'?'초대 번호로 가입 · 법무사':'초대 번호로 가입'}):null),
+        h('div',{class:'cs__contact',style:'user-select:text'},h('span',{text:sc?'아이디: '+(su.login||(SEC.ok?'확인되지 않음':'불러오는 중…')):'Claude 계정 이름: '+(acct||'확인되지 않음')}))),
       h('div',{class:'cs__act'},
         h('button',{class:'btn btn--sm',type:'button',text:'승인',onclick:function(e){e.currentTarget.disabled=true;
-          C.db.collection('staff').doc(r.id).set({name:r.name||'',dept:r.dept||'',title:r.title||'',role:'staff',approvedAt:Date.now(),approvedBy:ME}).then(function(){return C.db.collection('staffreq').doc(r.id).delete()}).catch(fail)}}),
+          (sc&&!SEC.users[r.id]?secLoad():Promise.resolve()).then(function(){return C.db.collection('staff').doc(r.id).set({name:r.name||'',dept:r.dept||'',title:r.title||'',role:(SEC.users[r.id]||{}).role==='lawyer'?'lawyer':'staff',approvedAt:Date.now(),approvedBy:ME})}).then(function(){return C.db.collection('staffreq').doc(r.id).delete()}).catch(fail)}}),
         delBtn('반려',function(){C.db.collection('staffreq').doc(r.id).update({status:'rejected',rejectedAt:Date.now()}).catch(fail)})),
       r.note?h('p',{class:'cs__msg',text:r.note}):null))});
   var sl=$('#staffList');sl.textContent='';
-  var RO={owner:0,chief:1,lawyer:2,staff:3};Object.keys(S.staff).sort(function(a,b){return RO[rankOf(a)]-RO[rankOf(b)]||nameOf(a).localeCompare(nameOf(b),'ko')}).forEach(function(uid){var st=S.staff[uid],rk=rankOf(uid),boss=rk==='owner'||rk==='chief'&&!DEV;
+  var RO={owner:0,chief:1,lawyer:2,staff:3};Object.keys(S.staff).sort(function(a,b){return RO[rankOf(a)]-RO[rankOf(b)]||nameOf(a).localeCompare(nameOf(b),'ko')}).forEach(function(uid){var st=S.staff[uid],rk=rankOf(uid),boss=rk==='owner'||rk==='chief'&&!DEV,mf=sc&&SEC.ok&&SEC.users[uid]?!!SEC.users[uid].mfa:null;
     sl.appendChild(h('article',{class:'card cs'},
-      h('div',null,h('div',{class:'cs__hd'},h('h3',{text:nameOf(uid)}),h('span',{class:'pill'+(rk==='owner'||rk==='chief'?' pill--new':''),'data-rank':rk,text:RANK[rk]}),st.dept?h('span',{class:'pill',text:st.dept}):null,st.title?h('span',{class:'pill',text:st.title}):null,uid===ME?h('span',{class:'pill pill--done',text:'나'}):null),
+      h('div',null,h('div',{class:'cs__hd'},h('h3',{text:nameOf(uid)}),h('span',{class:'pill'+(rk==='owner'||rk==='chief'?' pill--new':''),'data-rank':rk,text:RANK[rk]}),st.dept?h('span',{class:'pill',text:st.dept}):null,st.title?h('span',{class:'pill',text:st.title}):null,uid===ME?h('span',{class:'pill pill--done',text:'나'}):null,mf===null?null:h('span',{class:'pill '+(mf?'pill--done':'pill--warn'),'data-mfa':mf?'1':'0',text:mf?'2단계 인증 켬':'2단계 인증 안 함'})),
         h('div',{class:'cs__contact'},h('span',{text:'등록 '+fmtDate(st.approvedAt||0)}))),
       DEV?h('div',{class:'cs__act'},h('button',{class:'btn btn--sm',type:'button',text:'인사 정보',onclick:function(){openHr(uid)}}),h('button',{class:'btn btn--sm btn--line',type:'button',text:'수정',onclick:function(){openStaffForm(uid)}}),
+        mf&&uid!==ME?armBtn('인증 초기화','한 번 더 누르면 초기화',function(){secMfaReset(uid)}):null,
         !boss&&uid!==ME?delBtn('등록 해제',function(){if(staffEdit===uid)closeStaffForm();C.db.collection('staff').doc(uid).delete().catch(fail)}):null):null))});
 }
+
+/* ═══ 직원 초대 · 2단계 인증 · 로그인 보안 · 열람·접속 기록(v233) ═══
+   C.sec이 있는 곳(4단계 서버 규칙)에서만 보인다. 누가 할 수 있는지는 부를 때마다 서버가 다시 확인하므로 화면은 보이고 감추기만 한다.
+   초대·승인·인증 초기화·「모든 직원」 설정 = 대표 개발자, 기록 보기 = 대표 법무사까지. */
+var SEC={ok:false,err:false,all:false,users:{},inv:[],raw:'',sig:null,p:null,again:false,t:0};
+function secOn(){return !!(OWNER&&C&&C.sec)}
+function secLoad(){if(!secOn())return Promise.resolve();if(SEC.p){SEC.again=true;return SEC.p}
+  return SEC.p=Promise.all([C.sec.staff(),DEV?C.sec.invites():[]]).then(function(r){var g=JSON.stringify(r),same=SEC.ok&&!SEC.err&&g===SEC.raw;SEC.raw=g;SEC.all=!!(r[0]&&r[0].all);SEC.users=obj(r[0]&&r[0].users);SEC.inv=Array.isArray(r[1])?r[1]:[];SEC.ok=true;SEC.err=false;return same},function(){SEC.err=true})
+    .then(function(same){SEC.p=null;var g=SEC.again;SEC.again=false;if(same)secDraw();else renderStaff();if(g)return secLoad()})} /* 달라진 것이 없으면 목록을 다시 그리지 않는다(누르던 단추가 바뀌지 않게) */
+function secSoon(){clearTimeout(SEC.t);SEC.t=setTimeout(function(){secLoad();adtLoad()},300)}
+/* 직원 명단이나 승인 대기가 달라졌을 때만 다시 묻는다(직원 관리 탭을 보고 있을 때) */
+function secSync(pend){if(!secOn())return;var g=Object.keys(S.staff).sort().join()+'|'+pend.map(function(r){return r.id}).sort().join();if(g===SEC.sig)return;var first=SEC.sig===null;SEC.sig=g;if(!first&&!$('#tab-staff').hidden)secSoon()}
+function secTab(){if(!secOn())return;adtBuild();secLoad();adtLoad()}
+document.addEventListener('sbx-mfa',function(){if(!$('#tab-staff').hidden)secSoon()});
+/* 직원이 방금 가입하거나 2단계 인증을 켠 것이 열어 둔 화면에도 보이게 30초마다(다른 창에서 돌아오면 바로) 다시 묻는다 */
+function secTick(){if(secOn()&&SEC.ok&&!document.hidden&&!$('#tab-staff').hidden&&!$('#app').hidden)secLoad()}
+setInterval(secTick,30000);document.addEventListener('visibilitychange',secTick);
+function armBtn(label,arm,fn){var b=delBtn(label,fn,arm);b.className='btn btn--sm btn--line';return b}
+function secMfaReset(uid){var nm=nameOf(uid);C.sec.mfaReset(uid).then(function(){wsToast(nm+' 님의 2단계 인증을 초기화했습니다. 로그아웃되었고, '+(SEC.all?'다음에 로그인할 때 새 휴대폰을 등록합니다.':'이제 비밀번호만으로 들어옵니다. 「계정」에서 다시 등록하게 해 주세요.'))},function(){wsToast('초기화하지 못했습니다. 잠시 후 다시 시도해 주세요.')}).then(secSoon)}
+/* 초대 */
+var invForm=$('#invForm');
+function invOpen(on){invForm.hidden=!on;$('#staffToggle').setAttribute('aria-expanded',on?'true':'false');$('#ivNote').hidden=true;if(on){closeStaffForm();$('#ivName').value='';$('#ivRole').value='staff';$('#ivName').focus()}}
+$('#ivCancel').addEventListener('click',function(){invOpen(false)});
+invForm.addEventListener('submit',function(e){e.preventDefault();var n=$('#ivNote'),b=$('#ivSave'),nm=$('#ivName').value.trim();if(!DEV||!C||!C.sec)return;
+  if(!nm){note(n,'bad','초대할 사람의 이름을 적어 주세요.');$('#ivName').focus();return}
+  b.disabled=true;C.sec.invite(nm,$('#ivRole').value).then(function(r){if(!r||r.error){note(n,'bad',r&&r.error==='many'?'아직 쓰지 않은 초대가 너무 많습니다. 쓰지 않을 초대를 먼저 취소해 주세요.':'초대할 사람의 이름을 다시 확인해 주세요.');return}
+    invOpen(false);SEC.inv=[r].concat(SEC.inv);SEC.ok=true;invDraw();var c=$('#invList .cs');if(c)c.scrollIntoView({block:'center'});wsToast(nm+' 님의 초대 번호를 만들었습니다. 「번호 복사」를 눌러 본인에게 보내 주세요.');secSoon()},
+    function(){note(n,'bad','초대 번호를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.')}).then(function(){b.disabled=false})});
+function invDraw(){var on=secOn()&&DEV,l=$('#invList'),list=on?SEC.inv.filter(function(v){return v&&v.until>Date.now()}):[];$('#invWrap').hidden=!list.length;$('#reqTitle').style.marginTop=list.length?'':'0';l.textContent='';
+  list.forEach(function(v){var d=new Date(v.until);
+    l.appendChild(h('article',{class:'card cs','data-inv':v.id},h('div',null,h('div',{class:'cs__hd'},h('h3',{text:v.name}),h('span',{class:'pill',text:RANK[v.role]||RANK.staff}),h('span',{class:'inv__code',text:v.code})),
+        h('div',{class:'cs__contact',style:'user-select:text'},h('span',{text:(d.getMonth()+1)+'월 '+d.getDate()+'일 '+fmtTime(v.until)+'까지 · 한 번만 쓸 수 있음 · 아직 가입하지 않음'}))),
+      h('div',{class:'cs__act'},h('button',{class:'btn btn--sm',type:'button',text:'번호 복사',onclick:function(e){rtCopy(v.code,e.currentTarget)}}),
+        armBtn('초대 취소','한 번 더 누르면 취소',function(){C.sec.inviteCancel(v.id).then(function(){SEC.inv=SEC.inv.filter(function(x){return x.id!==v.id});invDraw()},function(){wsToast('초대를 취소하지 못했습니다. 잠시 후 다시 시도해 주세요.')}).then(secSoon)}))))})}
+/* 로그인 보안: 모든 직원 2단계 인증 */
+function secDraw(){var w=$('#secWrap'),on=secOn()&&(SEC.ok||SEC.err);w.hidden=!on;if(!on)return;
+  if(!w.firstChild){var cb=h('input',{type:'checkbox',id:'secAll'});
+    cb.addEventListener('change',function(){var v=cb.checked;cb.disabled=true;C.sec.mfaAll(v).then(function(){SEC.all=v;wsToast(v?'이제 모든 직원이 2단계 인증을 해야 들어올 수 있습니다.':'2단계 인증을 등록한 사람만 번호를 묻습니다.')},function(){cb.checked=!v;wsToast('바꾸지 못했습니다. 잠시 후 다시 시도해 주세요.')}).then(function(){cb.disabled=!DEV;secSoon()})});
+    w.appendChild(h('h3',{class:'ptitle',text:'로그인 보안'}));
+    w.appendChild(h('div',{class:'card sec__c'},h('label',{class:'sec__ck'},cb,h('span',null,h('b',{text:'모든 직원이 2단계 인증을 해야 들어올 수 있게 하기'}),h('span',{class:'sub',id:'secAllT'})))))}
+  $('#secAll').checked=SEC.all;$('#secAll').disabled=!DEV||!SEC.ok;
+  $('#secAllT').textContent=!SEC.ok?'지금 상태를 불러오지 못했습니다. 페이지를 새로 고쳐 주세요.':'켜면 아직 등록하지 않은 직원은 다음 로그인 때 등록 화면이 먼저 나옵니다. 휴대폰을 바꾸거나 잃어버리면 대표가 「인증 초기화」를 눌러 줍니다.'+(DEV?'':' 이 설정은 대표 개발자만 바꿀 수 있습니다.')}
+/* 열람·접속 기록: 서버가 적어 둔 것(누가 · 언제 · 무엇을 · 어디서)을 달마다 본다. 고치거나 지우는 길은 서버에도 없다(2년 보관) */
+var ADT={m:'',uid:'',kind:'',q:'',flag:false,rows:[],n:0,f:0,first:'',mark:null,last:null,seq:0,who:{},t:0,ok:false,err:false,busy:false};
+var ADT_KIND=[['','모든 기록'],['login','로그인·로그아웃'],['view','열어 봄'],['down','내려받기'],['edit','등록·고침'],['del','지움'],['trk','의뢰인 조회'],['cfg','직원·설정']];
+var ADT_FLAG={many:'많이 받음',deny:'권한 없음',wrong:'여러 번 틀림',pw:'번호 확인 안 함'};
+var ADT_ACT={login:'로그인','login.pw':'비밀번호만 넣은 로그인',logout:'로그아웃','mfa.on':'2단계 인증 등록','mfa.off':'2단계 인증 끔','mfa.lock':'인증 번호 여러 번 틀림','mfa.reset':'2단계 인증 초기화','mfa.policy':'모든 직원 2단계 인증 설정','pw.set':'비밀번호 바꿈','pw.reset':'비밀번호 초기화','pw.blocked':'비밀번호 바꾸기 막음',
+  'invite.new':'직원 초대','invite.cancel':'초대 취소',signup:'초대 번호로 가입','staff.add':'직원 등록','staff.remove':'직원 등록 해제','staff.role':'계급 바꿈',perm:'권한표 바꿈',office:'사무실 정보 고침',
+  add:'등록',edit:'고침',open:'업무 카드 열기',sheet:'정리표 받기',files:'파일 묶음 받기','rrn.view':'주민등록번호 전체 보기','rrn.denied':'주민등록번호 보기 거절됨','rrn.set':'주민등록번호 적음','rrn.clear':'주민등록번호 지움',
+  'id.view':'신분증 사진 열기','id.denied':'신분증 사진 열기 거절됨','id.set':'신분증 사진 올림','id.clear':'신분증 사진 지움','case.delete':'업무 삭제','casefile.delete':'파일 지움','files.delete':'파일함 파일 지움','consult.delete':'상담을 보관함으로 옮김','consultations.delete':'상담 완전 삭제','money.delete':'장부 기록 지움',
+  'trk.open':'의뢰인 본인 확인','trk.lock':'본인 확인 여러 번 틀림','audit.mark':'기록 살펴봄','audit.export':'기록 엑셀로 받음'};
+function adtNow(){return new Date(Date.now()+324e5).toISOString().slice(0,7)} /* 한국 시각의 이번 달 */
+function adtYm(m){return m?m.slice(0,4)+'년 '+(+m.slice(5))+'월':''}
+function adtDay(ms){var d=new Date(ms);return (d.getMonth()+1)+'월 '+d.getDate()+'일'}
+function adtUa(u){u=String(u||'');if(!u)return '';var b=/Edg/.test(u)?'엣지':/OPR\//.test(u)?'오페라':/Whale\//.test(u)?'웨일':/SamsungBrowser\//.test(u)?'삼성 인터넷':/KAKAOTALK/i.test(u)?'카카오톡':/NAVER\(/.test(u)?'네이버 앱':/Firefox\/|FxiOS\//.test(u)?'파이어폭스':/Chrome\/|CriOS\//.test(u)?'크롬':/Safari\//.test(u)?'사파리':'그 밖의 브라우저';
+  return b+(/Mobile|Android|iPhone|iPad/.test(u)?' (휴대폰)':'')}
+function adtAct(r){return r.act==='sheet'&&r.n>1?'정리표 한꺼번에 받기':ADT_ACT[r.act]||r.act}
+function adtWho(r){return r.uid?(S.staff[r.uid]?nameOf(r.uid):r.who||'(지운 계정)'):/^trk\./.test(r.act)?'의뢰인':r.who||'-'}
+/* 권한표에서 켜거나 끈 칸 */
+function adtPerm(a,b){var out=[];['lawyer','staff'].forEach(function(k){PERM.forEach(function(p){var g=function(o){var v=obj(obj(o)[k])[p.k];return typeof v==='boolean'?v:!!p.d[k]};if(g(a)!==g(b))out.push(RANK[k]+' 전부 「'+p.t.split(' (')[0]+'」 '+(g(b)?'켬':'끔'))})});return out}
+/* 「대상」 칸: [무엇, 덧붙이는 말]. 업무 이름은 지금 화면에 있는 업무에서 찾고, 없으면(지운 업무) 기록에 남은 의뢰인 이름 */
+function adtWhat(r){var N=obj(r.note),nm=(r.names||[]).filter(Boolean),p=String(r.path||''),m=/^cases\/(.+)$/.exec(p),c=m&&(S.casesAll||[]).filter(function(x){return x.id===m[1]})[0],rk=RANK[N.role]||'',how=String(N.how||''),
+    one=c?String(c.title||'').trim()||((c.client||'')+' '+String(c.type||'').replace(/ 신청$/,'')).trim():(nm[0]||'')+(nm[0]&&/^consultations\//.test(p)?' 상담':''),mn=N.min?whoMin(N.min)+' 동안 막힘':'';
+  if(r.n>1)return [r.n+'건',r.act==='sheet'?(r.nf===r.n?'번호 전체':r.nf?'번호 전체 '+r.nf+'건':/뒷자리 가림/.test(how)?'뒷자리 가림':''):/\.denied$/.test(r.act)?'담당 아님':r.n<4?nm.join(', '):nm[0]?nm[0]+' 외':''];
+  switch(r.act){
+    case 'login':return [{code:'2단계 인증 확인',trust:'이 컴퓨터 기억',new:'2단계 인증 처음 등록'}[N.mfa]||'비밀번호만',''];
+    case 'login.pw':return ['인증 번호를 넣지 않음',''];
+    case 'logout':return [N.why==='idle'?'오래 쓰지 않아 저절로':N.why==='cap'?'기간이 끝나 저절로':'',''];
+    case 'mfa.on':return [N.again?'새 휴대폰으로 바꿈':'',''];
+    case 'mfa.lock':return [mn,''];
+    case 'mfa.policy':return [N.on?'켬':'끔',''];
+    case 'mfa.reset':case 'pw.reset':return [one,N.by==='dashboard'?'Supabase 화면에서':''];
+    case 'invite.new':case 'staff.add':case 'staff.remove':return [one,rk];
+    case 'signup':return [one,(rk||'')+(N.inv&&N.inv!==one?(rk?' · ':'')+'초대한 이름 '+N.inv:'')];
+    case 'staff.role':return [one,(RANK[N.from]||'')+' → '+(RANK[N.to]||'')];
+    case 'perm':var d=adtPerm(N.from,N.to);return [d[0]||'',d.length>1?'외 '+(d.length-1)+'개':''];
+    case 'office':var f=(Array.isArray(N.fields)?N.fields:[]).map(function(k){var x=OFC_F.filter(function(y){return y[0]===k})[0];return x?x[1]:{seal:'직인',sign:'서명'}[k]||''}).filter(Boolean);return [f.slice(0,4).join(', '),f.length>4?'외 '+(f.length-4)+'개':''];
+    case 'money.delete':return [/^bankq/.test(p)?'입금 대기함':'사무소 장부',''];
+    case 'case.delete':return [N.title||one,''];
+    case 'casefile.delete':return [one,(N.file||'')+(N.n>1?' 외 '+(N.n-1)+'개':'')];
+    case 'rrn.set':return [one,N.had?'고침':''];
+    case 'rrn.view':return [one,N.why&&N.why!=='화면'?N.why:''];
+    case 'rrn.denied':case 'id.denied':return [(one||'다른 담당자의 업무')+' (담당 아님)',''];
+    case 'id.set':case 'id.clear':return [one,N.n>1?N.n+'장':''];
+    case 'sheet':case 'files':return [one,how];
+    case 'trk.open':return [one,N.by==='phone'?'휴대폰 번호로':'생년월일로'];
+    case 'trk.lock':return [one,mn];
+    case 'audit.mark':case 'audit.export':return [adtYm(N.month),'']}
+  return [one,'']}
+function adtBuild(){var w=$('#adtWrap');w.hidden=false;if(w.firstChild)return;ADT.m=adtNow();
+  var sel=function(id,lb){return h('select',{class:'inp',id:id,'aria-label':lb})},go=function(k){return function(e){ADT[k]=e.target.value;adtLoad()}},
+    th=['일시','직원','한 일','대상','접속한 곳'].map(function(t){return h('th',{text:t})});
+  w.appendChild(h('h3',{class:'ptitle',text:'열람·접속 기록'}));w.appendChild(h('div',{class:'adt__bar',id:'adtBar',hidden:true}));
+  w.appendChild(h('div',{class:'adt__f'},sel('adtM','달 고르기'),sel('adtU','직원 고르기'),sel('adtK','기록 종류 고르기'),h('input',{class:'inp',id:'adtQ',type:'search',maxlength:'40',autocomplete:'off',placeholder:'의뢰인 이름으로 찾기','aria-label':'의뢰인 이름으로 찾기'}),
+    h('button',{class:'btn btn--sm btn--line',type:'button',id:'adtF','aria-pressed':'false',text:'확인할 것만 보기',onclick:function(){ADT.flag=!ADT.flag;adtLoad()}}),h('button',{class:'btn btn--sm btn--line',type:'button',id:'adtX',text:'엑셀로 받기',onclick:function(e){adtExcel(e.currentTarget)}})));
+  w.appendChild(h('div',{class:'card adt__card'},h('div',{class:'tblwrap'},h('table',{class:'tbl adt__t'},h('thead',null,h('tr',null,th)),h('tbody',{id:'adtRows'}))),h('div',{class:'empty',id:'adtNo',role:'status',text:'불러오는 중…'}),
+    h('div',{class:'adt__more',id:'adtMore',hidden:true},h('button',{class:'btn btn--sm btn--line',type:'button',onclick:function(e){e.currentTarget.disabled=true;adtLoad(true)}})),h('p',{class:'sub adt__ft',text:'기록은 2년 동안 남고, 대표를 포함해 누구도 고치거나 지울 수 없습니다.'})));
+  ADT_KIND.forEach(function(k){$('#adtK').appendChild(h('option',{value:k[0],text:k[1]}))});
+  $('#adtM').addEventListener('change',go('m'));$('#adtU').addEventListener('change',go('uid'));$('#adtK').addEventListener('change',go('kind'));
+  $('#adtQ').addEventListener('input',function(){clearTimeout(ADT.t);ADT.t=setTimeout(function(){var v=$('#adtQ').value.trim();if(v!==ADT.q){ADT.q=v;adtLoad()}},350)})}
+async function adtLoad(more){if(!secOn()||!$('#adtWrap').firstChild)return;var sq=++ADT.seq,r=null;ADT.busy=true;
+  try{r=await C.sec.log({month:ADT.m,uid:ADT.uid,kind:ADT.kind,q:ADT.q,flag:ADT.flag,skip:more?ADT.rows.length:0,limit:100})}catch(e){}
+  if(sq!==ADT.seq)return;ADT.busy=false;ADT.err=!r;
+  if(r){var have={};if(more)ADT.rows.forEach(function(x){have[x.id]=1});ADT.rows=(more?ADT.rows:[]).concat((r.rows||[]).filter(function(x){return !have[x.id]}));ADT.n=r.n||0;ADT.f=r.f||0;ADT.first=r.first||'';ADT.mark=r.mark||null;ADT.last=r.last||null;ADT.ok=true;
+    ADT.rows.forEach(function(x){if(x.uid)ADT.who[x.uid]=x.who||ADT.who[x.uid]||'(지운 계정)'})}
+  adtDraw();if(!S.ready.cases)setTimeout(function(){if(sq===ADT.seq)adtDraw()},2500)}
+function adtOpts(el,list,v){var g=JSON.stringify(list);if(el.getAttribute('data-g')!==g){el.setAttribute('data-g',g);el.textContent='';list.forEach(function(o){el.appendChild(h('option',{value:o[0],text:o[1]}))})}el.value=v}
+function adtDraw(){var now=adtNow(),ms=[],y=+now.slice(0,4),mo=+now.slice(5),i,b=$('#adtBar'),tb=$('#adtRows'),left=(ADT.flag?ADT.f:ADT.n)-ADT.rows.length,nl=$('#adtNo');
+  for(i=0;i<24;i++){var k=y+'-'+('0'+mo).slice(-2);if(i&&ADT.first&&k<ADT.first)break;if(i&&!ADT.first)break;ms.push([k,i?adtYm(k):'이번 달']);if(--mo<1){mo=12;y--}}adtOpts($('#adtM'),ms,ADT.m);
+  var us=Object.keys(S.staff).map(function(u){return [u,nameOf(u)]}).sort(function(a,c){return a[1].localeCompare(c[1],'ko')});Object.keys(ADT.who).forEach(function(u){if(!S.staff[u])us.push([u,ADT.who[u]+' (해제됨)'])});adtOpts($('#adtU'),[['','모든 직원']].concat(us,[['client','의뢰인']]),ADT.uid);
+  b.hidden=!ADT.ok;b.textContent='';b.className='adt__bar'+(ADT.mark?' adt__bar--ok':'');
+  if(ADT.mark)b.appendChild(h('span',{text:(+now.slice(5))+'월 점검을 했습니다 · '+adtDay(ADT.mark.at)+' '+(ADT.mark.who||'')}));
+  else{b.appendChild(h('span',null,h('b',{text:(+now.slice(5))+'월 점검을 아직 하지 않았습니다.'}),' 한 달에 한 번 훑어보고 표시를 남겨 주세요.'+(ADT.last?' 지난 점검: '+adtDay(ADT.last.at)+' '+(ADT.last.who||''):'')));
+    b.appendChild(h('button',{class:'btn btn--sm',type:'button',id:'adtOk',text:'살펴봤음으로 표시',onclick:function(e){e.currentTarget.disabled=true;C.sec.logMark().then(function(m){ADT.mark=m},function(){wsToast('표시하지 못했습니다. 잠시 후 다시 시도해 주세요.')}).then(function(){adtLoad()})}}))}
+  var fb=$('#adtF');fb.setAttribute('aria-pressed',ADT.flag?'true':'false');fb.textContent='확인할 것만 보기'+(ADT.f?' ('+ADT.f+')':'');
+  tb.textContent='';ADT.rows.forEach(function(r){var w=adtWhat(r),fl=ADT_FLAG[r.flag],br=adtUa(r.ua);
+    tb.appendChild(h('tr',{class:fl?'is-w':null,'data-act':r.act},h('td',{class:'num',text:fmtDate(r.at).slice(5)+' '+fmtTime(r.at)}),h('td',{text:adtWho(r)}),h('td',null,adtAct(r),fl?h('span',{class:'pill pill--warn',text:fl}):null),h('td',{title:r.n>1?(r.names||[]).filter(Boolean).join(', ')+(r.n>3?' 외 '+(r.n-3)+'건':''):null,text:w.filter(Boolean).join(' · ')}),h('td',{class:'num',title:r.ua||null,text:[r.ip,br].filter(Boolean).join(' · ')})))});
+  nl.hidden=!!ADT.rows.length&&!ADT.err;nl.textContent=ADT.err?'기록을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.':ADT.flag?'확인할 기록이 없습니다.':ADT.q||ADT.uid||ADT.kind?'조건에 맞는 기록이 없습니다.':'이 달에는 기록이 없습니다.';
+  $('#adtMore').hidden=!(left>0);var mb=$('#adtMore button');mb.disabled=false;mb.textContent='더 보기 ('+left+'건 남음)'}
+/* 엑셀: 묶지 않은 기록 그대로(한 줄에 하나). 받은 것도 기록에 남는다 */
+async function adtExcel(btn){if(!C||!C.sec||!C.downloads){wsToast('이 화면에서는 파일을 내려받을 수 없습니다.');return}var t0=btn.textContent,all=[],have={},r,k=0;btn.disabled=true;btn.textContent='만드는 중…';
+  try{do{r=await C.sec.log({month:ADT.m,uid:ADT.uid,kind:ADT.kind,q:ADT.q,flag:ADT.flag,raw:true,skip:k*5000,limit:5000});r.rows.forEach(function(x){if(!have[x.id]){have[x.id]=1;all.push(x)}});k++}while(r.rows.length===5000&&k<40);
+    var rows=[[{v:'열람·접속 기록 · '+adtYm(ADT.m),s:4}],[fmtDate(Date.now())+' '+fmtTime(Date.now())+' '+nameOf(ME)+' 받음 · '+all.length.toLocaleString('ko-KR')+'건'],['일시','직원','한 일','대상','내용','IP 주소','브라우저','확인할 것'].map(function(t){return {v:t,s:1}})];
+    all.forEach(function(x){var w=adtWhat(x),d=new Date(x.at);rows.push([fmtDate(x.at)+' '+fmtTime(x.at)+':'+('0'+d.getSeconds()).slice(-2),adtWho(x),adtAct(x),w[0],w[1],x.ip||'',adtUa(x.ua),ADT_FLAG[x.flag]||''].map(function(v){return {v:v,s:2}}))});
+    await C.downloads.save({filename:'열람접속기록_'+ADT.m+'.xlsx',data:xlsxBlob([{name:adtYm(ADT.m),cols:[20,12,26,34,34,18,18,14],rows:rows}],{title:'열람·접속 기록'})})}
+  catch(e){if(!e||e.code!=='declined')wsToast('기록을 내려받지 못했습니다. 잠시 후 다시 시도해 주세요.')}
+  btn.disabled=false;btn.textContent=t0;adtLoad()}
 
 /* 탭 */
 /* ═══ 워크스페이스: 업무 과제 · 토스와 처리 이력 · 보드 · 체크리스트와 양식 · 확인 요청과 승인 · 파일 · 보관함 · 메신저 과제 카드 · 의뢰인 업무 연결 · 개인 메모 ═══
@@ -9442,7 +9847,7 @@ function setTab(t,keep){if(t==='staff'&&!OWNER){t='inbox';keep=true}if(t==='stat
     if(b.dataset.tab===t&&b.offsetWidth){var tw=b.parentNode,l=b.getBoundingClientRect().left-tw.getBoundingClientRect().left+tw.scrollLeft;if(l<tw.scrollLeft+24)tw.scrollLeft=Math.max(0,l-24);else if(l+b.offsetWidth>tw.scrollLeft+tw.clientWidth-24)tw.scrollLeft=l+b.offsetWidth-tw.clientWidth+24}});
   ['today','stats','cases','ws','cal','chat','drive','exp','inbox','posts','alim','my','staff'].forEach(function(n){$('#tab-'+n).hidden=n!==t});if(!keep)store('centum.tab',t);if(t==='today')setTimeout(tdRender,0);setTimeout(introSync,0);document.body.classList.toggle('is-tab-ws',t==='ws');
   if(t==='chat'){if(chatMobQ())chatMobSet('list');chatBack();if(Object.keys(S.staff).length>ROOM_SUBS)syncRoomSubs()}
-  if(t==='exp')expPoll();if(t==='my')loadMyProf();if(t==='stats'){STX.grow=1;stSoon(1)}if(t==='ws'&&ME&&C&&C.db){renderWs(WS.mode==='note');wsLoadTpls().then(function(){renderWs()});if(WS.mode==='note')wsLoadShared()}
+  if(t==='staff')secTab();if(t==='exp')expPoll();if(t==='my')loadMyProf();if(t==='stats'){STX.grow=1;stSoon(1)}if(t==='ws'&&ME&&C&&C.db){renderWs(WS.mode==='note');wsLoadTpls().then(function(){renderWs()});if(WS.mode==='note')wsLoadShared()}
   renderChans();mmPlace();if(t==='my')mmCfgDraw();tabsSync()}
 $$('.tab[data-tab]').forEach(function(b){b.addEventListener('click',function(){setTab(b.dataset.tab)})});
 /* v227 탭 줄이기: 자주 쓰는 탭만 줄에 두고 나머지(tab--x)는 「더 보기」 안에. 지금 열린 탭은 줄에 그대로 보인다. 「탭 모두 펼쳐 두기」를 고르면 예전처럼 한 줄(centum.tabsall=1) */
@@ -10566,7 +10971,9 @@ function drawCaseHead(){
   if(key){var lk=trackLink(key),li=h('input',{class:'inp',id:'cdLink',readonly:true,value:lk,'aria-label':'의뢰인 개인 링크',style:'font-size:calc(12px + var(--fzs));min-height:34px;padding:4px 8px'});
     bar.appendChild(h('div',{class:'acc__edit',style:'margin:0 0 10px'},li,h('button',{class:'btn btn--sm btn--line',type:'button',text:'개인 링크 복사',onclick:function(e){var b=e.currentTarget,sel=function(){li.focus();li.select();b.textContent='선택했습니다'};
       try{navigator.clipboard.writeText(lk).then(function(){b.textContent='복사했습니다'},sel)}catch(err){sel()}}})));
-    bar.appendChild(h('p',{class:'sub',style:'margin:-4px 0 10px;font-size:calc(12px + var(--fzs))',text:'의뢰인이 이 링크로 들어오면 접수번호 없이 바로 진행 상황이 열립니다. 본인에게만 보내 주세요.'}))}
+    var ak=C&&C.sec?trkAsk(c):null;
+    bar.appendChild(ak===''?h('div',{class:'note note--warn',id:'cdLinkNote',style:'margin:0 0 10px',text:'생년월일도 휴대폰 번호도 적혀 있지 않아 의뢰인이 이 링크를 열 수 없습니다. 「정보 수정」에서 연락처를 적어 주세요.'}):
+      h('p',{class:'sub',id:'cdLinkNote',style:'margin:-4px 0 10px;font-size:calc(12px + var(--fzs))',text:ak===null?'의뢰인이 이 링크로 들어오면 접수번호 없이 바로 진행 상황이 열립니다. 본인에게만 보내 주세요.':'의뢰인이 이 링크를 처음 열 때 '+(ak==='birth'?'생년월일 6자리를':'휴대폰 번호 뒤 4자리를')+' 한 번 확인합니다. 본인에게만 보내 주세요.'}))}
   if(!D.editing){var eb=h('div',{style:'display:flex;flex-wrap:wrap;gap:8px;align-items:center'});
     if(canEditCase(c))eb.appendChild(h('button',{class:'btn btn--sm btn--line',type:'button',id:'cdEditBtn',text:'정보 수정',onclick:editCase}));
     eb.appendChild(h('button',{class:'btn btn--sm btn--line',type:'button',id:'cdLogBtn','aria-expanded':D.logOpen?'true':'false',text:D.logOpen?'수정 기록 닫기':'수정 기록',onclick:function(){D.logOpen=!D.logOpen;if(D.logOpen){D.logReady=false;D.log=[];loadCaseLog()}drawCaseHead()}}));
@@ -10676,7 +11083,9 @@ function telify(el){var n=OFFICE&&OFFICE.tel;if(!el||!n)return;var w=document.cr
   L.forEach(function(t){var f=document.createDocumentFragment();t.nodeValue.split(n).forEach(function(p,i){if(i)f.appendChild(telA(n));if(p)f.appendChild(document.createTextNode(p))});t.parentNode.replaceChild(f,t)})}
 $$('a.tel').forEach(function(a){a.textContent=OFFICE.tel;a.href=telHref(OFFICE.tel)});
 $$('#dock a[href^="tel:"],a.hero__tel,a.ccask__tel,a.ccchat__tel').forEach(function(a){a.href=telHref(OFFICE.tel);var b=a.querySelector('b');if(b)b.textContent=OFFICE.tel;var al=a.getAttribute('aria-label');if(al)a.setAttribute('aria-label',al.replace(/[0-9]{2,4}-[0-9]{3,4}-[0-9]{4}/,OFFICE.tel))});
-/* 개인 링크: 주소 뒤에 의뢰인 조회용 키를 붙인다. 이 링크로 들어오면 이름·접수번호 입력 없이 바로 진행 상황이 열린다. 링크를 아는 사람은 누구나 볼 수 있으므로 본인에게만 보낸다. */
+/* 개인 링크: 주소 뒤에 의뢰인 조회용 키를 붙인다. 이 링크로 들어오면 이름·접수번호는 묻지 않고, 그 기기에서 처음일 때만 생년월일(없으면 휴대폰 뒤 4자리)을 확인한다(v233). 본인에게만 보낸다. */
+/* 서버가 무엇으로 확인하는지(서버 규칙 app.trk_answers와 같은 순서): 'birth' 주민등록번호 앞자리·접수 정보의 생년월일 → 'phone' 연락처 → '' 확인할 것이 없어 열 수 없음 */
+function trkAsk(c){if(piOf(c).rrn.replace(/\D/g,'').length>=6||shOf(c.sheet).birth)return 'birth';return String(c.phone||'').replace(/\D/g,'').length>=8?'phone':''}
 function trackLink(key){return (OFFICE.site||location.origin+location.pathname)+'#t='+key}
 /* 템플릿 변수는 카카오 알림톡 표기(#{변수}) 그대로 쓴다. 연동할 때 같은 문구를 카카오에 등록하면 된다. */
 var VARS=[['의뢰인명',function(c){return c.client||''}],['접수번호',function(c){return c.access&&c.access.code||''}],['업무명',function(c){return c.title||''}],
@@ -10693,7 +11102,7 @@ function noticeState(n){return n.status==='sent'?'발송 완료':'미발송 · �
    연동 전이라 실제 발송은 하지 않고 발송 기록(notices)에 「자동」으로 남긴다. 연동할 때 이 자리에서 발송 API를 부르면 된다. */
 var AUTO_TPL={consult:{id:'tpl-consult',name:'상담 접수 안내',button:'',body:'[센텀 법무사 사무소] 상담 신청 완료\n\n#{의뢰인명} 님, 상담 신청이 완료되었습니다.\n\n빠른 시일 안에 상담 일자를 안내해 드리겠습니다.\n\n문의: #{사무소전화}'},
   appt:{id:'tpl-appt',name:'상담 일정 안내',button:'',body:'[센텀 법무사 사무소] 상담 일정 안내\n\n#{의뢰인명} 님, 상담 일정을 안내드립니다.\n\n■ 일시: #{상담일시}\n■ 방식: #{상담방식}\n\n#{안내문구}\n\n일정 변경이 필요하시면 사무소(#{사무소전화})로 연락해 주세요.'},
-  intake:{id:'tpl-intake',name:'접수 안내',button:'진행 상황 조회',body:'[센텀 법무사 사무소] 접수 안내\n\n#{의뢰인명} 님, 사건이 접수되었습니다.\n\n■ 접수번호: #{접수번호}\n■ 업무: #{업무명}\n■ 현재 단계: #{진행단계}\n■ 담당자: #{담당자}\n\n아래 개인 링크를 누르시면 접수번호 입력 없이 바로 진행 상황을 확인하고, 서류와 메시지를 담당자와 주고받으실 수 있습니다.\n#{진행링크}\n\n이 링크는 본인만 사용해 주세요. 홈페이지의 「진행 조회」에서 이름과 접수번호로도 확인하실 수 있습니다.\n\n문의: #{사무소전화}'}};
+  intake:{id:'tpl-intake',name:'접수 안내',button:'진행 상황 조회',body:'[센텀 법무사 사무소] 접수 안내\n\n#{의뢰인명} 님, 사건이 접수되었습니다.\n\n■ 접수번호: #{접수번호}\n■ 업무: #{업무명}\n■ 현재 단계: #{진행단계}\n■ 담당자: #{담당자}\n\n아래 개인 링크를 누르시면 진행 상황을 확인하고, 서류와 메시지를 담당자와 주고받으실 수 있습니다. 처음 여실 때 한 번만 생년월일(또는 휴대폰 번호 뒤 4자리)을 여쭤봅니다.\n#{진행링크}\n\n이 링크는 본인만 사용해 주세요. 홈페이지의 「진행 조회」에서 이름·접수번호·생년월일로도 확인하실 수 있습니다.\n\n문의: #{사무소전화}'}};
 function autoTpl(kind){var d=AUTO_TPL[kind],t=S.tpls.filter(function(x){return x.id===d.id})[0]||S.tpls.filter(function(x){return x.name===d.name})[0];return t&&typeof t.body==='string'&&t.body?t:d}
 function mobileOk(v){return /^01[016789]\d{7,8}$/.test(String(v||'').replace(/[-\s]/g,''))}
 async function autoNotice(db,t,c,to,x){if(!mobileOk(to))return 'nophone';var r=fillTpl(t.body||'',c);
@@ -13681,7 +14090,7 @@ function dsHtml(c,opt){var d=dsData(c,opt),E=f2Esc,W=d.W,o=d.o,p=d.p,f=d.fee,no=
   h+='<div class="ft"><div class="of"><b>'+E(o.name)+'</b>'+E(o.addr)+(o.addr?'<br>':'')+[o.tel?'전화 '+E(o.tel):'',o.biz?'사업자등록번호 '+E(o.biz):''].filter(Boolean).join(' · ')+'</div>'+
     '<div class="sg">'+(o.ceo?'대표 법무사 '+E(o.ceo)+' ':'')+SIGN+SEAL+'</div></div><p class="pg">'+E(d8(d.td))+' 기준 사무소 기록을 정리한 것입니다. 개인정보가 담겨 있으니 보관과 전달에 주의해 주세요.</p></div></body></html>';
   return h}
-function dsLog(c,how,opt){logAct('sheet',['cases/'+c.id],how);return caseLog(c,[{f:'ds',from:null,to:how+' · 주민등록번호 '+({full:'전체 포함',mask:'뒷자리 가림'}[dsRr(c,opt)]||'없음')}])}
+function dsLog(c,how,opt){logAct('sheet',['cases/'+c.id],how+({full:' · 번호 전체',mask:' · 뒷자리 가림'}[dsRr(c,opt)]||''));return caseLog(c,[{f:'ds',from:null,to:how+' · 주민등록번호 '+({full:'전체 포함',mask:'뒷자리 가림'}[dsRr(c,opt)]||'없음')}])}
 function dsPrint(c,opt){D.dsHtml=dsHtml(c,opt);f2Print(D.dsHtml);dsLog(c,'PDF(인쇄 창)',opt)}
 /* Word: 글자·표·그림(직인·서명)만 담은 최소 .docx(압축 없는 zip) — 서식은 Word에서 고칠 수 있다 */
 async function dsDocxBlob(c,opt){var d=dsData(c,opt),o=d.o,p=d.p,f=d.fee,W=d.W,X=function(s){return f2Esc(String(s==null?'':s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,''))},TW=10092,media=[],rels=[];
@@ -15123,7 +15532,7 @@ var K={key:null,caseId:null,msgs:[],files:[],unsubs:[],ready:{},busy:false,stick
 function sess(v){try{if(v===undefined)return sessionStorage.getItem('centum.trk');if(v===null)sessionStorage.removeItem('centum.trk');else sessionStorage.setItem('centum.trk',v)}catch(e){return null}}
 function setMode(){$('#loginForm').hidden=false} /* 온라인 사건 접수는 없앴다: 조회 양식만 둔다 */
 function dropClient(){K.unsubs.forEach(function(u){u()});K.unsubs=[];K.trk=null;K.ckNt={};K.key=null;K.caseId=null;K.msgs=[];K.files=[];K.ready={};K.read={};K.divAt=0}
-function logout(msg){document.documentElement.classList.remove('cc-chatfull');dropClient();sess(null);$('#cCase').hidden=true;$('#cLogin').hidden=false;setMode('lookup');$('#lgCode').value='';var n=$('#lgNote');if(msg)note(n,'bad',msg);else n.hidden=true;window.scrollTo(0,0)}
+function logout(msg){document.documentElement.classList.remove('cc-chatfull');dropClient();whoHide();sess(null);$('#cCase').hidden=true;$('#cLogin').hidden=false;setMode('lookup');$('#lgCode').value='';$('#lgBirth').value='';var n=$('#lgNote');if(msg)note(n,'bad',msg);else n.hidden=true;window.scrollTo(0,0)}
 function renderTrack(t){
   K.caseId=t.caseId||null;K.trk=t;
   var st=Math.max(0,Math.min(3,t.stage|0)),when={};(t.history||[]).forEach(function(x){when[x.s]=x.at});
@@ -15918,12 +16327,48 @@ function seenTrack(){if(!K.key||!K.ready.msgs||$('#client').hidden||$('#cCase').
   markRead(trkId(K.key),at);pubRead('trk:'+K.key,infoRead(K.key),at,K.read.c,'c',true)}
 /* 의뢰인 기기에 남기는 읽음 위치의 이름: 조회용 키 전체를 저장소에 남기지 않도록 앞부분만 쓴다(이것만으로는 조회할 수 없다) */
 function trkId(key){return 'trk:'+String(key).slice(0,12)}
-async function watchTrack(key,fromLogin){
+/* ── 본인 확인(v233) ── 이 기기에서 처음 여는 조회는 생년월일(사무소에 적힌 것이 없으면 휴대폰 뒤 4자리)이 맞아야 열린다. 맞는지는 서버가 보고(C.trk), 맞으면 30일 동안 다시 묻지 않는다. 5번 틀리면 한동안 열 수 없다. */
+var WHO={key:null,by:'birth',t:0},WHO_NO='본인 확인에 필요한 정보가 아직 없어 열 수 없습니다. 사무소('+OFFICE.tel+')로 전화해 주세요.',WHO_RATE='짧은 시간에 여러 번 틀려 잠시 막혔습니다. 10분 뒤에 다시 시도해 주세요.';
+function whoMin(m){m=Math.max(1,Math.ceil(+m||30));var H=Math.floor(m/60),M=m%60;return (H?H+'시간':'')+(H&&M?' ':'')+(M?M+'분':'')}
+function whoLock(m){return '5번 틀려 '+whoMin(m)+' 동안 열 수 없습니다. 급하시면 사무소로 전화해 주세요.'}
+function whoLeft(n){return n>0&&n<4?' '+n+'번 더 틀리면 한동안 열 수 없습니다.':''}
+function whoBirth(v){var d=String(v||'').replace(/\D/g,'');return d.length===8?d.slice(2):d} /* 19850314로 적어도 받는다 */
+function whoHide(){clearTimeout(WHO.t);WHO.key=null;$('#cWho').hidden=true;$('#whoIn').value=''}
+function whoShow(key,by,min){clearTimeout(WHO.t);WHO.key=key;WHO.by=by==='phone'?'phone':'birth';sess(key);var p=WHO.by==='phone',lk=min>0,i=$('#whoIn'),b=$('#whoBtn'),dv=window.matchMedia&&window.matchMedia('(hover:none) and (pointer:coarse)').matches?'휴대폰은':'컴퓨터는';
+  $('#whoLead').textContent='다른 사람이 볼 수 없게, 처음 한 번만 의뢰인의 '+(p?'휴대폰 번호 뒤 4자리를':'생년월일을')+' 확인합니다.';
+  $('#whoLab').textContent=p?'휴대폰 번호 뒤 4자리':'생년월일 6자리 (예: 850314)';i.placeholder=p?'숫자 4자리':'숫자 6자리';i.maxLength=p?4:10;i.value='';i.disabled=lk;b.disabled=lk;
+  if(lk){note($('#whoNote'),'bad',whoLock(min));WHO.t=setTimeout(function(){if(WHO.key===key)whoShow(key,WHO.by)},Math.min(min,1440)*60000+3000)}
+  else note($('#whoNote'),'','한 번 확인한 '+dv+' 30일 동안 다시 묻지 않습니다.');
+  $('#cLogin').hidden=true;$('#cCase').hidden=true;$('#cWho').hidden=false;window.scrollTo(0,0);if(!lk)try{i.focus({preventScroll:true})}catch(e){}}
+/* 이 서버가 본인 확인을 하는지 한 번 물어, 하면 조회 양식에 생년월일 칸을 둔다 */
+var birthP=null;
+function birthInit(){if(!birthP)birthP=getCtx().then(function(){return C.trk?C.trk.need():null}).then(function(r){var on=!!(r&&r.v);$('#lgBirthF').hidden=!on;return on},function(e){birthP=null;throw e});return birthP}
+/* 열기 전에 서버에 묻는다: true = 열어도 됨. 아니면 알맞은 화면·안내를 띄운다. 조회 양식에서는 무엇이 틀렸는지 알려 주지 않는다(없는 접수번호도 같은 말) */
+async function whoPass(key,from,birth){if(!C.trk)return true;var q=await C.trk.need(key),st=q.state,n=$('#lgNote'),say=function(t){sess(null);note(n,'bad',t);return false};if(st==='open')return true;
+  if(from===true){if(st==='ask'&&q.by==='phone'){whoShow(key,'phone');return false}
+    if(st==='ask'||st==='none'){var r=await C.trk.open(key,birth||'');if(r.ok)return true;st=r.why;q=r}
+    return say(st==='locked'?whoLock(q.min):st==='rate'?WHO_RATE:st==='nocheck'?WHO_NO:'이름, 접수번호, 생년월일을 다시 확인해 주세요.'+whoLeft(q.left))}
+  if(st==='ask'||st==='locked'){whoShow(key,q.by,st==='locked'?q.min||30:0);return false}
+  if(st==='none'){if(from)logout('링크가 올바르지 않거나 더 이상 쓸 수 없습니다. 이름과 접수번호로 조회하거나 사무소에 문의해 주세요.');else sess(null);return false}
+  logout(st==='nocheck'?WHO_NO:WHO_RATE);if(st==='rate')sess(key);return false}
+$('#whoForm').addEventListener('submit',async function(e){e.preventDefault();var n=$('#whoNote'),i=$('#whoIn'),b=$('#whoBtn'),key=WHO.key,p=WHO.by==='phone',v=p?i.value.replace(/\D/g,''):whoBirth(i.value);
+  if(!key||!C||!C.trk||b.disabled)return;
+  if(v.length!==(p?4:6)){note(n,'bad',p?'휴대폰 번호 뒤 4자리를 숫자로 적어 주세요.':'생년월일 6자리를 숫자로 적어 주세요. 예: 850314');i.focus();return}
+  b.disabled=true;note(n,'','확인하는 중입니다…');
+  try{var r=await C.trk.open(key,v);if(WHO.key!==key)return;
+    if(r.ok){await watchTrack(key,'link');b.disabled=false;return}
+    if(r.why==='locked'){whoShow(key,WHO.by,r.min||30);return}
+    if(r.why==='nocheck'){logout(WHO_NO);b.disabled=false;return}
+    note(n,'bad',r.why==='rate'?WHO_RATE:(p?'휴대폰 번호 뒤 4자리가':'생년월일이')+' 맞지 않습니다. 다시 확인해 주세요.'+whoLeft(r.left));i.select()}
+  catch(err){note(n,'bad','지금은 확인할 수 없습니다. 잠시 후 다시 시도해 주세요.')}
+  b.disabled=false});
+$('#whoBack').addEventListener('click',function(){logout()});
+async function watchTrack(key,fromLogin,birth){
   dropClient();var ref=infoRef(key),sn;
-  try{sn=await ref.get()}catch(e){$('#lgBtn').disabled=false;logout('지금은 조회할 수 없습니다. 잠시 후 다시 시도해 주세요.');return false}
+  try{if(!await whoPass(key,fromLogin,birth)){$('#lgBtn').disabled=false;return false}sn=await ref.get()}catch(e){$('#lgBtn').disabled=false;logout('지금은 조회할 수 없습니다. 잠시 후 다시 시도해 주세요.');if(fromLogin!==true)sess(key);return false}
   $('#lgBtn').disabled=false;
   if(!sn.exists){if(fromLogin==='link')logout('링크가 올바르지 않거나 더 이상 쓸 수 없습니다. 이름과 접수번호로 조회하거나 사무소에 문의해 주세요.');else if(fromLogin)logout('이름 또는 접수번호가 맞지 않습니다. 다시 확인해 주세요.');else sess(null);return false}
-  K.key=key;K.divAt=readMap[trkId(key)]||0;K.jump={on:true};sess(key);$('#lgNote').hidden=true;$('#cLogin').hidden=true;$('#cCase').hidden=false;
+  K.key=key;K.divAt=readMap[trkId(key)]||0;K.jump={on:true};whoHide();sess(key);$('#lgNote').hidden=true;$('#cLogin').hidden=true;$('#cCase').hidden=false;
   $('#ccText').value='';$('#ccFileNote').hidden=true;$('#ccChatNote').hidden=true;
   var p0='s';try{p0=sessionStorage.getItem('centum.ccp')||'s'}catch(e){}ccPane(p0,false);renderTrack(sn.data());drawClientFiles();drawClientChat(true);
   var canUp=!!(C&&C.assets);$('#ccPick').hidden=!canUp;$('#ccCamBtn').hidden=!canUp;if(window.ccAttReady)ccAttReady(canUp);ccFull();
@@ -15941,12 +16386,12 @@ function goTry(){var g=goLink;if(!g||!ME)return false;
   if(!S.ready||!S.ready.cases)return false;goLink=null;if((S.cases||[]).some(function(c){return c.id===g.id}))openCase(g.id);else wsToast('삭제된 항목이거나 열 수 없는 항목입니다.');return true}
 /* 개인 링크(#t=키)로 들어온 경우: 키를 주소에서 지우고(기록·화면에 남지 않게) 바로 조회한다 */
 function takeLink(){var m=/^#t=([0-9a-f]{40})$/.exec(location.hash||'');if(!m)return false;linkKey=m[1];try{history.replaceState(null,'',location.pathname+location.search+'#mypage')}catch(e){}return true}
-async function bootClient(){var lk=linkKey;linkKey=null;if(clientBooted&&!lk)return;clientBooted=true;var key=lk||sess();if(!key)return;await getCtx();if(C.db)watchTrack(key,lk?'link':false);else if(lk)logout('지금은 조회할 수 없습니다. 잠시 후 다시 시도해 주세요.')}
+async function bootClient(){var lk=linkKey;linkKey=null;if(clientBooted&&!lk)return;clientBooted=true;$('#lgBirthF').hidden=!(window.__sbx&&window.__sbx.mode==='client');birthInit().catch(function(){});var key=lk||sess();if(!key)return;await getCtx();if(C.db)watchTrack(key,lk?'link':false);else if(lk)logout('지금은 조회할 수 없습니다. 잠시 후 다시 시도해 주세요.')}
 window.addEventListener('hashchange',function(){if(takeLink())show('client');else if(takeGo())show('intra')});
-$('#loginForm').addEventListener('submit',async function(e){e.preventDefault();var n=$('#lgNote'),nm=normName($('#lgName').value),code=normCode($('#lgCode').value);
-  if(!nm||code.length!==8){note(n,'bad','이름과 접수번호 8자리를 입력해 주세요.');return}
+$('#loginForm').addEventListener('submit',async function(e){e.preventDefault();var n=$('#lgNote'),nm=normName($('#lgName').value),code=normCode($('#lgCode').value),bf=!$('#lgBirthF').hidden,bd=whoBirth($('#lgBirth').value);
+  if(!nm||code.length!==8||bf&&bd.length!==6){note(n,'bad',bf?'이름, 접수번호 8자리, 생년월일 6자리를 입력해 주세요.':'이름과 접수번호 8자리를 입력해 주세요.');return}
   $('#lgBtn').disabled=true;note(n,'','확인하는 중입니다…');
-  try{await getCtx();if(!C.db)throw new Error('no-db');await watchTrack(await trackKey(nm,code),true)}
+  try{await getCtx();if(!C.db)throw new Error('no-db');await watchTrack(await trackKey(nm,code),true,bd)}
   catch(err){note(n,'bad','지금은 조회 서비스를 이용할 수 없습니다. 전화('+OFFICE.tel+')로 문의해 주세요.');$('#lgBtn').disabled=false}});
 
 /* v200: 대화 「+」 — 휴대폰은 사진 찍기 / 앨범·파일 고르기, 컴퓨터는 바로 파일 고르기. 컴퓨터에서는 대화 칸에 끌어다 놓아도 됨 */
@@ -15964,7 +16409,7 @@ $('#loginForm').addEventListener('submit',async function(e){e.preventDefault();v
   card.addEventListener('drop',function(e){if(dz.hidden)return;e.preventDefault();dn=0;dz.hidden=true;go([].slice.call(e.dataTransfer.files||[]))});
   window.ccAttReady=function(can){att.hidden=!can}})();
 $('#ccAskChat').addEventListener('click',function(){if(ccMob()){ccPane('c');return}var c=$('#ccChatCard');if(c){window.scrollTo({top:Math.max(0,c.getBoundingClientRect().top+window.scrollY-80),behavior:'smooth'});setTimeout(function(){var t=$('#ccText');if(t)try{t.focus({preventScroll:true})}catch(e){}},400)}});
-$('#ccOut').addEventListener('click',function(){logout()});
+$('#ccOut').addEventListener('click',function(){if(C&&C.trk&&K.key)C.trk.forget(K.key);logout()}); /* 다른 사람이 이어서 쓸 수 있으니 이 기기의 확인도 지운다 */
 bindDrop($('#ccDrop'),$('#ccFile'),$('#ccPick'),function(files){sendFiles(K.key,files,'client',$('#ccFileNote'),K.caseId)});
 $('#ccCamBtn').addEventListener('click',function(){$('#ccCam').click()});$('#ccCam').addEventListener('change',function(){var i=$('#ccCam'),a=[].slice.call(i.files||[]);i.value='';if(a.length)sendFiles(K.key,a,'client',$('#ccFileNote'),K.caseId)});
 bindCompose($('#ccCompose'),$('#ccText'),function(){sendChat(K,'client',$('#ccText'),$('#ccChatNote'))});
