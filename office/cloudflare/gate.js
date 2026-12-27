@@ -17,6 +17,14 @@ function device(req) {
   return { state: 'ok', id: m[1].trim(), until: a.certNotAfter || '' };
 }
 
+/* 크롬 · 엣지 · 웨일은 HTTP/3으로 접속하면 기기 인증서를 내지 못한다(그 기능이 없음. 사파리는 HTTP/2로 와서 됐다). 421로 답하면 브라우저가 스스로 HTTP/2로 다시 접속해 인증서를 낸다(2026-12-28 대표 맥북 크롬) */
+const viaH3 = (req) => /^(HTTP\/3|h3)/i.test(String((req.cf && req.cf.httpProtocol) || '')) && device(req).state === 'none';
+function again(req, u) {
+  const r = u.pathname === '/check' ? checkJson(req) : page('no', '<h1>한 번만 다시 열어 주세요</h1><p class="sub">지금 접속한 방식으로는 이 브라우저가 기기 인증서를 낼 수 없습니다. 인터넷 창을 모두 닫았다가 다시 열면 확인합니다.</p>');
+  const h = new Headers(r.headers); h.set('alt-svc', 'clear');
+  return new Response(r.body, { status: r.status === 200 ? 421 : r.status, headers: h });
+}
+
 const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => '&#' + c.charCodeAt(0) + ';');
 const tail = (id) => String(id || '').replace(/[^0-9a-z]/gi, '').slice(-6);
 const when = (d) => { const t = d ? new Date(d) : new Date(); return isNaN(t) ? '' : new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', dateStyle: 'long', ...(d ? {} : { timeStyle: 'short' }) }).format(t); };
@@ -63,6 +71,7 @@ export default {
     const u = new URL(req.url), gate = u.hostname === GATE;
     if (u.protocol === 'http:' && (gate || u.hostname === SITE)) { u.protocol = 'https:'; return Response.redirect(u.href, 301); }
     if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('', { status: 405, headers: { allow: 'GET, HEAD' } });
+    if (gate && viaH3(req)) return again(req, u);
     if (gate) return u.pathname === '/' ? gatePage(req) : u.pathname === '/check' ? checkJson(req) : Response.redirect(`https://${GATE}/`, 302);
     if (u.pathname === '/_device') return page('', '<h1>확인하는 중입니다</h1><p class="sub">인증서를 고르는 창이 뜨면 하나를 골라 「확인」을 눌러 주세요.</p>', TRY);
     return env.ASSETS.fetch(req);
