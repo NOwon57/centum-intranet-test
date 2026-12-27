@@ -43,7 +43,7 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
 .sbx-home{color:#6b625a;font-weight:500;text-decoration:none;margin-top:8px}
 .sbx-home[hidden]{display:none}
 </style></head><body><script>window.__SBX={"url": "https://tgnzmwvfvackjldwngxn.supabase.co", "key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRnbnptd3ZmdmFja2psZHduZ3huIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NzY1NDEsImV4cCI6MjEwODI1MjU0MX0.YgpXVAHXFibMACKUxGV6UegoZMvTFwSFma_xkdjYHQU", "base": "/centum-intranet-test/", "trkFn": "swift-endpoint", "lib": ["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js", "https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"]};</script><script>/* ═══ 센텀 인트라넷 · Supabase 시험 서버 연결 부품 ═══
-   인트라넷 화면은 Claude 아티팩트 저장소(window.claude.use('db'|'user'|'assets'|'downloads'))를 부르도록 만들어져 있다.
+   인트라넷 화면은 Claude 아티팩트 저장소(window.claude.use('db'|'user'|'assets'|'downloads'|'secret'))를 부르도록 만들어져 있다.
    이 파일은 같은 모양의 함수를 Supabase(서울)로 이어 준다. 화면 코드는 그대로 둔다.
    · db: public.docs 표(경로 = 문서 주소) + 실시간 반영. 읽기·쓰기 권한은 서버 보안 규칙(RLS)이 판단한다.
    · user: 아이디+비밀번호 로그인(Supabase Auth). 처음 가입한 계정이 대표 개발자.
@@ -130,7 +130,21 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
     else { var c = cache[parentOf(path)]; if (c && c.m.has(idOf(path)) && !(tomb[path] > t0)) { c.m.delete(idOf(path)); mark(path); } }
     return snapDoc(path);
   }
-  function resyncAll() { Object.keys(cache).forEach(function (p) { if (cache[p].full || colL[p]) { cache[p].full = false; loadCol(p).catch(function () {}); } }); Object.keys(docL).forEach(function (p) { if (docL[p].size) fetchDoc(p).catch(function () {}); }); }
+  /* 다시 받기. 받고 있던 것이 있으면(그 결과는 바뀌기 전 것일 수 있다) 끝난 뒤 한 번 더 */
+  function reload(p) { var c = col(p), go = function () { c.full = false; loadCol(p).catch(function () {}); }; if (c.loading) c.loading.then(go, go); else go(); }
+  function resync(hit) {
+    Object.keys(cache).forEach(function (p) { if (hit(p) && (cache[p].full || colL[p])) reload(p); });
+    Object.keys(docL).forEach(function (p) { if (hit(p) && docL[p].size) fetchDoc(p).catch(function () {}); });
+  }
+  function resyncAll() { resync(function () { return true; }); }
+  var reT = 0;
+  function resyncSoon() { clearTimeout(reT); reT = setTimeout(resyncAll, 300); }
+  /* v229 서버의 「다시 받기」 쪽지(sync/<나> = {c:{자리: 때}}): 내가 볼 수 있는 자료가 달라졌다는 뜻. 볼 수 없게 된 문서는 실시간 알림이 오지 않으므로 그 자리를 다시 받아 맞춘다 */
+  var PK = {};
+  function poked(d) {
+    var c = d && d.c || {}, was = PK, ks = Object.keys(c).filter(function (k) { return c[k] > (was[k] || 0); }); PK = Object.assign({}, was, c);
+    if (ks.length) resync(function (p) { return ks.some(function (k) { return p === k || p.indexOf(k + '/') === 0; }); });
+  }
 
   function test(d, w) {
     var x = d[w[0]], v = w[2];
@@ -207,11 +221,14 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
       }
       if (!n.path) return;
       if (n.data === undefined || n.data === null) { fetchDoc(n.path).catch(function () {}); return; }
+      var mine = n.path === 'staff/' + UID, was = mine || n.path === 'orgcfg/perm' ? snapDoc(n.path).data() || {} : null;
       take(n); delete tomb[n.path];
-      if (t === 'INSERT' && n.path === 'staff/' + UID) resyncAll(); /* 승인되는 순간 볼 수 있는 자료가 늘어남 */
+      if (n.path === 'sync/' + UID) poked(n.data);
+      else if (t === 'INSERT' && mine) resyncAll(); /* 승인되는 순간 볼 수 있는 자료가 늘어남 */
+      else if (was && !OWNER && (mine ? was.role !== n.data.role : JSON.stringify(was.r) !== JSON.stringify(n.data.r))) resyncSoon(); /* 내 계급이나 권한표가 바뀜: 볼 수 있는 자료가 달라짐(v229) */
     });
     ch.subscribe(function (st) {
-      if (st === 'SUBSCRIBED') { if (liveOnce && !live) resyncAll(); live = true; liveOnce = true; }
+      if (st === 'SUBSCRIBED') { if (liveOnce && !live) resyncAll(); else if (!liveOnce) fetchDoc('sync/' + UID).then(function (x) { poked(x.data()); }, function () {}); live = true; liveOnce = true; }
       else if (st === 'CHANNEL_ERROR' || st === 'TIMED_OUT' || st === 'CLOSED') { live = false; }
     });
     var hid = 0;
@@ -250,6 +267,11 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
     },
     delete: async function (id) { await READY; var r = await sb.storage.from('blobs').remove([String(id)]); if (r.error) throw err(r.error); swPost({ type: 'forget', id: String(id) }); return { deleted: true }; },
     list: async function () { return { assets: [], usage: {} }; }
+  };
+  /* ── 주민등록번호 전체 보기 · 열람 기록(secret, v229) ── 번호는 서버가 암호화해 두고 가린 것만 준다. 전체는 볼 수 있는 사람이 부를 때만, 부를 때마다 기록된다 */
+  var secret = {
+    rrn: async function (ids, why) { await READY; var r = await sb.rpc('rrn_get', { p_ids: ids, p_why: why || '' }); if (r.error) throw err(r.error); return r.data || {}; },
+    log: function (act, paths, note) { READY.then(function () { return sb.rpc('log_act', { p_act: act, p_paths: paths, p_note: note || '' }); }).then(function () {}, function () {}); }
   };
   var downloads = {
     save: async function (o) {
@@ -383,7 +405,7 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
       if (n === 'sample') return null; /* AI는 시험 서버에서 꺼 둠 */
       await READY;
       if (PUBLIC) return null; /* 로그인 전 홈페이지: 사무소 자료는 읽지 않는다(상담 신청 등은 전화 안내로) */
-      return (CLIENT ? { db: cdb, user: cuser, assets: cassets, downloads: downloads } : { db: db, user: user, assets: assets, downloads: downloads })[n] || null;
+      return (CLIENT ? { db: cdb, user: cuser, assets: cassets, downloads: downloads } : { db: db, user: user, assets: assets, downloads: downloads, secret: secret })[n] || null;
     }
   };
 
@@ -651,9 +673,10 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
     }
     setAct(); idleWatch();
     sb.auth.onAuthStateChange(function (ev, ss) { TOKEN = ss ? ss.access_token : null; swPost({ type: 'token', token: TOKEN }); if (ss && sb.realtime && sb.realtime.setAuth) sb.realtime.setAuth(ss.access_token); if (ev === 'SIGNED_OUT' && !ending) { ending = true; location.reload(); } });
-    var pr = await sb.from('profiles').select('id,name,login').eq('id', UID).maybeSingle();
+    var first = await Promise.all([sb.from('profiles').select('id,name,login').eq('id', UID).maybeSingle(), sb.from('app_owner').select('user_id').eq('user_id', UID).maybeSingle(), sb.from('docs').select('data').eq('path', 'sync/' + UID).maybeSingle()]), pr = first[0], ow = first[1];
+    PK = first[2].data && first[2].data.data && first[2].data.data.c || {};
     PROF = pr.data || { id: UID, name: (s.user.user_metadata && s.user.user_metadata.name) || '직원', login: (s.user.user_metadata && s.user.user_metadata.login) || '' };
-    var ow = await sb.from('app_owner').select('user_id').eq('user_id', UID).maybeSingle(); OWNER = !!ow.data;
+    OWNER = !!ow.data;
     await swReady(); swPost({ type: 'token', token: TOKEN });
     if (sb.realtime && sb.realtime.setAuth) sb.realtime.setAuth(TOKEN);
     startLive();
@@ -4526,6 +4549,7 @@ body.is-tab-ws .mm__peek::after{right:auto;left:30px}}
 .s4-rrn{display:flex;align-items:center;gap:8px}
 .s4-rrn .inp{flex:1;min-width:0;font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .s4-rrn .s4-link{white-space:nowrap}
+.s4-rrn .inp:disabled{background:#f7f3ef;color:inherit;opacity:1;-webkit-text-fill-color:currentColor}
 .s4-two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:6px}
 .s4-pi .note{margin-top:10px}
 .s4-kv--fee{margin-top:12px}
@@ -6673,8 +6697,8 @@ if(document.documentElement.classList.contains('anim')){
 /* ── 플랫폼 기능 (데이터 저장, 사용자, 파일) ── */
 function cap(n){try{return (window.claude&&window.claude.use)?window.claude.use(n).catch(function(){return null}):Promise.resolve(null)}catch(e){return Promise.resolve(null)}}
 var ctxP=null;
-function getCtx(){if(!ctxP)ctxP=Promise.all([cap('db'),cap('user'),cap('assets'),cap('downloads')]).then(async function(r){
-  var c={db:r[0],user:r[1],assets:r[2],downloads:r[3],sample:null,me:null,canWrite:null};
+function getCtx(){if(!ctxP)ctxP=Promise.all([cap('db'),cap('user'),cap('assets'),cap('downloads'),cap('secret')]).then(async function(r){
+  var c={db:r[0],user:r[1],assets:r[2],downloads:r[3],secret:r[4],sample:null,me:null,canWrite:null};
   cap('sample').then(function(sm){c.sample=sm||null;if(sm)clAiReady()});
   if(c.user){c.me=await c.user.me();c.canWrite=await c.user.can('data.write')}
   C=c;return c});return ctxP}
@@ -6918,10 +6942,11 @@ staffForm.addEventListener('submit',async function(e){e.preventDefault();if(!DEV
   catch(err){note(n,'bad','저장하지 못했습니다. 직원 등록과 수정은 대표만 할 수 있습니다.')}});
 /* 계급별 권한. 대표 개발자·대표 법무사는 항상 전부. 법무사·직원 칸만 대표가 켜고 끈다.
    now: 지금 적용, later: 그 기능을 만들 때 적용. lock: 그 계급에서는 켤 수 없음.
-   시안 저장소는 계급을 모르므로 화면에서만 막는다(서버 이전 뒤 서버가 강제). */
+   같은 표를 서버 규칙(20261226_security_2.sql의 app.me_of)도 읽어 계정마다 막는다 — 기본값을 바꾸면 서버 규칙도 함께 바꾼다(v229). */
 var PERM=[
   {k:'caseView',t:'의뢰인 업무 열람',d:{lawyer:true,staff:true},now:1},
   {k:'caseEdit',t:'의뢰인 업무 수정 (등록·정보·단계·서류·메모)',d:{lawyer:true,staff:true},now:1},
+  {k:'idView',t:'주민등록번호 전체 · 신분증 사진 보기 (담당 업무는 언제나)',d:{lawyer:true,staff:false},now:1},
   {k:'setEdit',t:'담당자 세트 만들기·고치기',d:{lawyer:true,staff:false},later:'2-3'},
   {k:'feeAdmin',t:'수임료 관리 (할부 관리 탭 · 약정 금액 변경 · 할부 조정 요청(대표 승인) · 입금 삭제·환불 · 발행 삭제)',d:{lawyer:false,staff:false},now:1},
   {k:'tplAdmin',t:'금액표·체크리스트·단계 문구 양식, 법원 연결표 설정',d:{lawyer:false,staff:false},lock:{staff:1},now:1},
@@ -6957,7 +6982,7 @@ function relNames(c){var skip={};caseOwners(c).forEach(function(u){skip[u]=1});f
 function canViewCase(c){return OWNER||permOk('caseView')||caseRelated(c)}
 function applyPerm(){S.cases=(S.casesAll||[]).filter(canViewCase);renderCases();renderCal();if(typeof renderWs==='function')renderWs();if(D.id){if(!curCase())closeCase(true);else drawCaseHead()}if(OWNER)renderPerm();bkListen();if(BK.on)renderBank();insBadge();if(INS.on)renderInst();stPerm()}
 function renderPerm(){var box=$('#permBox');if(!box||!OWNER)return;box.textContent='';
-  box.appendChild(h('p',{class:'sub',style:'margin:0 0 12px',text:'법무사·직원이 할 수 있는 일을 계급 단위로 정합니다. 대표 개발자·대표 법무사는 언제나 모두 할 수 있습니다. 그 업무에 관련된 사람(기본 정보 담당자, 진행 단계 담당자, 그 업무에 연결된 업무 과제를 만들거나 맡거나 넘겨받은 사람·승인자·그룹 구성원)은 계급과 상관없이 언제든(종결 뒤에도) 그 업무를 보고 고칠 수 있습니다. 시안에서는 화면에서만 막고, 서버로 옮기면 서버가 계정마다 막습니다.'}));
+  box.appendChild(h('p',{class:'sub',style:'margin:0 0 12px',text:'법무사·직원이 할 수 있는 일을 계급 단위로 정합니다. 대표 개발자·대표 법무사는 언제나 모두 할 수 있습니다. 그 업무에 관련된 사람(기본 정보 담당자, 진행 단계 담당자, 그 업무에 연결된 업무 과제를 만들거나 맡거나 넘겨받은 사람·승인자·그룹 구성원)은 계급과 상관없이 언제든(종결 뒤에도) 그 업무를 보고 고칠 수 있습니다. 화면뿐 아니라 서버도 계정마다 이 표대로 막습니다.'}));
   var tb=h('table',{class:'perm__t'}),hd=h('tr',null,h('th',{text:'기능'}),h('th',{class:'perm__c',text:'대표'}),h('th',{class:'perm__c',text:'법무사 전부'}),h('th',{class:'perm__c',text:'직원 전부'}));tb.appendChild(h('thead',null,hd));var body=h('tbody');
   PERM.forEach(function(p){var tr=h('tr',{'data-k':p.k},h('td',null,h('b',{text:p.t}),p.later?h('span',{class:'perm__later',text:' · '+p.later+' 단계에서 적용'}):null),h('td',{class:'perm__c','data-l':'대표',text:'항상'}));
     ['lawyer','staff'].forEach(function(r){var lock=p.lock&&p.lock[r],cb=h('input',{type:'checkbox','data-r':r,'aria-label':RANK[r]+' 전부: '+p.t,disabled:!!lock});cb.checked=!lock&&permFor(p.k,r);
@@ -6972,9 +6997,9 @@ async function savePerm(k,r,v,cb){if(!OWNER||!C||!C.db)return;var cur=JSON.parse
   catch(e){cb.checked=from;note($('#permNote'),'bad','저장하지 못했습니다. 권한표는 대표만 바꿀 수 있습니다.')}cb.disabled=false}
 function renderStaff(){officeDraw();
   if(!OWNER)return;renderPerm();
-  /* 시안 저장소 규칙상 직원 명단·인사 장부는 페이지 소유자(대표 개발자)만 쓸 수 있다. 대표 법무사는 명단을 보고 권한표를 정한다. */
+  /* 서버 규칙상 직원 명단·인사 장부는 대표 개발자만 쓸 수 있다. 대표 법무사는 명단을 보고 권한표를 정한다. */
   $('#staffToggle').hidden=!DEV;var sn=$('#staffDevNote');if(!sn){sn=h('div',{class:'note',id:'staffDevNote'});$('#reqList').before(sn)}sn.hidden=DEV;
-  sn.textContent=DEV?'':'직원 등록·승인, 계급 변경, 인사 정보는 시안에서는 대표 개발자 계정에서만 저장됩니다(저장소 규칙). 서버로 옮기면 대표 법무사도 직접 할 수 있습니다. 아래 「계급별 권한」은 지금 바로 바꿀 수 있습니다.';
+  sn.textContent=DEV?'':'직원 등록·승인, 계급 변경, 인사 정보는 지금은 대표 개발자 계정에서만 저장됩니다. 아래 「계급별 권한」은 지금 바로 바꿀 수 있습니다.';
   var pend=(S.reqs||[]).filter(function(r){return r.status==='pending'&&!S.staff[r.id]}).sort(function(a,b){return (a.at||0)-(b.at||0)});
   if(!DEV)pend=[];var ns=$('#nStaff');ns.textContent=pend.length;ns.classList.toggle('hot',pend.length>0);
   var rl=$('#reqList');rl.textContent='';
@@ -7004,7 +7029,7 @@ function renderStaff(){officeDraw();
                  check:{id:{text,done,by,at,o,step,del}},files:{id:{name,asset,size,type,by,at,keep,pub,del}},log:{id:{at,by,kind,to,from,note}}}
    체크 항목·파일·이력은 항목별로 저장해 두 사람이 동시에 고쳐도 서로 덮어쓰지 않는다. 지운 것은 del 표시만 한다.
    지운 업무는 보관함(archived)으로 가고 만든 사람이 다시 꺼내거나 완전히 지운다.
-   끌어서 바꾼 순서는 개인별(staffreq/<나>/ws/order), 개인 메모는 staffreq/<나>/notes/<id>. 권한(승인자만 완료 등)은 화면에서만 막는다. */
+   끌어서 바꾼 순서는 개인별(staffreq/<나>/ws/order), 개인 메모는 staffreq/<나>/notes/<id>. 권한(승인자만 완료 등)은 화면과 서버 규칙(app.w_task)이 함께 막는다. */
 var WS={tasks:[],tpls:[],ord:{},mode:'task',group:'mine',sel:null,q:'',sort:'manual',mob:false,drag:false,stale:false,ready:false,tipOff:{},notes:[],shared:[],folders:[],sfolders:[],nf:{k:'all'},nexp:{},nbasis:'up',npg:{},npick:{},nqf:{scope:'body',period:'all',link:false,by:'',all:false},ndrag:null,noteSel:null,noteTab:'mine',noteReady:false,chatTasks:false,view:'board',seen:{},base:0,allF:'open',allU:null,ceAll:null,tabs:[],cur:{k:'home'},scr:{},home:'board',lf:{kind:'',st:'',due:''},ls:'due',lsd:1,lim:50,pick:{},bl:{},bk:'',slim:40,draft:{},memoTab:{},memoLog:{},memoDraft:{},open:[],closed:[],extra:{},need:{},oldYm:{},rdy:{},shReady:false};
 WS.hold=null;WS.af=null;WS.autoQ={};WS.autoT=0; /* hold: 창이 떠 있는 동안 카드를 둘 칸, af: 보관함 달력 기간, autoQ: 자동 보관 중인 업무 */
 var WS_CLOSED=300; /* 끝난(완료·보관) 업무는 최근 것 300건만 실시간으로 듣는다. 더 오래된 것은 달별로 불러온다. */
@@ -7269,7 +7294,7 @@ function wsPost(chan,text,id){var k=chan.charAt(0);if(k==='@')return sendDm(chan
 function wsOpen(id){id=m16Alias(id);var t=wsT(id);if(!t){wsToast('지워진 업무 과제입니다.');return}if(!$('#caseDlg').hidden)closeCase();
   setTab('ws');WS.mode='task';if(t.archived)WS.group='arch';wsTabGo('t',id);$('#ws').scrollIntoView({block:'nearest'})}
 function wsMsgCard(id,full){id=m16Alias(id);var t=wsT(id);WS.chatTasks=true;
-  if(!t){wsNeed(id);return h('div',{class:'tcard tcard--gone',text:WS.ready&&WS.need[id]===4?'열 수 없는 업무 과제입니다.':WS.ready&&WS.need[id]!==1?'지워진 업무 과제입니다.':'업무 과제를 불러오는 중…'})}
+  if(!t){wsNeed(id);return h('div',{class:'tcard tcard--gone',text:WS.ready&&WS.need[id]===4?'열 수 없는 업무 과제입니다.':WS.ready&&WS.need[id]!==1?(OWNER?'지워진 업무 과제입니다.':'지워졌거나 볼 수 없는 업무 과제입니다.'):'업무 과제를 불러오는 중…'})}
   if(!full)return h('button',{class:'tcard tcard--ref',type:'button','data-task':id,onclick:function(){wsOpen(id)}},h('span',{text:'업무 과제 · '}),h('b',{text:t.title}),h('span',{text:' ›'}));
   var d=wsDue(t),cs=wsChecks(t),dn=cs.filter(function(c){return c.done}).length,acts=h('div',{class:'tcard__a'});
   if(!t.archived&&wsMine(t)&&t.status==='new')acts.appendChild(h('button',{class:'tcard__b tcard__b--go',type:'button',text:'받았습니다',onclick:function(){wsStart(t);wsToast('업무를 시작했습니다.')}}));
@@ -7666,7 +7691,7 @@ function wsCsMain(m,id){var c=consultRow(id);if(!c){m.appendChild(h('div',{class
   m.appendChild(wrap);openPend(id,wrap)}
 /* ── 4단계 회의: meetings/<id> = {title,date,time,end,mode:'visit'|'video',place,link,by,host,mem[],agenda{},prep{},todos{},dec{x,by,at},st:'plan'|'done'|'cancel',
    cases[],view:null|[uid],rep:'none'|'week'|'month',prevId,nextId,eventId,edits{},at,up}. 안건·준비·할 일은 id로 묶은 맵이라 여러 사람이 고쳐도 서로 덮어쓰지 않는다.
-   열람 제한(view)은 시안에서는 화면에서만 가린다(서버 이전 뒤 규칙으로). ── */
+   열람 제한(view)은 화면과 서버 규칙(app.see)이 함께 가린다. ── */
 var MT_TPL=[{name:'주간 회의',agenda:['지난주 업무 공유','이번 주 일정·기일','상담·수임 현황','기타'],prep:['지난 회의 할 일 확인','이번 주 기일 목록 준비']},
   {name:'사건 검토',agenda:['사건 개요','채무·재산 쟁점','변제계획·보정 대응','다음 단계'],prep:['상담 기록·자료 확인']},
   {name:'의뢰인 상담 회의',agenda:['의뢰인 상황 확인','예상 변제금 설명','필요 서류 안내','다음 일정'],prep:['채무·재산 자료 확인','예상 변제금 계산']}];
@@ -7727,7 +7752,7 @@ function mtSheet(m,pre){pre=pre||{};var ed=!!m,src=m||{},LN=function(a){return (
     h('label',null,'참여인'),mem,clash,roomL];
   if(!ed)nodes.push(wsLab('양식',tp),wsLab('안건',ag),wsLab('준비 목록',pr));
   nodes.push(h('label',null,'연결할 의뢰인 업무 (선택)'),cs,h('div',{class:'ws-row2'},wsLab('열람 범위',vw),wsLab('반복',rep)),vp,
-    h('div',{style:'font-size:calc(12.5px + var(--fzs));color:var(--muted)',text:'열람 범위를 정하면 그 사람만 회의록·캘린더에서 이 회의를 봅니다(대표는 항상 봄). 시안에서는 화면에서만 가립니다.'}));
+    h('div',{style:'font-size:calc(12.5px + var(--fzs));color:var(--muted)',text:'열람 범위를 정하면 그 사람만 회의록·캘린더에서 이 회의를 봅니다(대표는 항상 봄).'}));
   wsSheet(ed?'회의 정보 고치기':'새 회의',nodes,ed?'저장':'회의 만들기',function(){
     var title=ti.value.trim(),date=di.value,time=si.value,end=ei.value,mode=mo.value,mm=mem.read(),view=null,vmode='';
     if(!title)return '회의 제목을 적어 주세요.';if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return '날짜를 골라 주세요.';if(!/^\d{2}:\d{2}$/.test(time))return '시작 시간을 골라 주세요.';
@@ -8170,7 +8195,7 @@ function wsDetail(m,t){var arc=!!t.archived,kind=wsKind(t),grp=kind==='group',ca
           meta?wsArm(h('button',{class:'ws-btn ws-btn--sm','data-unlink':kc.id,type:'button',text:'연결 풀기'}),'연결 풀기','한 번 더 누르면 풉니다',function(){wsUnlink(t,kc.id)}):null),
         h('div',{class:'ws-card__m'},h('span',{class:'ws-chip',text:kc.type||'개인회생 신청'}),h('span',{class:'ws-chip ws-chip--due',text:'단계 '+stageLabel(kc)}),
           kc.due?h('span',{class:'ws-chip',text:'의뢰인 업무 기한 '+kc.due.slice(5).replace('-','.')}):null,kc.owner?h('span',{class:'ws-chip',text:'담당 '+kc.owner}):null)))});
-    gone.forEach(function(id){cb.appendChild(h('div',{class:'ws-case ws-case--gone'},h('div',{class:'ws-case__t'},h('span',{style:'color:var(--muted);font-size:calc(13px + var(--fzs))',text:'연결했던 의뢰인 업무를 찾을 수 없습니다(삭제되었을 수 있습니다).'}),meta?h('button',{class:'ws-btn ws-btn--sm',type:'button',text:'연결 풀기',onclick:function(){wsUnlink(t,id)}}):null)))});
+    gone.forEach(function(id){cb.appendChild(h('div',{class:'ws-case ws-case--gone'},h('div',{class:'ws-case__t'},h('span',{style:'color:var(--muted);font-size:calc(13px + var(--fzs))',text:'연결했던 의뢰인 업무를 찾을 수 없습니다('+(OWNER?'삭제되었을 수 있습니다':'삭제되었거나 볼 권한이 없습니다')+').'}),meta?h('button',{class:'ws-btn ws-btn--sm',type:'button',text:'연결 풀기',onclick:function(){wsUnlink(t,id)}}):null)))});
     if(!kcs.length&&!gone.length)cb.appendChild(h('div',{class:'ws-empty',style:'padding:2px 0',text:'연결된 의뢰인 업무가 없습니다.'}));
     if(meta)cb.appendChild(wsCaseFind(function(c){wsLink(t,c);wsToast('「'+wsCaseName(c)+'」을(를) 연결했습니다.')},function(){return wsCaseIds(t)}));
     det.appendChild(cb)}
@@ -8369,14 +8394,14 @@ function rtLinkText(t,nl,short){t=String(t==null?'':t);var out='',last=0,m;RT_UR
 var RT_GO=/#go\/([tcu])\/([\w:-]{1,64})$/;
 function rtGoOf(u){var m=RT_GO.exec(String(u||''));return m?{k:m[1],id:m[2]}:null}
 function rtGoUrl(k,id){return String(location.href).split('#')[0]+'#go/'+k+'/'+id}
-/* 칩에 보일 이름: 지금 이름을 다시 찾는다. 지워졌으면 「삭제된 항목」, 볼 권한이 없으면 「열 수 없는 항목」 */
+/* 칩에 보일 이름: 지금 이름을 다시 찾는다. 없으면 대표에게는 「삭제된 항목」, 다른 사람에게는 「열 수 없는 항목」(서버가 볼 수 없는 문서는 주지 않아 지운 것과 가를 수 없다, v229) */
 function rtChipInfo(k,id){
   if(k==='u'){var su=typeof S!=='undefined'&&S.staff&&S.staff[id];return su?{label:'@'+nameOf(id)}:{label:'열 수 없는 항목',gone:true}}
   if(k==='t'){if(typeof WS==='undefined'||!ME)return {label:'열 수 없는 항목',gone:true};var t=wsT(typeof m16Alias==='function'?m16Alias(id):id);if(t)return {label:'#'+(t.title||'(제목 없음)')};
     var st=WS.need[id];if(!st&&WS.ready){WS.chatTasks=true;wsNeed(id);st=WS.need[id]}
-    return st===3?{label:'삭제된 항목',gone:true}:st===4?{label:'열 수 없는 항목',gone:true}:{label:'#불러오는 중…',wait:true}}
+    return st===3||st===4?{label:st===3&&OWNER?'삭제된 항목':'열 수 없는 항목',gone:true}:{label:'#불러오는 중…',wait:true}}
   if(k==='c'){if(!ME)return {label:'열 수 없는 항목',gone:true};var c=null;(S.cases||[]).some(function(x){if(x.id===id){c=x;return true}return false});if(c)return {label:'#'+wsCaseName(c)};
-    return S.ready&&S.ready.cases?{label:'삭제된 항목',gone:true}:{label:'#불러오는 중…',wait:true}}
+    return S.ready&&S.ready.cases?{label:OWNER?'삭제된 항목':'열 수 없는 항목',gone:true}:{label:'#불러오는 중…',wait:true}}
   return {label:'열 수 없는 항목',gone:true}}
 function rtChipHtml(k,id){var inf=rtChipInfo(k,id);return '<span class="rt-chip'+(inf.gone?' rt-chip--x':'')+'" contenteditable="false" data-k="'+k+'" data-id="'+rtEsc(id)+'">'+rtEsc(inf.label)+'</span>'}
 /* 저장해 둔 칩의 이름을 지금 이름으로(업무 이름이 바뀌었거나 지워졌을 때), 인트라넷 주소로 걸린 링크도 칩으로 */
@@ -8441,7 +8466,7 @@ function rtSuggestPick(el,state,i){var it=state.items&&state.items[i==null?state
   var rng=document.createRange();rng.setStart(w.node,w.from);rng.setEnd(w.node,w.to);rng.deleteContents();var chip=rtChipEl(it),sp=document.createTextNode(' ');rng.insertNode(sp);rng.insertNode(chip);
   var s=window.getSelection(),r2=document.createRange();r2.setStart(sp,1);r2.collapse(true);s.removeAllRanges();s.addRange(r2);el.dispatchEvent(new Event('input',{bubbles:true}))}
 document.addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('.rt-chip');if(!c)return;var ed=c.closest('[contenteditable="true"]');if(ed&&!e.ctrlKey&&!e.metaKey)return; /* 편집 중에는 Ctrl+클릭으로 연다 */
-  e.preventDefault();var k=c.dataset.k,id=c.dataset.id,inf=rtChipInfo(k,id);if(inf.gone||inf.wait){if(typeof wsToast==='function')wsToast(inf.wait?'불러오는 중입니다. 잠시 후 다시 눌러 주세요.':inf.label==='삭제된 항목'?'삭제된 항목입니다.':'열 수 없는 항목입니다. 볼 권한이 있는 직원에게 문의해 주세요.');return}
+  e.preventDefault();var k=c.dataset.k,id=c.dataset.id,inf=rtChipInfo(k,id);if(inf.gone||inf.wait){if(typeof wsToast==='function')wsToast(inf.wait?'불러오는 중입니다. 잠시 후 다시 눌러 주세요.':inf.label==='삭제된 항목'?'삭제된 항목입니다.':'열 수 없는 항목입니다. 삭제되었거나 볼 권한이 없습니다.');return}
   if(k==='t'&&typeof wsOpen==='function')wsOpen(id);else if(k==='c'&&typeof openCase==='function')openCase(id);else if(k==='u'&&typeof openChan==='function'){if($('#chat')&&typeof show==='function'){var tb=document.querySelector('[data-tab="chat"]');if(tb)tb.click()}openChan('@'+id)}});
 /* 편집 중인 글의 링크: 그냥 누르면 커서만 옮기고, Ctrl(⌘)+클릭이면 새 탭으로 연다 */
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||!a.closest('[contenteditable="true"]'))return;e.preventDefault();if((e.ctrlKey||e.metaKey)&&/^https?:/i.test(a.href)){if(rtMismatch(a))rtWarn(a);else window.open(a.href,'_blank','noopener')}});
@@ -8540,9 +8565,9 @@ function rtArea(ta,opts){opts=opts||{};if(ta.__rt)return ta.__rt;var wrap=h('div
    지금 보는 형식: 사진·PDF(pdf.js로 쪽마다 그림)·글(txt·csv)·영상·소리. 한글(HWP)·PPT 등 문서는 서버 이전 뒤에 지원한다. */
 var PV={on:false,a:null,list:[],i:0,hover:null,lift:null,hintT:0,from:null,fit:'page'};
 var PV_RE={img:/^(png|jpe?g|gif|webp|bmp|avif)$/i,pdf:/^pdf$/i,txt:/^(txt|csv|tsv|log|md|json)$/i,vid:/^(mp4|webm|mov|m4v|ogv)$/i,aud:/^(mp3|wav|m4a|ogg|oga|aac|flac)$/i};
-function pvIsFile(a){return !!a&&a.tagName==='A'&&/^\/centum-intranet-test\/_blob\/[0-9a-f]{32}$/.test(a.getAttribute('href')||'')&&!a.closest('#pvLayer')} /* 미리보기 창 안의 '새 탭' 링크는 제외 */
+function pvIsFile(a){return !!a&&a.tagName==='A'&&!a.hasAttribute('data-idl')&&/^\/centum-intranet-test\/_blob\/[0-9a-f]{32}$/.test(a.getAttribute('href')||'')&&!a.closest('#pvLayer')} /* 미리보기 창 안의 '새 탭' 링크는 제외 */
 /* 파일 링크에 미리보기 정보를 붙인다(이름·크기·종류·올린 사람·날짜) */
-function pvAttrs(a,f,by,at){if(!a||!f)return a;a.setAttribute('data-pv','1');a.setAttribute('data-name',String(f.name||''));if(+f.size)a.setAttribute('data-size',String(+f.size));if(f.type)a.setAttribute('data-type',String(f.type));if(by)a.setAttribute('data-by',String(by));if(at)a.setAttribute('data-at',String(at));return a}
+function pvAttrs(a,f,by,at){if(!a||!f)return a;a.setAttribute('data-pv','1');if(idLk(f))a.setAttribute('data-idl','1');a.setAttribute('data-name',String(f.name||''));if(+f.size)a.setAttribute('data-size',String(+f.size));if(f.type)a.setAttribute('data-type',String(f.type));if(by)a.setAttribute('data-by',String(by));if(at)a.setAttribute('data-at',String(at));return a}
 function pvInfo(a){var url=a.getAttribute('href'),name=a.getAttribute('data-name')||a.textContent.trim()||'파일',ext=(name.indexOf('.')>=0?name.split('.').pop():'').toLowerCase(),ty=a.getAttribute('data-type')||'';
   var kind=PV_RE.img.test(ext)||/^image\//.test(ty)?'img':PV_RE.pdf.test(ext)||ty==='application/pdf'?'pdf':PV_RE.txt.test(ext)||/^text\//.test(ty)?'txt':PV_RE.vid.test(ext)||/^video\//.test(ty)?'vid':PV_RE.aud.test(ext)||/^audio\//.test(ty)?'aud':'etc';
   return {url:url,asset:url.slice(7),name:name,ext:ext,kind:kind,size:+a.getAttribute('data-size')||0,by:a.getAttribute('data-by')||'',at:+a.getAttribute('data-at')||0,type:ty}}
@@ -10184,7 +10209,7 @@ function pdState(){var c=pendC();if(!c)return;var reg=!!c.caseId;apState(c);$('#
 function closePend(keep){if(PD.id){savePdMemo();PD.sheet.flush();PD.call.flush()}PD.call.stop();var id=PD.id;PD.id=null;
   if(PD.inWs){PD.inWs=false;$('#pendDlg').appendChild($('#pdPanel'));if(!keep&&id&&wsTabFind('c',id)>=0)wsTabClose('c',id,true)} /* 워크스페이스 탭 안에 있던 창은 제자리로 */
   $('#pendDlg').hidden=true;if($('#caseDlg').hidden)document.body.style.overflow=''}
-function openPend(id,host){if(PD.id&&PD.id!==id){PD.sheet.flush();PD.call.flush()}if(PD.inWs&&!host)closePend(true);PD.id=id;var c=pendC();if(!c){PD.id=null;return}
+function openPend(id,host){if(PD.id&&PD.id!==id){PD.sheet.flush();PD.call.flush()}if(PD.inWs&&!host)closePend(true);PD.id=id;var c=pendC();if(!c){PD.id=null;return}logAct('open',['consultations/'+id]);
   if(host){PD.inWs=true;host.appendChild($('#pdPanel'))}csOnOpen(c);
   $('#pdHead').textContent=(c.name||'(이름 없음)')+' 님 상담 신청';
   var dl=$('#pdInfo');dl.textContent='';
@@ -10527,7 +10552,7 @@ function drawCaseHead(){
   var rb=canEditCase(c);if(rb){var rbn=crRoomBtn(c);rbn.classList.add('sp');mv.appendChild(rbn)}else if(CR.pane===c.id)crPaneClose();
   if(key)mv.appendChild(h('button',{class:'btn btn--sm btn--line'+(rb?'':' sp'),type:'button',text:'알림톡 보내기',onclick:function(){cdTab('alim');$('#cdTpl').focus()}}));
   mv.appendChild(h('button',{class:'btn btn--sm btn--line'+(key||rb?'':' sp'),type:'button',id:'cdCopyLink',text:'링크 복사',title:'메신저·메모에 붙여 넣으면 이 업무로 가는 칩이 됩니다',onclick:function(e){rtCopy(rtGoUrl('c',c.id),e.currentTarget)}}));
-  mv.appendChild(h('button',{class:'btn btn--sm btn--line',type:'button',id:'cdDossier','data-ro-ok':'1',text:'정리표 받기',title:'인적사항·수임 계약·수임료·수임 영수증·보정 내역을 A4 한 문서로(PDF 또는 Word). 주민등록번호가 전체로 들어갑니다',onclick:function(){dsSheet(caseRow(c.id)||c)}})); /* v223 */
+  mv.appendChild(h('button',{class:'btn btn--sm btn--line',type:'button',id:'cdDossier','data-ro-ok':'1',text:'정리표 받기',title:'인적사항·수임 계약·수임료·수임 영수증·보정 내역을 A4 한 문서로(PDF 또는 Word). '+(idOk(c)?'주민등록번호가 전체로 들어갑니다':'주민등록번호는 뒷자리를 가립니다'),onclick:function(){dsSheet(caseRow(c.id)||c)}})); /* v223 */
   cdFoldActs(mv);
   var tyS=h('span',{class:'case__type',text:(c.type||'개인회생 신청')+' · 현재 단계: '+stageLabel(c)}),ttl=h('h2',{id:'cdTitle',text:c.title||'(제목 없음)'});hd.classList.toggle('cd4h',six); /* v184 */
   if(six){hd.appendChild(h('div',{class:'cd4-top'},h('div',{class:'cd4-tl'},tyS,ttl,s4HeadSub(c)),mv));hd.appendChild(h('div',{class:'cd4-row'},steps,nav));s4HdSel()}
@@ -10570,21 +10595,25 @@ function cdReadOnly(ro){var dlg0=$('#caseDlg'),dlg=cdPanel()||dlg0;dlg0.classLis
   if(!bn){bn=h('div',{class:'note',id:'cdRoNote',hidden:true});$('#cdFlash').before(bn)}bn.hidden=!ro;bn.textContent=ro?'이 업무는 보기만 할 수 있습니다. 고치려면 대표에게 「의뢰인 업무 수정」 권한을 요청하거나 담당자로 지정받아 주세요.':'';
   $$('.dpn input,.dpn textarea,.dpn select,.dpn button,#cdHead .case__act button,#cdHead .cd4-nav button',dlg).forEach(function(el){if(el.closest('[data-ro-ok]')||/^(cdLogBtn|cdCopyLink)$/.test(el.id)||el.hasAttribute('data-dl'))return;
     if(ro){if(!el.disabled){el.disabled=true;el.setAttribute('data-ro','1')}}else if(el.getAttribute('data-ro')){el.disabled=false;el.removeAttribute('data-ro')}})}
-function openCase(id,tab,host){if(D.inWs&&!host)cdHome();if(CR.pane&&CR.pane!==id)crPaneClose();if(D.id&&D.id!==id){D.sheet.flush();D.call.flush()}if(D.id!==id){D.ciEdit=null;D.back16=false;D.back4=false;D.s4tab=null;D.rqOpen={};D.s4sub2=null;D.s4sub3=null;D.s4sel={};D.s4f=null;D.s4big=null;document.body.classList.remove('s4-bigon');D.stOpen={};D.stTab=null;D.stTabAuto=true;D.f2Re=false;D.f2Tpl=null;if(!D.feeKeep)D.feeTab='plan'}D.feeKeep=false;D.id=id;var c=curCase();if(!c){D.id=null;return}var fresh=(c.clientAt||0)>(c.seenAt||0);
+function openCase(id,tab,host){if(D.inWs&&!host)cdHome();if(CR.pane&&CR.pane!==id)crPaneClose();if(D.id&&D.id!==id){D.sheet.flush();D.call.flush()}if(D.id!==id){D.ciEdit=null;D.back16=false;D.back4=false;D.s4tab=null;D.rqOpen={};D.s4sub2=null;D.s4sub3=null;D.s4sel={};D.s4f=null;D.s4big=null;document.body.classList.remove('s4-bigon');D.stOpen={};D.stTab=null;D.stTabAuto=true;D.f2Re=false;D.f2Tpl=null;if(!D.feeKeep)D.feeTab='plan';D.s4rrn=null}D.feeKeep=false;D.id=id;var c=curCase();if(!c){D.id=null;return}logAct('open',['cases/'+id]);var fresh=(c.clientAt||0)>(c.seenAt||0);
   D.editing=false;D.logOpen=false;D.log=[];D.logReady=false;$('#cdEdit').hidden=true;D.memo=c.memo||'';$('#cdMemo').value=D.memo;$('#cdMemoAt').textContent='';D.feeBusy=false;feeFill(c);
   $('#cdNote').value=c.clientNote||'';$('#cdText').value='';$('#cdFileNote').hidden=true;$('#cdChatNote').hidden=true;$('#cdErr').hidden=true;$('#cdFlash').hidden=true;D.sheet.load(c.sheet);D.call.load(c);D.tab='info';$('#cdNoteSave').textContent='저장';
   $('#cdTo').value=c.phone||'';$('#cdAlimNote').hidden=true;$('#cdCopy').textContent='문구 복사';$('#cdTpl').textContent='';
   if(host){D.inWs=true;host.appendChild(cdPanel())}else{$('#caseDlg').hidden=false;document.body.style.overflow='hidden'}D.key=undefined;
   drawCaseHead();D.sheet.show(tab==='call'?'call':c.intake&&!shHas(c.sheet)?'intake':'basic');drawAlim();cdTab(tab==='call'?'sheet':tab||(fresh?'talk':'info'));if(!fresh)markSeen(c);if(!D.inWs)$('#cdClose').focus()} /* 의뢰인이 새로 보낸 것이 있으면 「대화·서류」부터 연다 */
 function closeCase(skipSeen){var wasWs=!!D.inWs;if(D.inWs)cdHome();if(CR.pane)crPaneClose();if(!skipSeen){saveMemo();D.sheet.flush();D.call.flush()}D.call.stop();var c=curCase();D.unsubs.forEach(function(u){u()});D.unsubs=[];ntOff();D.id=null;D.key=null;$('#caseDlg').hidden=true;document.body.style.overflow='';if(!skipSeen&&D.tab==='talk')markSeen(c);if(!wasWs)cdReEmb()}
+/* 업무 문서에만 있는 사무소 파일 번호(신분증 포함). 업무방 메시지·다른 업무와 함께 쓰는 것(cr · dg · keep)은 뺀다 */
+function caseBxAssets(c){var s={},bx=obj(c&&c.bx);Object.keys(bx).forEach(function(b){var fm=obj(obj(bx[b]).files);Object.keys(fm).forEach(function(i){var f=obj(fm[i]);if(typeof f.asset==='string'&&/^[0-9a-f]{32}$/.test(f.asset)&&!f.cr&&!f.dg&&!f.keep)s[f.asset]=1})});return Object.keys(s)}
 async function removeCase(c){
   closeCase(true);
-  try{await C.db.collection('cases').doc(c.id).delete();clDropAll(c,c.consultId?consultRow(c.consultId):null);
-    if(c.access&&c.access.key){var t=tref(c.access.key);await t.collection('info').doc('main').delete();await t.collection('info').doc('read').delete();
-      var fs=await t.collection('files').limit(200).get();
-      for(var i=0;i<fs.docs.length;i++){var f=fs.docs[i].data();if(C.assets&&f.asset){try{await C.assets.delete(f.asset)}catch(e){}}await t.collection('files').doc(fs.docs[i].id).delete()}
+  try{var key=c.access&&c.access.key,t=key?tref(key):null,fs=t?await t.collection('files').limit(200).get():{docs:[]},as=caseBxAssets(c); /* 서버는 업무를 지울 때 의뢰인 조회 자료도 함께 지우므로 파일 번호를 먼저 모은다(v229) */
+    fs.docs.forEach(function(d){var f=d.data();if(f.asset&&as.indexOf(f.asset)<0)as.push(f.asset)});
+    await C.db.collection('cases').doc(c.id).delete();clDropAll(c,c.consultId?consultRow(c.consultId):null);
+    if(t){await t.collection('info').doc('main').delete();await t.collection('info').doc('read').delete();
+      for(var i=0;i<fs.docs.length;i++)await t.collection('files').doc(fs.docs[i].id).delete();
       var ms=await t.collection('chat').limit(300).get();
-      for(var j=0;j<ms.docs.length;j++)await t.collection('chat').doc(ms.docs[j].id).delete()}}
+      for(var j=0;j<ms.docs.length;j++)await t.collection('chat').doc(ms.docs[j].id).delete()}
+    if(C.assets)for(var a=0;a<as.length;a++){try{await C.assets.delete(as[a])}catch(e){}}}
   catch(e){fail(e)}}
 /* 정보 수정(접수번호·의뢰인 이름·등록일은 제외) */
 function editCase(){var c=curCase();if(!c||!canEditCase(c))return;D.editing=true;$('#cdEditBar').textContent='';
@@ -10824,7 +10853,9 @@ function taskRef(v){return typeof v==='string'&&/^[A-Za-z0-9_-]{1,40}$/.test(v)?
 async function sealMsg(key,kind,cid,kv,obj,at){
   var iv=crypto.getRandomValues(new Uint8Array(12)),m={from:ME,at:at||Date.now()};if(kv)m.kv=kv;
   m.iv=b64(iv);m.ct=b64(await crypto.subtle.encrypt({name:'AES-GCM',iv:iv,additionalData:aadOf(kind,cid,m)},key,new TextEncoder().encode(JSON.stringify(obj))));
-  m.sg=b64(await crypto.subtle.sign(SIGN,KEYS.sign,sigOf(kind,cid,m)));return m}
+  m.sg=b64(await crypto.subtle.sign(SIGN,KEYS.sign,sigOf(kind,cid,m)));
+  var fa=obj&&obj.f&&obj.f.asset;if(typeof fa==='string'&&/^[0-9a-f]{32}$/.test(fa))m.fa=[fa]; /* v229 서버가 이 대화에 있는 사람에게만 파일을 열어 주도록 파일 번호만 밖에 적는다(파일 이름·글은 암호문 안) */
+  return m}
 async function openRaw(key,ver,kind,cid,m){
   if(!(await crypto.subtle.verify(SIGN,ver,ub64(m.sg),sigOf(kind,cid,m))))throw {code:'bad_sig'};
   return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub64(m.iv),additionalData:aadOf(kind,cid,m)},key,ub64(m.ct))))}
@@ -11268,7 +11299,7 @@ function fileChip(f,by,at){ /* 메시지에 적힌 값은 믿지 않는다: 모�
     ok?pvAttrs(h('a',{class:'fname',href:'/centum-intranet-test/_blob/'+f.asset,target:'_blank',rel:'noopener',text:name}),{name:name,size:clean.size,type:typeof f.type==='string'?f.type:''},by,at):h('span',{class:'fname',text:name}),h('span',{class:'frow__meta',text:fmtSize(clean.size)}),
     ok&&C&&C.downloads?h('button',{class:'btn btn--sm btn--line',type:'button',text:'내려받기',onclick:function(e){saveFile(clean,e.currentTarget,$('#msgNote'))}}):null)}
 /* ── 업무방(v158): 의뢰인 업무마다 하나씩 있는 사무소 안 대화방. 그 업무를 고칠 수 있는 사람(canEditCase)만 들어온다.
-   메신저의 채널과 같은 모양으로 저장한다(암호화하지 않음 — 의뢰인 업무 자료와 같은 수준, 서버로 옮기면 서버가 같은 권한으로 막는다).
+   메신저의 채널과 같은 모양으로 저장한다(암호화하지 않음 — 의뢰인 업무 자료와 같은 수준, 서버가 같은 권한으로 막는다).
    caseroom/<업무 id> = 요약 {lastAt,lastFrom,last,read:{직원:시각},post:{직원:시각},join:{직원:{on,at,by,why}},pin:{mid,text,by,at}}
    caseroom/<업무 id>/m/<id> = 메시지 {uid,text,at,file,re,rx,ed,gone,sch,sys,task}
    S.chan = '!'+업무 id. 대화 화면(.chat__main)은 메신저 탭과 업무 창 오른쪽 대화방 칸이 함께 쓴다(열 때 옮겨 붙인다). ── */
@@ -13130,7 +13161,10 @@ async function s4Upload(c,b,fs,kind,nt){if(!fs.length)return;if(!C||!C.assets){n
     try{var r=await C.assets.upload(f,{type:type});fm['f'+now.toString(36)+i]={name:f.name,asset:r.id,size:r.sizeBytes,type:r.contentType,by:ME||null,at:Date.now(),dir:kind==='own'?'own':'in'}}catch(e){bad.push(f.name+' (올리지 못함)')}}
   var nOk=Object.keys(fm).length;if(nOk){var u={bx:{}};u.bx[b.id]={files:fm};if(b.gen&&typeof obj(obj((caseRow(c.id)||c).bx).gen).name!=='string')Object.assign(u.bx.gen,{k:'gen',gen:true,name:S4_GEN,pane:'all',o:9999,st:'none',memo:'',at:now,by:ME||null});s4BLog(u,b.id,'up',(kind==='own'?'사무소 파일 ':'받은 서류 ')+nOk+'개 올림');try{await s4Up(c,u)}catch(e){fail(e)}}
   if(bad.length)note(nt,'bad',(nOk?nOk+'개를 올렸습니다. ':'')+'올리지 못한 파일: '+bad.join(', ')+' — PDF·사진·TXT·CSV, 20MB까지 올릴 수 있습니다.');else note(nt,'ok',nOk+'개를 올렸습니다.')}
-function s4DropFile(c,b,f,nt){if(f.src==='trk'){if(D.key)dropTrackFile(D.key,f,nt);return}var u={bx:{}},fm={};fm[f.id]={del:true,delAt:Date.now(),delBy:ME||null};u.bx[b.id]={files:fm};s4Up(c,u).catch(fail)}
+/* 지운 표시. 신분증 사진(tag 'id')은 파일 번호까지 지우고 파일도 저장소에서 지운다(v229) — 나머지는 예전처럼 표시만 */
+function s4DelMark(f,now){var m={del:true,delAt:now||Date.now(),delBy:ME||null};if(f.tag==='id')m.asset=null;return m}
+function s4DelBlob(f){if(f.tag==='id'&&f.asset&&!f.cr&&!f.dg&&!f.keep&&C&&C.assets)C.assets.delete(f.asset).catch(function(){})}
+function s4DropFile(c,b,f,nt){if(f.src==='trk'){if(D.key)dropTrackFile(D.key,f,nt);return}var u={bx:{}},fm={};fm[f.id]=s4DelMark(f);u.bx[b.id]={files:fm};s4Up(c,u).then(function(){s4DelBlob(f)}).catch(fail)}
 
 /* ── 단계 옮기기 ── */
 async function s4Move(c,to,o){o=o||{};if(!canEditCase(c)){fail({message:'이 업무를 고칠 권한이 없습니다.'});return false}
@@ -13240,8 +13274,8 @@ function s4FList(c,b,ok,list,title,empty,dir){var ul=h('ul',{class:'s4-fl','data
     ul.appendChild(h('li',{class:'s4-fr'+(s4NewHere(f,b)?' is-new':''),'data-fdir':f.dir},s4FIcon(f),
       h('div',{class:'s4-fl__m'},h('span',{class:'s4-fr__l1'},a,s4NewHere(f,b)?h('span',{class:'s4-tag s4-tag--new',text:'새 파일'}):null,tag?h('span',{class:'s4-tag s4-tag--'+tag[0],text:tag[1]}):null),
         h('span',{class:'s4-fr__meta',text:[who,f.at?fmtDate(f.at).slice(5).replace('-','.')+' '+fmtTime(f.at):'',+f.size?fmtSize(+f.size):''].filter(Boolean).join(' · ')})),
-      h('div',{class:'s4-fl__a'},C&&C.downloads?h('button',{class:'btn btn--sm btn--line',type:'button','data-ro-ok':'1',title:'내려받기: '+(f.name||''),text:'내려받기',onclick:function(e){saveFile(f,e.currentTarget,s4Nt(b)).then(function(o2){if(o2&&s4IsNew(f)&&D.key)markGot({viewer:'staff',key:D.key},f)})}}):null,
-        ok?h('button',{class:'btn btn--sm btn--del',type:'button','aria-label':'파일 빼기: '+(f.name||''),title:'이 목록에서 빼기',text:'빼기',onclick:function(){s4DropFile(c,b,f,s4Nt(b))}}):null)))});
+      h('div',{class:'s4-fl__a'},C&&C.downloads&&!idLk(f)?h('button',{class:'btn btn--sm btn--line',type:'button','data-ro-ok':'1',title:'내려받기: '+(f.name||''),text:'내려받기',onclick:function(e){saveFile(f,e.currentTarget,s4Nt(b)).then(function(o2){if(o2&&s4IsNew(f)&&D.key)markGot({viewer:'staff',key:D.key},f)})}}):null,
+        ok&&!idLk(f)?h('button',{class:'btn btn--sm btn--del',type:'button','aria-label':'파일 빼기: '+(f.name||''),title:'이 목록에서 빼기',text:'빼기',onclick:function(){s4DropFile(c,b,f,s4Nt(b))}}):null)))});
   if(list.length>shown.length||all&&list.length>S4_FMAX+1)ul.appendChild(h('li',{class:'s4-fl__more'},h('button',{type:'button','data-ro-ok':'1','data-fmore':fk,'aria-expanded':all?'true':'false',text:all?'접기':(list.length-shown.length)+'개 더 보기',onclick:function(){D.s4fall[fk]=!all;s4Draw(curCase()||c,true)}})));
   if(!list.length)ul.appendChild(h('li',{class:'s4-fl__none',text:empty}));
   return h('div',{class:'s4-fc s4-fc--'+dir},h('div',{class:'s4-fc__h'},h('b',{text:title}),' ',h('span',{class:'s4-fc__n',text:String(list.length)}),nw?h('span',{class:'s4-tag s4-tag--new',text:'새 파일 '+nw}):null,h('span',{class:'s4-sp'}),
@@ -13260,9 +13294,9 @@ function s4FDrop(c,b,ok,col,kind,nt){if(!ok)return col;var fin=h('input',{type:'
 /* ── v188 박스 상세: 왼쪽 = 요청 정보(요청 내용·제출 기한·박스 메모·요청 기록), 오른쪽 = 파일(받은 파일·준 파일·올리기) ── */
 var S4_FT={pdf:['pdf','PDF'],jpg:['img','JPG'],jpeg:['img','JPG'],png:['img','PNG'],gif:['img','GIF'],webp:['img','WEBP'],heic:['img','HEIC'],bmp:['img','BMP'],hwp:['hwp','HWP'],hwpx:['hwp','HWPX'],doc:['doc','DOC'],docx:['doc','DOCX'],txt:['doc','TXT'],xls:['xls','XLS'],xlsx:['xls','XLSX'],csv:['xls','CSV'],zip:['zip','ZIP']};
 function s4FType(f){var e=String(f.name||'').split('.').pop().toLowerCase(),t=S4_FT[e];if(!t&&/^image\//.test(f.type||''))t=['img','IMG'];return t||['etc',(e||'파일').toUpperCase().slice(0,4)]}
-/* 파일 칸 아이콘: 그림이면 작은 미리보기, 아니면 종류별 색 */
+/* 파일 칸 아이콘: 그림이면 작은 미리보기, 아니면 종류별 색. 신분증 사진은 눌러야 보이고 볼 때마다 서버에 기록되므로 작은 미리보기를 띄우지 않는다 */
 function s4FIcon(f){var t=s4FType(f),w=h('span',{class:'s4-fi s4-fi--'+t[0],'aria-hidden':'true'},h('b',{text:t[1]}));
-  if(t[0]==='img'&&typeof f.asset==='string'){var im=h('img',{src:'/centum-intranet-test/_blob/'+f.asset,alt:'',loading:'lazy',decoding:'async'});im.addEventListener('error',function(){im.remove()});w.appendChild(im)}return w}
+  if(t[0]==='img'&&typeof f.asset==='string'&&f.tag!=='id'){var im=h('img',{src:'/centum-intranet-test/_blob/'+f.asset,alt:'',loading:'lazy',decoding:'async'});im.addEventListener('error',function(){im.remove()});w.appendChild(im)}return w}
 function s4BoxDetail(c,b,ok){var fs=s4BFiles(c,b),st=s4State(c,b,fs),late=s4Late(b),r=b.req||null,nt=s4Nt(b),t=s4Tpl(b),el=h('section',{class:'s4-bd s4-bd--'+st+' s4-bd--list','data-bxd':b.id,'aria-label':b.name+' 상세'});
   var inL=fs.filter(function(f){return f.dir==='in'}).sort(function(a,b2){return (s4NewHere(b2,b)?1:0)-(s4NewHere(a,b)?1:0)}),outL=fs.filter(function(f){return f.dir!=='in'}),nw=inL.filter(function(f){return s4NewHere(f,b)}).length,nreq=r&&r.n||0;
   /* 머리: 이름 · 상태 · 한 줄 요약 · 단추 한 줄(⋯) */
@@ -13486,6 +13520,16 @@ function rrnOk(v){var d=String(v||'').replace(/\D/g,'');if(d.length!==13)return 
 function rrnMask(v){return v?v.slice(0,8)+'******':''}
 function rrnBirth(v){var d=String(v||'').replace(/\D/g,'');if(d.length<7)return '';var g=+d.charAt(6),cy=g===1||g===2||g===5||g===6?1900:g===3||g===4||g===7||g===8?2000:1800,s=(cy+ +d.slice(0,2))+'-'+d.slice(2,4)+'-'+d.slice(4,6),x=new Date(s+'T00:00:00');
   return !isNaN(x)&&x.getMonth()+1===+d.slice(2,4)&&x.getDate()===+d.slice(4,6)?s:''}
+/* v229: 서버가 주민등록번호를 암호화해 두고 업무(pi.rrn)에는 가린 번호(900101-1******)만 남긴다. 전체 번호는 볼 수 있는 사람(권한표 idView · 그 업무의 관련자 · 대표)이 부를 때만 받아 오고, 부를 때마다 서버에 기록된다.
+   C.secret이 없는 곳(자동 시험·예전 저장소)에서는 업무에 적힌 번호를 그대로 쓴다. */
+function idOk(c,uid){return !!c&&(permOk('idView',uid)||caseRelated(c,uid))}
+async function rrnGet(ids,why){var out={},need=[];ids.forEach(function(id){var c=caseRow(id),v=piOf(c).rrn;if(!v||!idOk(c))return;if(v.indexOf('*')<0)out[id]=v;else need.push(id)});
+  for(var i=0;i<need.length&&C&&C.secret;i+=200)Object.assign(out,await C.secret.rrn(need.slice(i,i+200),why)||{});return out}
+/* 열람 기록: 카드를 열었음(open) · 정리표(sheet) · 파일 묶음(files). 서버만 적고 화면은 결과를 기다리지 않는다 */
+function logAct(k,paths,how){if(C&&C.secret&&C.secret.log&&paths.length)try{C.secret.log(k,paths,how||'')}catch(e){}}
+/* 신분증 사진(tag 'id')은 담당자와 대표만 연다. 볼 수 없는 사람에게는 있다는 것만 보인다 */
+function idLk(f){return !!f&&f.tag==='id'&&!idOk(curCase())}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-idl]');if(a){e.preventDefault();e.stopPropagation();wsToast('신분증 사진은 담당자와 대표만 볼 수 있습니다.')}},true);
 /* 주소 → 개인회생 관할 법원(v215): 주민등록상 주소가 있는 곳의 회생법원·지방법원 본원. 2026.3부터 회생법원 6곳(서울·수원·부산·대전·대구·광주). alt = 함께 신청할 수 있는 법원 */
 var CRT_SIDO=[['서울','서울'],['부산','부산'],['대구','대구'],['인천','인천'],['광주','광주'],['대전','대전'],['울산','울산'],['세종','세종'],['경기','경기'],['강원','강원'],['충청북','충북'],['충북','충북'],['충청남','충남'],['충남','충남'],['전라북','전북'],['전북','전북'],['전라남','전남'],['전남','전남'],['경상북','경북'],['경북','경북'],['경상남','경남'],['경남','경남'],['제주','제주']];
 function courtOf(addr){var a=String(addr||'').trim().replace(/\s+/g,' '),sd='',i;if(!a)return null;for(i=0;i<CRT_SIDO.length;i++)if(a.indexOf(CRT_SIDO[i][0])===0){sd=CRT_SIDO[i][1];break}
@@ -13519,35 +13563,39 @@ async function s4IdUp(c,fs,nt){if(!fs.length)return;if(!C||!C.assets){wsToast('�
   if(nt)nt.hidden=true;wsToast((n?'신분증 사진 '+n+'장을 올렸습니다.':'')+(bad.length?' 올리지 못한 파일: '+bad.join(', '):''))}
 function s4IdCard(c,ok){var idf=s4IdFiles(c),w=h('div',{class:'s4-idc',id:'s4Idc'}),nt=h('div',{class:'note',role:'status',hidden:true,id:'s4IdNt'}),box=h('div');
   idf.forEach(function(f){var a=s4FA(f);a.textContent='';a.className='s4-idc__t';a.title=f.name||'';a.setAttribute('aria-label','신분증 사진 보기: '+(f.name||'파일'));a.appendChild(s4FIcon(f));
-    w.appendChild(h('div',{class:'s4-idc__i','data-idf':f.id},a,h('span',{class:'sub s4-idc__n',text:fmtDate(f.at||0).slice(5).replace('-','.')+(f.who&&S.staff[f.who]?' · '+nameOf(f.who):'')}),ok?delBtn('삭제',function(){s4DropFile(caseRow(c.id)||c,s4GenBox(c),f,nt)},'한 번 더 누르면 삭제'):null))});
+    w.appendChild(h('div',{class:'s4-idc__i','data-idf':f.id},a,h('span',{class:'sub s4-idc__n',text:fmtDate(f.at||0).slice(5).replace('-','.')+(f.who&&S.staff[f.who]?' · '+nameOf(f.who):'')}),ok&&!idLk(f)?delBtn('삭제',function(){s4DropFile(caseRow(c.id)||c,s4GenBox(c),f,nt)},'한 번 더 누르면 삭제'):null))});
   if(ok){var fin=h('input',{type:'file',accept:'image/*,application/pdf',multiple:true,hidden:true,id:'s4IdIn'}),go=function(a){if(a.length)s4IdUp(caseRow(c.id)||c,a,$('#s4IdNt')||nt)};
     fin.addEventListener('change',function(){var a=[].slice.call(fin.files||[]);fin.value='';go(a)});
     w.appendChild(h('button',{class:'s4-idc__add',type:'button',id:'s4IdAdd',onclick:function(){fin.click()}},h('b',{text:'+ 신분증 사진 올리기'}),h('span',{class:'sub',text:idf.length?'더 올리기 · 여기에 끌어다 놓기':'앞면·뒷면 사진이나 PDF · 여기에 끌어다 놓기'})));w.appendChild(fin);
     ['dragenter','dragover'].forEach(function(ev){w.addEventListener(ev,function(e){if(!s4DragFiles(e))return;e.preventDefault();w.classList.add('is-over')})});w.addEventListener('dragleave',function(e){if(!w.contains(e.relatedTarget))w.classList.remove('is-over')});
     w.addEventListener('drop',function(e){if(!s4DragFiles(e))return;e.preventDefault();w.classList.remove('is-over');go([].slice.call(e.dataTransfer.files||[]))})}
   else if(!idf.length)w.appendChild(h('p',{class:'sub',style:'margin:0',text:'올린 신분증 사진이 없습니다.'}));
-  box.appendChild(h('div',{class:'s4-hd s4-hd--sub'},h('h4',{text:'신분증 사진'}),h('span',{class:'sub',text:(idf.length?idf.length+'장 · ':'')+'사무소 안에서만 보입니다 · 시험 서버에는 실제 신분증을 올리지 마세요'})));box.appendChild(w);box.appendChild(nt);return box}
+  box.appendChild(h('div',{class:'s4-hd s4-hd--sub'},h('h4',{text:'신분증 사진'}),h('span',{class:'sub',text:(idf.length?idf.length+'장 · ':'')+'담당자와 대표만 볼 수 있습니다 · 시험 서버에는 실제 신분증을 올리지 마세요'})));box.appendChild(w);box.appendChild(nt);return box}
 function s4Retain(c,ok,pane){var pi=piOf(c),F=fee2Of(c),W=wonFull,nt=h('div',{class:'note',role:'status',hidden:true,id:'s4RetNt'}),sy=D.s4say;
   if(sy&&sy.id===c.id&&Date.now()-sy.at<6000)note(nt,sy.k,sy.t);
   function say(k,tx){D.s4say={id:c.id,k:k,t:tx,at:Date.now()};note($('#s4RetNt')||nt,k,tx)}
   function ro(v){return h('span',{class:'s4-ro',text:v||'—'})}
   function kv(l,v,s,cls){return h('div',{class:cls||null},h('span',{class:'sub',text:l}),h('b',{text:v}),h('span',{class:'sub',text:s||' '}))}
-  /* 주민등록번호: 평소에는 뒷자리를 가리고, 칸에 들어가면 전체를 고친다 */
-  var ri=h('input',{class:'inp',id:'s4Rrn',inputmode:'numeric',maxlength:'14',autocomplete:'off',placeholder:'000000-0000000','aria-label':'주민등록번호','data-pi':'rrn',disabled:!ok}),eye=h('button',{class:'s4-link',type:'button','data-ro-ok':'1',id:'s4RrnEye',hidden:!pi.rrn}),bd=rrnBirth(pi.rrn);
+  /* 주민등록번호(v229): 평소에는 뒷자리를 가린다. 「전체 보기」를 눌러야 전체를 받아 오고(1분 뒤 저절로 가림), 칸에 새 번호를 적으면 바뀐다 */
+  var ri=h('input',{class:'inp',id:'s4Rrn',inputmode:'numeric',maxlength:'14',autocomplete:'off',placeholder:'000000-0000000','aria-label':'주민등록번호','data-pi':'rrn',disabled:!ok||!!pi.rrn&&!idOk(c)}),eye=h('button',{class:'s4-link',type:'button','data-ro-ok':'1',id:'s4RrnEye',hidden:!pi.rrn||!idOk(c)}),bd=rrnBirth(pi.rrn);
   function cur(){return piOf(caseRow(c.id)||c).rrn}
-  function rdraw(){if(document.activeElement!==ri)ri.value=D.s4rrn===c.id?cur():rrnMask(cur());eye.textContent=D.s4rrn===c.id?'가리기':'전체 보기';eye.setAttribute('aria-pressed',D.s4rrn===c.id?'true':'false')}
-  eye.addEventListener('click',function(){D.s4rrn=D.s4rrn===c.id?null:c.id;rdraw()});
-  ri.addEventListener('focus',function(){ri.value=cur()});
+  function full(){return D.s4rrn&&D.s4rrn.id===c.id?D.s4rrn.v:''}
+  function rdraw(){var v=full();if(document.activeElement!==ri){ri.value=v||rrnMask(cur());ri.placeholder='000000-0000000'}eye.textContent=v?'가리기':'전체 보기';eye.setAttribute('aria-pressed',v?'true':'false')}
+  D.s4rrnDraw=rdraw;
+  eye.addEventListener('click',function(){if(full()){D.s4rrn=null;rdraw();return}eye.disabled=true;
+    rrnGet([c.id],'화면').then(function(r){if(!r[c.id]){say('bad','지금은 전체 번호를 볼 수 없습니다. 잠시 후 다시 눌러 주세요.');return}D.s4rrn={id:c.id,v:r[c.id]};rdraw();clearTimeout(D.s4rrnT);D.s4rrnT=setTimeout(function(){D.s4rrn=null;if(D.s4rrnDraw)D.s4rrnDraw()},60000)}).catch(fail).then(function(){eye.disabled=false})});
+  ri.addEventListener('focus',function(){ri.value=full();if(!ri.value&&cur())ri.placeholder=rrnMask(cur())});
   ri.addEventListener('input',function(){var d=ri.value.replace(/\D/g,'').slice(0,13);ri.value=d.length>6?d.slice(0,6)+'-'+d.slice(6):d});
-  ri.addEventListener('change',function(){var cc=caseRow(c.id)||c,old=piOf(cc).rrn,raw=ri.value.trim(),v=rrnNorm(raw);if(raw&&!v){say('bad','주민등록번호는 숫자 13자리로 적어 주세요. 저장하지 않았습니다.');return}if(v===old)return;
+  ri.addEventListener('change',function(){var cc=caseRow(c.id)||c,old=piOf(cc).rrn,sn=full(),raw=ri.value.trim(),v=rrnNorm(raw);if(!raw&&!sn)return; /* 칸만 비우고 나가면 그대로 둔다 — 지우려면 「전체 보기」를 누른 뒤 지운다 */
+    if(raw&&!v){say('bad','주민등록번호는 숫자 13자리로 적어 주세요. 저장하지 않았습니다.');return}if(v===(sn||old))return;
     var u={pi:{rrn:v}},b2=rrnBirth(v);if(b2&&!shOf(cc.sheet).birth)u.sheet={birth:b2};
-    s4Up(cc,s4Log(v?'주민등록번호 '+(old?'고침':'적음'):'주민등록번호 지움',u)).then(function(){var bad=!!v&&!rrnOk(v);say(bad?'bad':'ok',bad?'저장했습니다. 다만 번호의 검증 숫자가 맞지 않습니다 — 다시 확인해 주세요.':'저장했습니다.')}).catch(fail)});
+    s4Up(cc,s4Log(v?'주민등록번호 '+(old?'고침':'적음'):'주민등록번호 지움',u)).then(function(){D.s4rrn=sn&&v?{id:c.id,v:v}:null;rdraw();var bad=!!v&&!rrnOk(v);say(bad?'bad':'ok',bad?'저장했습니다. 다만 번호의 검증 숫자가 맞지 않습니다 — 다시 확인해 주세요.':'저장했습니다.')}).catch(fail)});
   ri.addEventListener('blur',function(){setTimeout(rdraw,0)});rdraw();
   function tx(key,label,ph,off){var i=h('input',{class:'inp',maxlength:'120',placeholder:ph||null,autocomplete:'off','aria-label':label,'data-pi':key,disabled:!ok||!!off});i.value=off?'':pi[key]||'';
     i.addEventListener('change',function(){var cc=caseRow(c.id)||c,v=i.value.trim(),u={pi:{}};if(v===piOf(cc)[key])return;u.pi[key]=v;s4Up(cc,s4Log(label+' '+(v?'고침':'지움'),u)).then(function(){if(key==='addr'||key==='addr2')s4CourtAuto(s4Merge(caseRow(c.id)||cc,u),say)}).catch(fail)});return i}
   var sm=h('input',{type:'checkbox','data-pi':'same','aria-label':'실거주지가 주민등록상 주소와 같음',disabled:!ok});sm.checked=pi.same;sm.addEventListener('change',function(){s4Up(caseRow(c.id)||c,{pi:{same:sm.checked}}).catch(fail)});
   var who=h('section',{class:'card s4-card s4-pi'},h('div',{class:'s4-hd'},h('h4',{text:'인적사항 · 주소'}),h('span',{class:'s4-sp'}),h('button',{class:'s4-link',type:'button','data-ro-ok':'1',text:'이름·연락처는 「기본 정보」에서 고치기',onclick:function(){cdTab('info')}})),
-    h('div',{class:'s4-fg'},s4F4('이름',ro(c.client)),s4F4('주민등록번호',h('span',{class:'s4-rrn'},ri,eye),bd?'생년월일 '+bd.replace(/-/g,'.')+' · '+(+pi.rrn.charAt(7)%2?'남':'여'):'시험 서버에는 실제 번호를 넣지 마세요'),s4F4('휴대폰',ro(c.phone)),s4F4('이메일',ro(c.email)),
+    h('div',{class:'s4-fg'},s4F4('이름',ro(c.client)),s4F4('주민등록번호',h('span',{class:'s4-rrn',title:pi.rrn&&!idOk(c)?'적힌 번호는 담당자와 대표만 보고 고칠 수 있습니다':null},ri,eye),bd?'생년월일 '+bd.replace(/-/g,'.')+' · '+(+pi.rrn.charAt(7)%2?'남':'여'):'시험 서버에는 실제 번호를 넣지 마세요'),s4F4('휴대폰',ro(c.phone)),s4F4('이메일',ro(c.email)),
       s4F4('주민등록상 주소',tx('addr','주민등록상 주소','예) 부산광역시 연제구 법원로 00, 000동 000호'),null,'s4-f4--full'),
       s4F4('실거주지',tx('addr2','실거주지',pi.same?'주민등록상 주소와 같음':'실제로 사는 곳',pi.same),null,'s4-f4--full'),h('label',{class:'s4-chkl s4-f4--full'},sm,'실거주지가 주민등록상 주소와 같음')),nt);
   /* 수임계약: 계약일만 여기에 적고, 금액·입금은 수임료 탭의 값(fee2)을 그대로 보여 준다 */
@@ -13582,15 +13630,19 @@ function s4Receipt(c,ps){if(!ps.length){wsToast('출력할 입금이 없습니�
 
 /* ══ v223: 의뢰인 업무 정리표 ══
    한 의뢰인의 인적사항 · 수임 계약·수임료 · 수임 영수증(입금 건별) · 보정 내역(+ 고르면 진행 메모)을 A4 한 문서로 정리해 PDF(인쇄 창) 또는 Word(.docx)로 받는다.
-   사용자 결정(2026-12-17): 주민등록번호는 전체 표시 → 받을 때마다 수정 기록에 「정리표 받음: PDF · 주민등록번호 전체 포함」으로 남긴다. 받는 사람은 업무 창을 열 수 있는 직원(canViewCase). */
+   사용자 결정(2026-12-17): 주민등록번호는 전체 표시 → 받을 때마다 수정 기록에 「정리표 받음: PDF · 주민등록번호 전체 포함」으로 남긴다. 받는 사람은 업무 창을 열 수 있는 직원(canViewCase).
+   v229: 전체 번호는 만들기 직전에 rrnGet으로 받아 opt.rrn에 담는다. 볼 수 없는 사람(idOk 아님)이 받는 정리표는 뒷자리를 가린다. */
 function dsBlobUrl(id){return id&&/^[0-9a-f]{32}$/.test(id)?'/centum-intranet-test/_blob/'+id:''} /* 상대 주소(fetch·화면 모두 이 모양을 받는다) */
 function dsRrn(v){var d=String(v||'').replace(/\D/g,'');return d.length===13?d.slice(0,6)+'-'+d.slice(6):String(v||'')}
+function dsRr(c,opt){return !piOf(c).rrn?'':opt&&opt.rrn&&opt.rrn[c.id]?'full':'mask'}
+var DS_RL={full:'주민등록번호 전체 표시',mask:'주민등록번호 뒷자리 가림','':''};
 function dsData(c,opt){opt=opt||{};var o=f2OfficeFor(c),ci=ciOf(c),F=fee2Of(c),pi=piOf(c),sh=obj(c.sheet),td=today(),code=c.access&&c.access.code||'',W=function(n){return (Math.round(n)||0).toLocaleString('ko-KR')+'원'};
   var pays=F.pays.filter(function(q){return !q.refund}).map(function(q){return {no:'R'+String(q.date||td).replace(/-/g,'')+'-'+String(code||c.id||'').slice(0,8)+'-'+String(q.id).slice(-4),date:q.date,amt:q.amt,method:q.method||'',memo:q.memo?String(q.memo).slice(0,60):''}});
   var fx=is16(c)?fxList(c).map(function(r){var dn=fxIsD(r.date),dd=fxDay(r.fix);return {n:(r.n||1)+'차',fix:r.fix||'',m:rtText(r.m||'').trim(),date:dn?r.date:'',st:dn?'제출':dd===null?'진행 중':dd<0?'기한 지남':dd<=3?'기한 임박':'진행 중'}}):[];
   var mm=rtText(obj(pn4(c,'all').memo).h||'').trim();
   return {o:o,W:W,td:td,code:code,title:c.title||'',owner:c.owner||'',court:[ci.court,ci.no].filter(Boolean).join(' '),
-    p:{name:c.client||'',rrn:dsRrn(pi.rrn),birth:fxIsD(sh.birth)?sh.birth:'',job:typeof sh.job==='string'?sh.job:'',phone:c.phone||'',email:c.email||'',addr:pi.addr,addr2:pi.same?(pi.addr?'주민등록상 주소와 같음':''):pi.addr2},
+    rl:DS_RL[dsRr(c,opt)],
+    p:{name:c.client||'',rrn:dsRr(c,opt)==='full'?dsRrn(opt.rrn[c.id]):rrnMask(dsRrn(pi.rrn)),birth:fxIsD(sh.birth)?sh.birth:'',job:typeof sh.job==='string'?sh.job:'',phone:c.phone||'',email:c.email||'',addr:pi.addr,addr2:pi.same?(pi.addr?'주민등록상 주소와 같음':''):pi.addr2},
     fee:{date:fxIsD(obj(c.rt).date)?c.rt.date:'',items:F.items.map(function(x){return {t:x.t,amt:x.amt,vat:f2Vat(x)}}),total:F.total,paid:F.paid,remain:F.remain,account:F.account||o.account||''},
     pays:pays,fx:fx,memo:opt.memo?mm:''}}
 function dsHtml(c,opt){var d=dsData(c,opt),E=f2Esc,W=d.W,o=d.o,p=d.p,f=d.fee,no=0,seal=dsBlobUrl(o.seal),sign=dsBlobUrl(o.sign);
@@ -13614,7 +13666,7 @@ function dsHtml(c,opt){var d=dsData(c,opt),E=f2Esc,W=d.W,o=d.o,p=d.p,f=d.fee,no=
     '<tr><th>의뢰인</th><td>'+E(p.name)+'</td><th>접수번호</th><td>'+E(d.code)+'</td></tr>'+
     '<tr><th>사건</th><td>'+E(d.title)+'</td><th>사건번호</th><td>'+E(d.court)+'</td></tr>'+
     '<tr><th>담당</th><td>'+E([d.owner,o.ceo?'법무사 '+o.ceo:''].filter(Boolean).join(' · '))+'</td><th>작성일</th><td>'+E(d8(d.td))+'</td></tr></tbody></table>';
-  h+=sec('인적사항','주민등록번호 전체 표시','<table class="kv"><tbody><tr><th>성명</th><td>'+E(p.name)+'</td><th>주민등록번호</th><td>'+E(p.rrn)+'</td></tr>'+
+  h+=sec('인적사항',d.rl,'<table class="kv"><tbody><tr><th>성명</th><td>'+E(p.name)+'</td><th>주민등록번호</th><td>'+E(p.rrn)+'</td></tr>'+
     '<tr><th>생년월일</th><td>'+E(d8(p.birth))+'</td><th>직업</th><td>'+E(p.job)+'</td></tr><tr><th>휴대폰</th><td>'+E(p.phone)+'</td><th>이메일</th><td>'+E(p.email)+'</td></tr>'+
     '<tr><th>주민등록상 주소</th><td colspan="3">'+E(p.addr)+'</td></tr><tr><th>실거주지</th><td colspan="3">'+E(p.addr2)+'</td></tr></tbody></table>');
   h+=sec('수임 계약·수임료',f.date?'계약일 '+d8(f.date):'','<table class="t"><thead><tr><th>항목</th><th>금액</th><th>부가세</th><th>합계</th></tr></thead><tbody>'+
@@ -13630,8 +13682,8 @@ function dsHtml(c,opt){var d=dsData(c,opt),E=f2Esc,W=d.W,o=d.o,p=d.p,f=d.fee,no=
   h+='<div class="ft"><div class="of"><b>'+E(o.name)+'</b>'+E(o.addr)+(o.addr?'<br>':'')+[o.tel?'전화 '+E(o.tel):'',o.biz?'사업자등록번호 '+E(o.biz):''].filter(Boolean).join(' · ')+'</div>'+
     '<div class="sg">'+(o.ceo?'대표 법무사 '+E(o.ceo)+' ':'')+SIGN+SEAL+'</div></div><p class="pg">'+E(d8(d.td))+' 기준 사무소 기록을 정리한 것입니다. 개인정보가 담겨 있으니 보관과 전달에 주의해 주세요.</p></div></body></html>';
   return h}
-function dsLog(c,how){return caseLog(c,[{f:'ds',from:null,to:how+' · 주민등록번호 전체 포함'}])}
-function dsPrint(c,opt){D.dsHtml=dsHtml(c,opt);f2Print(D.dsHtml);dsLog(c,'PDF(인쇄 창)')}
+function dsLog(c,how,opt){logAct('sheet',['cases/'+c.id],how);return caseLog(c,[{f:'ds',from:null,to:how+' · 주민등록번호 '+({full:'전체 포함',mask:'뒷자리 가림'}[dsRr(c,opt)]||'없음')}])}
+function dsPrint(c,opt){D.dsHtml=dsHtml(c,opt);f2Print(D.dsHtml);dsLog(c,'PDF(인쇄 창)',opt)}
 /* Word: 글자·표·그림(직인·서명)만 담은 최소 .docx(압축 없는 zip) — 서식은 Word에서 고칠 수 있다 */
 async function dsDocxBlob(c,opt){var d=dsData(c,opt),o=d.o,p=d.p,f=d.fee,W=d.W,X=function(s){return f2Esc(String(s==null?'':s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,''))},TW=10092,media=[],rels=[];
   async function img(id,nm){var u=dsBlobUrl(id);if(!u)return null;try{var r=await fetch(u);if(!r.ok)return null;var ab=await r.arrayBuffer(),b=new Uint8Array(ab),ext=b[0]===0x89&&b[1]===0x50?'png':b[0]===0xFF&&b[1]===0xD8?'jpeg':'';if(!ext)return null;var rid='rId'+(10+media.length);media.push({name:'word/media/'+nm+'.'+ext,data:b});rels.push('<Relationship Id="'+rid+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/'+nm+'.'+ext+'"/>');return rid}catch(e){return null}}
@@ -13651,7 +13703,7 @@ async function dsDocxBlob(c,opt){var d=dsData(c,opt),o=d.o,p=d.p,f=d.fee,W=d.W,X
   var hd=function(k,v){return {t:k,h:true}},no=0,body='';
   body+=P('의뢰인 업무 정리표',{b:true,sz:40,al:'center',af:60});body+=P('',{af:120,bb:12});
   body+=tbl([22,66,22,66],[[hd('의뢰인'),{t:p.name},hd('접수번호'),{t:d.code}],[hd('사건'),{t:d.title},hd('사건번호'),{t:d.court}],[hd('담당'),{t:[d.owner,o.ceo?'법무사 '+o.ceo:''].filter(Boolean).join(' · ')},hd('작성일'),{t:d8(d.td)}]]);
-  body+=H2(++no,'인적사항','주민등록번호 전체 표시');
+  body+=H2(++no,'인적사항',d.rl);
   body+=tbl([26,62,26,62],[[hd('성명'),{t:p.name},hd('주민등록번호'),{t:p.rrn}],[hd('생년월일'),{t:d8(p.birth)},hd('직업'),{t:p.job}],[hd('휴대폰'),{t:p.phone},hd('이메일'),{t:p.email}],[hd('주민등록상 주소'),{t:p.addr,span:3}],[hd('실거주지'),{t:p.addr2,span:3}]]);
   body+=H2(++no,'수임 계약·수임료',f.date?'계약일 '+d8(f.date):'');
   var fr=[[{t:'항목',h:true,al:'center'},{t:'금액',h:true,al:'center'},{t:'부가세',h:true,al:'center'},{t:'합계',h:true,al:'center'}]];
@@ -13729,7 +13781,7 @@ async function dsPdfBlob(c,opt){await dsLib();var L=window.PDFLib,d=dsData(c,opt
   table([th22,q1,th22,q1],[[hd('의뢰인'),{t:p.name},hd('접수번호'),{t:d.code}],[hd('사건'),{t:d.title},hd('사건번호'),{t:d.court}],
     [hd('담당'),{t:[d.owner,o.ceo?'법무사 '+o.ceo:''].filter(Boolean).join(' · ')},hd('작성일'),{t:d8(d.td)}]],{hd:HD2});
   /* 1 인적사항 */
-  h2('인적사항','주민등록번호 전체 표시');
+  h2('인적사항',d.rl);
   table([th26,q2,th26,q2],[[hd('성명'),{t:p.name},hd('주민등록번호'),{t:p.rrn}],[hd('생년월일'),{t:d8(p.birth)},hd('직업'),{t:p.job}],[hd('휴대폰'),{t:p.phone},hd('이메일'),{t:p.email}],
     [hd('주민등록상 주소'),{t:p.addr,span:3}],[hd('실거주지'),{t:p.addr2,span:3}]],{sz:9.8});
   /* 2 수임 계약·수임료 */
@@ -13767,11 +13819,11 @@ async function dsPdfBlob(c,opt){await dsLib();var L=window.PDFLib,d=dsData(c,opt
 function dsSheet(c){if(!c||!canViewCase(c))return;var memo=h('input',{type:'checkbox',id:'dsMemo'}),st=h('p',{class:'sub',id:'dsSt',role:'status',style:'margin:10px 0 0;min-height:1.4em'});
   function go(kind,btn){if(!C||!C.downloads){st.textContent='내려받기는 편집 권한이 있는 계정에서만 할 수 있습니다.';return}var cc=caseRow(c.id)||c,opt={memo:memo.checked},nm=kind==='pdf'?'PDF':'Word';
     btn.disabled=true;st.textContent=nm+' 파일을 만드는 중…';
-    (kind==='pdf'?dsPdfBlob(cc,opt):dsDocxBlob(cc,opt)).then(function(b){return C.downloads.save({filename:dsName(cc,kind==='pdf'?'pdf':'docx',1),data:b}).then(function(){dsLog(cc,nm);st.textContent=nm+' 파일을 받았습니다.'})},function(e){
-      if(kind==='pdf'){st.textContent='PDF 파일을 만들지 못해 인쇄 창을 엽니다. 「PDF로 저장」을 골라 주세요.';dsPrint(cc,opt);return}throw e}).catch(function(e){st.textContent=e&&e.code==='declined'?'':'파일을 받지 못했습니다. 잠시 후 다시 시도해 주세요.'}).then(function(){btn.disabled=false})}
+    rrnGet([cc.id],'정리표 '+nm).then(function(r){opt.rrn=r;return (kind==='pdf'?dsPdfBlob(cc,opt):dsDocxBlob(cc,opt)).then(function(b){return C.downloads.save({filename:dsName(cc,kind==='pdf'?'pdf':'docx',1),data:b}).then(function(){dsLog(cc,nm,opt);st.textContent=nm+' 파일을 받았습니다.'})},function(e){
+      if(kind==='pdf'){st.textContent='PDF 파일을 만들지 못해 인쇄 창을 엽니다. 「PDF로 저장」을 골라 주세요.';dsPrint(cc,opt);return}throw e})}).catch(function(e){st.textContent=e&&e.code==='declined'?'':'파일을 받지 못했습니다. 잠시 후 다시 시도해 주세요.'}).then(function(){btn.disabled=false})}
   var bp=h('button',{class:'ws-btn ws-btn--pri',type:'button',id:'dsGetPdf',text:'PDF로 받기',onclick:function(){go('pdf',bp)}}),bw=h('button',{class:'ws-btn ws-btn--pri',type:'button',id:'dsGetDocx',text:'Word(.docx)로 받기',onclick:function(){go('docx',bw)}});
   wsSheet('의뢰인 업무 정리표',[h('p',{class:'sub',style:'margin:0 0 8px',text:'인적사항 · 수임 계약·수임료 · 수임 영수증(입금 건별) · 보정 내역을 A4 한 문서로 정리합니다. PDF와 Word 둘 다 받을 수 있습니다.'}),
-    h('p',{class:'sub',style:'margin:0 0 10px',id:'dsRrnNt',text:'주민등록번호가 전체로 들어갑니다. 받으면 수정 기록에 「정리표 받음 · 주민등록번호 전체 포함」으로 남습니다.'}),
+    h('p',{class:'sub',style:'margin:0 0 10px',id:'dsRrnNt',text:!piOf(c).rrn?'주민등록번호는 적혀 있지 않습니다. 받으면 수정 기록에 「정리표 받음」으로 남습니다.':idOk(c)?'주민등록번호가 전체로 들어갑니다. 받으면 수정 기록에 「정리표 받음 · 주민등록번호 전체 포함」으로 남습니다.':'주민등록번호는 뒷자리를 가린 채 들어갑니다(전체는 담당자와 대표만). 받으면 수정 기록에 「정리표 받음」으로 남습니다.'}),
     h('div',{class:'ws-chk',style:'margin-bottom:12px'},h('label',{class:'ws-ck'},memo,' 진행 메모도 넣기(사무소 내부용)')),h('div',{class:'ds-btns'},bp,bw),st],'닫기',function(){},'ws-btn')}
 /* v224: 목록에서 고른 업무들의 정리표를 zip 하나로 */
 /* 목록·보관함 고르기(v224·v226): 진행 중 목록은 CF.sel, 보관함은 CF.asel — 서로 섞이지 않게 따로 둔다. 전체 선택은 걸러 놓은 목록 전부(더 보기로 아직 안 보이는 줄 포함) */
@@ -13814,21 +13866,22 @@ function cbAlimSheet(ids){var E=cbEditable(ids);if(!E.ok.length){wsToast('보낼
     cbRun(L,async function(g){await C.db.collection('notices').add({caseId:g.c.id,client:g.c.client||'',code:g.c.access&&g.c.access.code||'',tplId:t.id,tplName:t.name||'',to:g.to,body:g.text,button:t.button||'',status:'unsent',at:Date.now(),uid:C.me&&C.me.id||null,bulk:true})},function(n){return n+'건을 발송 기록에 남겼습니다(연동 전 · 미발송)'})});calc()}
 function caseSelIds(){return Object.keys(caseSelMap()).filter(function(id){var c=caseRow(id);return c&&canViewCase(c)})}
 function dsBulkSheet(ids){ids=ids.filter(function(id){var c=caseRow(id);return c&&canViewCase(c)});if(!ids.length||D.dsBusy)return;
+  var has=ids.filter(function(id){return !!piOf(caseRow(id)).rrn}),hid=has.filter(function(id){return !idOk(caseRow(id))}).length;
   var cp=h('input',{type:'checkbox',id:'dsBPdf',checked:true}),cw=h('input',{type:'checkbox',id:'dsBDocx',checked:true}),memo=h('input',{type:'checkbox',id:'dsBMemo'});
   wsSheet('정리표 한꺼번에 받기',[h('p',{class:'sub',style:'margin:0 0 8px',text:ids.length+'건의 정리표를 zip 파일 하나로 받습니다. 의뢰인마다 고른 형식의 파일이 하나씩 들어갑니다.'}),
-    h('p',{class:'sub',style:'margin:0 0 10px',text:'주민등록번호가 전체로 들어갑니다. 업무마다 수정 기록에 「정리표 받음 · 주민등록번호 전체 포함」으로 남습니다.'}),
+    h('p',{class:'sub',style:'margin:0 0 10px',text:(hid&&hid===has.length?'주민등록번호는 뒷자리를 가린 채 들어갑니다(전체는 담당자와 대표만)':'주민등록번호가 전체로 들어갑니다'+(hid?'(담당이 아닌 '+hid+'건은 뒷자리를 가립니다)':''))+'. 업무마다 수정 기록에 「정리표 받음」으로 남습니다.'}),
     h('div',{class:'ws-chk'},h('label',{class:'ws-ck'},cp,' PDF'),h('label',{class:'ws-ck'},cw,' Word(.docx)'),h('label',{class:'ws-ck',style:'margin-top:6px'},memo,' 진행 메모도 넣기(사무소 내부용)'))],
     '받기 ('+ids.length+'건)',function(){if(!cp.checked&&!cw.checked)return '받을 형식을 하나 이상 고르세요.';dsBulk(ids,{pdf:cp.checked,docx:cw.checked,memo:memo.checked})})}
 async function dsBulk(ids,o){if(D.dsBusy)return;if(!C||!C.downloads){wsToast('내려받기는 편집 권한이 있는 계정에서만 할 수 있습니다.');return}D.dsBusy=true;
   var files=[],used={},got=[],miss=0,pdfBad=0;function stat(t){D.dsSt=t;var e=$('#caseSelSt');if(e)e.textContent=t;var b=$('#caseDsBtn');if(b)b.disabled=!!t||!caseSelIds().length}
-  try{for(var i=0;i<ids.length;i++){var c=caseRow(ids[i]);if(!c||!canViewCase(c)){miss++;continue}stat('정리표 만드는 중… '+(i+1)+' / '+ids.length);
+  try{o.rrn=await rrnGet(ids,'정리표 일괄');for(var i=0;i<ids.length;i++){var c=caseRow(ids[i]);if(!c||!canViewCase(c)){miss++;continue}stat('정리표 만드는 중… '+(i+1)+' / '+ids.length);
       var base=dsName(c,''),k=base,j=2;while(used[k])k=base+'_'+(j++);used[k]=1;var fm=[];
       if(o.pdf){try{files.push({name:k+'.pdf',data:new Uint8Array(await (await dsPdfBlob(c,o)).arrayBuffer())});fm.push('PDF')}catch(e){pdfBad++}}
       if(o.docx){try{files.push({name:k+'.docx',data:new Uint8Array(await (await dsDocxBlob(c,o)).arrayBuffer())});fm.push('Word')}catch(e){miss++}}
       if(fm.length)got.push([c,fm.join('·')])}
     if(!files.length){wsToast('정리표를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.');return}
     stat('zip 파일로 묶는 중…');await C.downloads.save({filename:'정리표_'+got.length+'건_'+today().replace(/-/g,'')+'.zip',data:zipStore(files)});
-    got.forEach(function(x){dsLog(x[0],'zip 일괄 '+x[1])});
+    got.forEach(function(x){dsLog(x[0],'zip 일괄 '+x[1],o)});
     wsToast(got.length+'건의 정리표를 zip 파일로 받았습니다.'+(pdfBad?' PDF '+pdfBad+'건은 만들지 못했습니다(Word는 들어 있습니다).':'')+(miss?' '+miss+'건은 빠졌습니다.':''))}
   catch(e){if(!e||e.code!=='declined')wsToast('내려받지 못했습니다. 잠시 후 다시 시도해 주세요.')}
   finally{D.dsBusy=false;stat('')}}
@@ -13842,17 +13895,17 @@ function s4AllFiles(c){var out=[],seen={};
 /* ── v191 전체 파일: 삭제(줄마다 · 고른 것) ──
    요청 안 파일(int) = 그 요청에서 지움(del 표시), 의뢰인과 주고받은 파일(trk) = 의뢰인 화면에서도 지움(dropTrackFile),
    보정 메모 파일(fx)·옛 16단계 체크리스트 파일(old) = 그 자리에서 del 표시. 단계 기록에 한 줄 남김. 고칠 권한이 있을 때만. */
-function s4DelFiles(c,rs){if(!canEditCase(c)){wsToast('이 업무를 고칠 권한이 없습니다.');return}var key=c.access&&c.access.key,now=Date.now(),bx={},n=0,nt=$('#s4FNt'),names=[],mk=function(){return {del:true,delAt:now,delBy:ME||null}};
+function s4DelFiles(c,rs){if(!canEditCase(c)){wsToast('이 업무를 고칠 권한이 없습니다.');return}var key=c.access&&c.access.key,now=Date.now(),bx={},n=0,nt=$('#s4FNt'),names=[],idf=[],mk=function(){return {del:true,delAt:now,delBy:ME||null}};
   rs.forEach(function(r){var f=r.f,p=r.key.split(':');
-    if(f.src==='int'&&r.b&&r.b.id){(bx[r.b.id]=bx[r.b.id]||{files:{}}).files[f.id]=mk()}
+    if(f.src==='int'&&r.b&&r.b.id){(bx[r.b.id]=bx[r.b.id]||{files:{}}).files[f.id]=s4DelMark(f,now);if(f.tag==='id')idf.push(f)}
     else if(f.src==='trk'){if(!key)return;dropTrackFile(key,f,nt)}
     else if(f.src==='fx'){var rd=fxRounds(c).filter(function(x){return x.id===p[1]})[0];if(!rd)return;var fm={};fm[f.id]=mk();fxSave(c,rd,{files:fm})}
     else if(f.src==='old'){var st={};st[p[1]]={chk:{}};st[p[1]].chk[p[2]]={files:{}};st[p[1]].chk[p[2]].files[f.id]=mk();C.db.collection('cases').doc(c.id).update({steps16:st}).catch(fail)}
     else return;n++;names.push(f.name||'파일');if(D.s4sel)delete D.s4sel[r.key]});
   if(!n){wsToast('삭제할 수 있는 파일이 없습니다.');return}
-  var u={};if(Object.keys(bx).length)u.bx=bx;s4Up(c,s4Log('전체 파일에서 '+n+'개 삭제: '+names.slice(0,3).join(', ')+(names.length>3?' 외 '+(names.length-3)+'개':''),u)).catch(fail);
+  var u={};if(Object.keys(bx).length)u.bx=bx;s4Up(c,s4Log('전체 파일에서 '+n+'개 삭제: '+names.slice(0,3).join(', ')+(names.length>3?' 외 '+(names.length-3)+'개':''),u)).then(function(){idf.forEach(s4DelBlob)}).catch(fail);
   wsToast(n+'개를 삭제했습니다.')}
-function s4DelSheet(c,rs){if(!rs.length){wsToast('삭제할 파일을 고르세요.');return}var trk=rs.filter(function(r){return r.f.src==='trk'}).length,ul=h('ul',{class:'s4-delL'});
+function s4DelSheet(c,rs){var n0=rs.length;rs=rs.filter(function(r){return !idLk(r.f)});if(n0>rs.length)wsToast('신분증 사진은 담당자와 대표만 지울 수 있어 뺐습니다.');if(n0&&!rs.length)return;if(!rs.length){wsToast('삭제할 파일을 고르세요.');return}var trk=rs.filter(function(r){return r.f.src==='trk'}).length,ul=h('ul',{class:'s4-delL'});
   rs.slice(0,8).forEach(function(r){ul.appendChild(h('li',null,h('b',{text:r.f.name||'파일'}),h('span',{class:'sub',text:' · '+(r.b?r.b.name:'요청 없음')+(r.f.src==='trk'?' · 의뢰인과 주고받음':'')})))});if(rs.length>8)ul.appendChild(h('li',{class:'sub',text:'외 '+(rs.length-8)+'개'}));
   wsSheet('파일 삭제 · '+rs.length+'개',[ul,h('div',{class:'ws-note',style:'display:block',text:(trk?'의뢰인과 주고받은 파일 '+trk+'개는 의뢰인 진행 화면에서도 사라지고 되살릴 수 없습니다. ':'')+'삭제한 사실은 단계 기록에 남습니다.'})],'삭제',function(){s4DelFiles(c,rs)},'ws-btn--warn')}
 function s4DelBtn(c,r){var b=delBtn('삭제',function(){s4DelFiles(c,[r])},'한 번 더 누르면 삭제');b.setAttribute('data-fdel',r.key);b.setAttribute('aria-label','삭제: '+(r.f.name||'파일'));b.title=r.f.src==='trk'?'의뢰인 화면에서도 사라집니다':'이 파일을 삭제합니다';return b}
@@ -13889,7 +13942,7 @@ function s4FilesTab(c,ok,pane){var all=s4AllFiles(c),F=D.s4f=D.s4f||{kind:'',box
       bd.appendChild(h('tr',{'data-fk':r.key,'data-bx':gen?'':r.b.id||'x','data-kind':r.kind,'data-new':r.isNew?'1':'','data-name':String(f.name||'').toLowerCase(),class:sel[r.key]?'is-sel':null},
         h('td',null,cb),h('td',null,h('span',{class:'ext',text:((f.name||'').split('.').pop()||'').toUpperCase().slice(0,4)}),' ',a,r.isNew?h('span',{class:'pill pill--new',text:'새 파일'}):null),
         h('td',{text:gen?'—':r.b.name}),h('td',null,s4FKind(r.kind)),h('td',{class:'sub',text:who+' · '+fmtDate(f.at||0).slice(5)+' '+fmtTime(f.at||0)}),h('td',{class:'num sub',text:+f.size?fmtSize(+f.size):''}),
-        h('td',{class:'num'},C&&C.downloads?h('button',{class:'btn btn--sm btn--line',type:'button','data-ro-ok':'1',text:'내려받기',onclick:function(e){saveFile(f,e.currentTarget,$('#s4FNt')).then(function(o2){if(o2)s4Seen(f)})}}):null,ok?s4DelBtn(c,r):null)))})});
+        h('td',{class:'num'},C&&C.downloads&&!idLk(f)?h('button',{class:'btn btn--sm btn--line',type:'button','data-ro-ok':'1',text:'내려받기',onclick:function(e){saveFile(f,e.currentTarget,$('#s4FNt')).then(function(o2){if(o2)s4Seen(f)})}}):null,ok&&!idLk(f)?s4DelBtn(c,r):null)))})});
   if(!all.length)bd.appendChild(h('tr',null,h('td',{colspan:'7'},h('div',{class:'empty',style:'border:0',text:'아직 주고받은 파일이 없습니다.'}))));
   tb.appendChild(bd);pane.appendChild(h('div',{class:'clist s4-fwrap'},tb));pane.appendChild(nt);
   function cntSel(){var n=Object.keys(sel).length;selN.textContent=n?n+'개 고름':'고른 파일 없음';$$('tr[data-fk]',bd).forEach(function(tr){tr.classList.toggle('is-sel',!!sel[tr.getAttribute('data-fk')])})}
@@ -13897,20 +13950,20 @@ function s4FilesTab(c,ok,pane){var all=s4AllFiles(c),F=D.s4f=D.s4f||{kind:'',box
       tr.hidden=!on;if(on)vis[tr.getAttribute('data-kind')]=1});$$('tr[data-fg]',bd).forEach(function(tr){tr.hidden=!vis[tr.getAttribute('data-fg')]})}
   cntSel();apply()}
 function s4Path(r){var bn=r.b&&r.b.name&&!r.b.gen?r.b.name:'';return ({got:'받은 파일',gave:'준 파일',own:'사무소 안'}[r.kind]+'/'+(bn?bn.replace(/[\\\/:*?"<>|]/g,'_')+'/':'')+(r.f.name||'파일')).replace(/\/+/g,'/')}
-async function s4Zip(items,name,btn){if(!C||!C.downloads){wsToast('이 화면에서는 파일을 내려받을 수 없습니다.');return}if(btn)btn.disabled=true;var files=[],used={},bad=0;
+async function s4Zip(items,name,btn){if(!C||!C.downloads){wsToast('이 화면에서는 파일을 내려받을 수 없습니다.');return}if(btn)btn.disabled=true;var files=[],used={},bad=0,all=items.length,zc=curCase();items=items.filter(function(it){return !idLk(it.f)});
   for(var i=0;i<items.length;i++){var it=items[i],p=it.path,n=1;while(used[p]){var dot=it.path.lastIndexOf('.');p=dot>0?it.path.slice(0,dot)+' ('+(++n)+')'+it.path.slice(dot):it.path+' ('+(++n)+')'}used[p]=1;
     if(btn)btn.textContent='모으는 중… '+(i+1)+'/'+items.length;try{var res=await fetch('/centum-intranet-test/_blob/'+it.f.asset);if(!res.ok)throw 0;files.push({name:p,data:new Uint8Array(await res.arrayBuffer())})}catch(e){bad++}}
-  try{if(files.length)await C.downloads.save({filename:name.replace(/[\\\/:*?"<>|]/g,'_'),data:zipStore(files)});if(bad)wsToast(bad+'개 파일은 가져오지 못했습니다.')}catch(e){if(!e||e.code!=='declined')wsToast('내려받지 못했습니다. 잠시 후 다시 시도해 주세요.')}
+  try{if(files.length)await C.downloads.save({filename:name.replace(/[\\\/:*?"<>|]/g,'_'),data:zipStore(files)});if(zc&&files.length)logAct('files',['cases/'+zc.id],files.length+'개');if(bad)wsToast(bad+'개 파일은 가져오지 못했습니다.');else if(all>items.length)wsToast('신분증 사진 '+(all-items.length)+'개는 담당자와 대표만 받을 수 있어 뺐습니다.')}catch(e){if(!e||e.code!=='declined')wsToast('내려받지 못했습니다. 잠시 후 다시 시도해 주세요.')}
   if(btn){btn.disabled=false;var cc=curCase();if(cc&&D.s4tab==='files')s4Draw(cc,true)}}
 function s4MoveSheet(c,rs){if(!rs.length){wsToast('옮길 파일을 고르세요(보정 메모 파일·옛 단계 파일은 옮길 수 없습니다).');return}var bs=s4ReqList(c).concat([s4GenBox(c)]),sel=h('select',{'aria-label':'옮길 요청'});
   bs.forEach(function(b){sel.appendChild(h('option',{value:b.id,text:b.gen?'요청 없음':b.name}))});
   wsSheet('다른 요청으로 옮기기 · '+rs.length+'개',[wsLab('옮길 곳',sel),h('div',{class:'ws-note',style:'display:block',text:'파일 종류(받은 파일·준 파일·사무소 안)는 그대로이고, 어느 요청의 파일인지만 바뀝니다.'})],'옮기기',function(){var to=bs.filter(function(b){return b.id===sel.value})[0];if(!to)return '옮길 곳을 고르세요.';
     var u={bx:{}},n=0,key=c.access&&c.access.key,now=Date.now();rs.forEach(function(r){var f=r.f;if(f.src==='trk'){if(key)tref(key).collection('files').doc(f.id).update(to.gen?{bx:null,bxT:null}:{bx:to.id,bxT:String(to.name).slice(0,60)}).catch(function(){});n++}
       else if(f.src==='int'&&r.b&&r.b.id!==to.id){u.bx[r.b.id]=u.bx[r.b.id]||{files:{}};u.bx[r.b.id].files[f.id]={del:true,delAt:now,delBy:ME||null};u.bx[to.id]=u.bx[to.id]||{files:{}};
-        u.bx[to.id].files['f'+now.toString(36)+n]={name:f.name,asset:f.asset,size:f.size||0,type:f.type||'',by:f.by||ME||null,at:f.at||now,dir:f.dir};n++}});
+        u.bx[to.id].files['f'+now.toString(36)+n]={name:f.name,asset:f.asset,size:f.size||0,type:f.type||'',by:f.by||ME||null,at:f.at||now,dir:f.dir};if(f.tag)u.bx[to.id].files['f'+now.toString(36)+n].tag=f.tag;n++}});
     if(u.bx.gen&&typeof obj(obj((caseRow(c.id)||c).bx).gen).name!=='string')Object.assign(u.bx.gen,{k:'gen',gen:true,name:S4_GEN,pane:'all',o:9999,st:'none',memo:'',at:now,by:ME||null});
     if(Object.keys(u.bx).length)s4Up(c,u).catch(fail);D.s4sel={};wsToast(n+'개를 '+(to.gen?'「요청 없음」으로':'「'+to.name+'」(으)로')+' 옮겼습니다.')})}
-function s4SendSel(c,rs){var key=c.access&&c.access.key;if(!key){wsToast('접수번호가 없어 의뢰인에게 보낼 수 없습니다.');return}if(!rs.length){wsToast('보낼 파일을 고르세요(이미 의뢰인과 주고받은 파일은 빼고).');return}
+function s4SendSel(c,rs){var key=c.access&&c.access.key;if(!key){wsToast('접수번호가 없어 의뢰인에게 보낼 수 없습니다.');return}var n0=rs.length;rs=rs.filter(function(r){return r.f.tag!=='id'});if(n0>rs.length)wsToast('신분증 사진은 의뢰인 조회 화면으로 보낼 수 없어 뺐습니다.');if(n0&&!rs.length)return;if(!rs.length){wsToast('보낼 파일을 고르세요(이미 의뢰인과 주고받은 파일은 빼고).');return}
   wsSheet('의뢰인에게 보내기 · '+rs.length+'개',[h('div',{style:'font-size:calc(14px + var(--fzs))',text:'고른 파일을 의뢰인 진행 화면 「사무소에서 받은 서류」에 보냅니다. 어느 요청의 파일인지는 그대로 붙습니다.'})],'보내기',function(){var now=Date.now();
     rs.forEach(function(r,i){var f=r.f;tref(key).collection('files').add({name:String(f.name||'파일').slice(0,120),asset:f.asset,size:+f.size||0,type:f.type||'',from:'staff',uid:ME||null,at:now+i,bx:r.b&&r.b.id||null,bxT:r.b?String(r.b.name).slice(0,60):null,keep:1}).catch(function(){})});
     D.s4sel={};wsToast(rs.length+'개를 의뢰인에게 보냈습니다.')})}
@@ -14225,7 +14278,7 @@ async function upload(files){
 }
 async function saveFile(f,btn,noteEl){btn.disabled=true;try{var res=await fetch('/centum-intranet-test/_blob/'+f.asset);if(!res.ok)throw new Error('gone');var blob=await res.blob();await C.downloads.save({filename:f.name,data:blob});btn.disabled=false;return true}
   catch(e){if(!e||e.code!=='declined')note(noteEl||upNote,'bad','「'+f.name+'」 파일을 내려받지 못했습니다.')}btn.disabled=false;return false}
-async function removeFile(f){try{await C.assets.delete(f.asset);await C.db.collection('files').doc(f.id).delete()}catch(e){fail(e)}}
+async function removeFile(f){try{await C.db.collection('files').doc(f.id).delete();await C.assets.delete(f.asset).catch(function(){})}catch(e){fail(e)}} /* 다른 곳에서 아직 쓰는 파일이면 서버가 파일은 남긴다 */
 var fileSeq=0;
 async function renderFiles(){
   var seq=++fileSeq;$('#nFiles').textContent=S.files.length;
@@ -15884,7 +15937,7 @@ async function watchTrack(key,fromLogin){
 var linkKey=null,goLink=null,goTimer=0;
 function takeGo(){var g=rtGoOf(location.hash||'');if(!g)return false;goLink=g;try{history.replaceState(null,'',location.pathname+location.search+'#intranet')}catch(e){}clearInterval(goTimer);var n=0;goTimer=setInterval(function(){n++;if(goTry()||n>120){clearInterval(goTimer);goLink=null}},500);return true}
 function goTry(){var g=goLink;if(!g||!ME)return false;
-  if(g.k==='t'){if(!WS.ready)return false;if(wsT(m16Alias(g.id))){goLink=null;wsOpen(g.id);return true}var st=WS.need[g.id];if(!st){wsNeed(g.id);return false}if(st===1)return false;goLink=null;setTab('ws');wsToast(st===4?'열 수 없는 업무입니다. 볼 권한이 있는 직원에게 문의해 주세요.':'삭제된 업무입니다.');return true}
+  if(g.k==='t'){if(!WS.ready)return false;if(wsT(m16Alias(g.id))){goLink=null;wsOpen(g.id);return true}var st=WS.need[g.id];if(!st){wsNeed(g.id);return false}if(st===1)return false;goLink=null;setTab('ws');wsToast(st===4||!OWNER?'열 수 없는 업무입니다. 삭제되었거나 볼 권한이 없습니다.':'삭제된 업무입니다.');return true}
   if(g.k==='u'){if(!S.staff||!S.staff[g.id])return false;goLink=null;setTab('chat');openChan('@'+g.id);return true}
   if(!S.ready||!S.ready.cases)return false;goLink=null;if((S.cases||[]).some(function(c){return c.id===g.id}))openCase(g.id);else wsToast('삭제된 항목이거나 열 수 없는 항목입니다.');return true}
 /* 개인 링크(#t=키)로 들어온 경우: 키를 주소에서 지우고(기록·화면에 남지 않게) 바로 조회한다 */

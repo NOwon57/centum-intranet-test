@@ -5,7 +5,7 @@ const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJ
 const TRK_FN = 'swift-endpoint'; /* 의뢰인 파일 함수(대시보드에서 만든 이름) */
 const BASE = new URL(self.registration.scope).pathname;
 const PFX = BASE + '_blob/';
-const CACHE = 'sbx-blobs-v2';
+const CACHE = 'sbx-blobs-v3'; /* v229: 예전에 저장해 둔 신분증 사진이 남지 않게 새로 시작한다 */
 let TOKEN = null;
 let CKEY = null; /* 의뢰인 진행 조회: 로그인 대신 조회 키로 그 사람 서류만 받음 */
 
@@ -43,19 +43,32 @@ async function pullClient(id) {
   return fetch(b.url);
 }
 
+/* 신분증 사진(v229): 열 때마다 서버에서 60초짜리 표를 받아야 열린다(볼 수 있는 사람만, 받을 때마다 서버에 기록). ok 열어도 됨 · no 볼 수 없음 · 그 밖 신분증 사진이 아님.
+   표가 아직 살아 있는 60초 안에 다시 열어도 신분증인 줄 알고 저장해 두지 않도록, 처음 받는 파일은 늘 함께 물어본다 */
+async function ticket(id, t) {
+  try {
+    const r = await fetch(SB_URL + '/rest/v1/rpc/blob_ticket', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + t, apikey: SB_KEY }, body: JSON.stringify({ p_id: id }) });
+    return r.ok ? await r.json() : '';
+  } catch (e) { return ''; }
+}
+
 async function getBlob(id) {
   const cache = await caches.open(CACHE);
   const hit = await cache.match(PFX + id);
   if (hit) return hit;
-  const pull = (t) => fetch(SB_URL + '/storage/v1/object/authenticated/blobs/' + id, { headers: { Authorization: 'Bearer ' + t, apikey: SB_KEY } });
+  const pull = (t) => fetch(SB_URL + '/storage/v1/object/authenticated/blobs/' + id, { headers: { Authorization: 'Bearer ' + t, apikey: SB_KEY }, cache: 'no-store' });
+  let tk = '';
+  const take = async (t) => { const [x, k] = await Promise.all([pull(t), ticket(id, t)]); tk = k; return k === 'ok' && !x.ok ? pull(t) : x; };
   let t = TOKEN || (TOKEN = await askToken());
-  let r = t ? await pull(t) : null;
-  if (r && !r.ok && r.status !== 404) { TOKEN = await askToken(); r = TOKEN ? await pull(TOKEN) : null; } /* 로그인 정보가 바뀐 경우 한 번 더 */
+  let r = t ? await take(t) : null;
+  if (r && !r.ok && r.status !== 404 && tk !== 'no') { TOKEN = await askToken(); r = TOKEN ? await take(TOKEN) : null; } /* 로그인 정보가 바뀐 경우 한 번 더 */
+  if (tk === 'no') return new Response('신분증 사진은 담당자와 대표만 볼 수 있습니다.', { status: 403, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
   if (!r && CKEY) r = await pullClient(id);
   if (!r) return new Response('로그인이 필요합니다.', { status: 401, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   if (!r.ok) return new Response('파일을 찾을 수 없습니다.', { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
   const type = r.headers.get('Content-Type') || 'application/octet-stream';
   const body = await r.blob();
+  if (tk === 'ok') return new Response(body, { status: 200, headers: { 'Content-Type': type, 'Cache-Control': 'no-store' } }); /* 신분증 사진은 이 기기에 저장해 두지 않는다 */
   const res = new Response(body, { status: 200, headers: { 'Content-Type': type, 'Cache-Control': 'private, max-age=31536000, immutable' } });
   try { await cache.put(PFX + id, res.clone()); } catch (e) {}
   return res;
@@ -81,7 +94,7 @@ async function guard(r, req, id) {
   if (!r.ok) return r;
   const raw = r.headers.get('Content-Type') || 'application/octet-stream', type = raw.split(';')[0].trim().toLowerCase();
   const nav = req.mode === 'navigate' || INFRAME.test(req.destination), open = OPEN.test(type);
-  const h = { 'Content-Type': raw, 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'private, max-age=31536000, immutable', 'Referrer-Policy': 'no-referrer' };
+  const h = { 'Content-Type': raw, 'X-Content-Type-Options': 'nosniff', 'Cache-Control': r.headers.get('Cache-Control') === 'no-store' ? 'no-store' : 'private, max-age=31536000, immutable', 'Referrer-Policy': 'no-referrer' };
   if (!open) h['Content-Security-Policy'] = "default-src 'none'; sandbox";
   else if (/^(image|text)\//.test(type)) h['Content-Security-Policy'] = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:";
   if (nav && !open) { h['Content-Type'] = 'application/octet-stream'; h['Content-Disposition'] = "attachment; filename*=UTF-8''" + encodeURIComponent(await askName(id)); }
