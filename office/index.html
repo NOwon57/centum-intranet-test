@@ -11086,8 +11086,7 @@ $('#caseArch').addEventListener('click',function(){if(CF.arch){CF.arch=false;ren
 $('#caseQArch').addEventListener('click',caseArchGo);
 (function mid(){var n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()+1,0,0,5)-n;setTimeout(function(){try{renderCases();renderCal()}catch(e){}mid()},Math.max(1000,Math.min(t,2147483000)))})();
 var REF=[['naver','네이버 검색·블로그'],['youtube','유튜브'],['insta','인스타그램'],['threads','쓰레드'],['friend','지인 소개'],['poster','포스터'],['card','명함'],['etc','기타']];
-var REF_N={unknown:'모름·안 고름'};
-REF.forEach(function(r){REF_N[r[0]]=r[1]});
+var REF_N=Object.assign({unknown:'모름·안 고름'},Object.fromEntries(REF));
 var LOST=[['cost','비용 부담'],['other','다른 사무소 선택'],['gone','연락 끊김'],['nq','자격 안 됨'],['etc','기타']];
 var LOST_N={};
 LOST.forEach(function(r){LOST_N[r[0]]=r[1]});
@@ -13157,7 +13156,7 @@ if(!c.db){;return}
 c.db.collection('posts').onSnapshot(function(sn){S.posts=rows(sn);S.ready.posts=1;;; renderPostAdmin()},function(){;});
 c.db.collection('photos').onSnapshot(function(sn){S.photos=rows(sn);S.ready.photos=1;;; renderPhAdmin()},function(){;});
 });
-function phUrl(p){return typeof p.asset==='string'&&/^[0-9a-f]{32}$/.test(p.asset)?(__BL)+p.asset:typeof p.src==='string'&&/^gallery-[1-9]\.webp$/.test(p.src)?'img/'+p.src:''}
+function phUrl(p){return typeof p.asset==='string'&&/^[0-9a-f]{32}$/.test(p.asset)?(((__BL)+p.asset)):typeof p.src==='string'&&/^gallery-[1-9]\.webp$/.test(p.src)?'img/'+p.src:''}
 function phList(){return S.photos.filter(function(p){return typeof p.title==='string'&&p.title&&phUrl(p)}).sort(function(a,b){return (+a.order||0)-(+b.order||0)||(a.at||0)-(b.at||0)})}
 var phEdit=null;
 var phPicked=null;
