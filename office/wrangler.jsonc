@@ -11,6 +11,8 @@
     "binding": "ASSETS",
     "run_worker_first": ["/", "/index.html"]  // 맨 앞 주소만 gate.js를 거친다(어느 주소로 왔는지 가르려고)
   },
+  "durable_objects": { "bindings": [{ "name": "SEAL", "class_name": "Seal" }] }, // 기기 확인 도장을 찍는 열쇠의 보관소(v236). 열쇠는 스스로 만들어 그 안에만 둔다
+  "exports": { "Seal": { "type": "durable-object", "storage": "sqlite" } },
   "routes": [
     { "pattern": "test-device.centumlaw.kr", "custom_domain": true }, // 기기 확인(여기에만 기기 인증서를 묻게 켠다)
     { "pattern": "test-office.centumlaw.kr", "custom_domain": true }  // 인트라넷
