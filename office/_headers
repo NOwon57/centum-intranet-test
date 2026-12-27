@@ -1,0 +1,11 @@
+# Cloudflare가 화면 파일에 붙이는 보안 머리말(v232). 배포 저장소에서는 이름이 _headers. GitHub Pages는 쓰지 않는다.
+# Cross-Origin-Opener-Policy · Origin-Agent-Cluster(v234): 홈페이지 · 의뢰인 조회 · 인트라넷이 서로의 창을 붙잡거나 같은 자리에서 돌지 않게 한다.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'; object-src 'none'; base-uri 'none'
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=2592000
+  Cross-Origin-Opener-Policy: same-origin
+  Origin-Agent-Cluster: ?1
+  X-Robots-Tag: noindex, nofollow

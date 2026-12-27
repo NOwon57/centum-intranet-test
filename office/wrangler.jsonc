@@ -1,0 +1,17 @@
+{
+  // 인트라넷(시험 서버) — 배포 저장소의 office/ 폴더에 놓인다(v234, 전에는 한 폴더에 셋이 함께 있었다).
+  // 배포 저장소 main에 올리면 Cloudflare가 저절로 가져가 다시 올린다. 비밀 값은 여기에 적지 않는다.
+  "name": "centum-test-office",               // Cloudflare 화면의 이름과 같아야 한다
+  "compatibility_date": "2026-12-20",
+  "main": "cloudflare/gate.js",
+  "workers_dev": false,                       // *.workers.dev 주소로는 열지 않는다
+  "preview_urls": false,
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/", "/index.html"]  // 맨 앞 주소만 gate.js를 거친다(어느 주소로 왔는지 가르려고)
+  },
+  "routes": [
+    { "pattern": "test-office.centumlaw.kr", "custom_domain": true }  // 인트라넷
+  ]
+}

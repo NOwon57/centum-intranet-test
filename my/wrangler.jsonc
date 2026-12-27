@@ -1,0 +1,11 @@
+{
+  // 의뢰인 진행 조회(시험 서버) — 배포 저장소의 my/ 폴더에 놓인다(v234). 화면 파일만 있고 서버에서 도는 코드는 없다.
+  "name": "centum-test-my",                   // Cloudflare 화면의 이름과 같아야 한다
+  "compatibility_date": "2026-12-20",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "./" },
+  "routes": [
+    { "pattern": "test-my.centumlaw.kr", "custom_domain": true }
+  ]
+}

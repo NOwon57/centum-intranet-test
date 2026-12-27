@@ -1,4 +1,4 @@
-# Cloudflare에 화면 파일로 올리지 않는 것(v232). 배포 저장소에서는 이름이 .assetsignore
+# Cloudflare에 화면 파일로 올리지 않는 것(v232). 배포 저장소에서는 이름이 .assetsignore (맨 위 · home · my · office 모두 같은 파일)
 .git
 .github
 .gitignore
@@ -8,3 +8,7 @@ node_modules
 README.md
 wrangler.jsonc
 cloudflare
+# 판마다 제 주소에서만 열린다(v234) — 맨 위 폴더를 올릴 때 셋이 딸려 가지 않게
+/home
+/my
+/office
