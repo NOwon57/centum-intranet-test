@@ -20,18 +20,21 @@ self.addEventListener('message', (e) => {
   else if (m.type === 'forget' && /^[0-9a-f]{32}$/.test(m.id || '')) caches.open(CACHE).then((c) => c.delete(PFX + m.id));
 });
 
+/* 열려 있는 화면 모두에 로그인 정보를 물어 먼저 온 것을 쓴다. 컴퓨터가 깨어난 직후면 화면이 새로 받아서 주므로 6초까지 기다린다(v231).
+   로그인 정보가 없다고 답한 화면이 있으면(의뢰인 조회 화면 등) 나머지는 1.5초만 더 기다린다 — 파일만 띄운 탭은 답하지 않는다 */
 async function askToken() {
   const cs = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
-  for (const c of cs) {
-    const t = await new Promise((res) => {
+  return new Promise((res) => {
+    let left = cs.length, to = setTimeout(() => res(null), left ? 6000 : 0);
+    cs.forEach((c) => {
       const mc = new MessageChannel();
-      const to = setTimeout(() => res(null), 1500);
-      mc.port1.onmessage = (ev) => { clearTimeout(to); const d = ev.data || {}; if (/^[0-9a-f]{40}$/.test(d.key || '')) CKEY = d.key; res(d.token || null); };
+      mc.port1.onmessage = (ev) => {
+        const d = ev.data || {}; if (/^[0-9a-f]{40}$/.test(d.key || '')) CKEY = d.key;
+        clearTimeout(to); if (d.token || !--left) res(d.token || null); else to = setTimeout(() => res(null), 1500);
+      };
       c.postMessage({ type: 'token?' }, [mc.port2]);
     });
-    if (t) return t;
-  }
-  return null;
+  });
 }
 
 /* 의뢰인: trk-file 함수가 그 조회 키의 서류인지 확인하고 5분짜리 주소를 준다 */

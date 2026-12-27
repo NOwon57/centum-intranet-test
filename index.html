@@ -49,7 +49,7 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
    · user: 아이디+비밀번호 로그인(Supabase Auth). 처음 가입한 계정이 대표 개발자.
    · assets: 비공개 파일 보관함(blobs). 화면의 /_blob/<id> 주소는 sw.js가 로그인 정보를 붙여 받아 온다.
    · AI(sample)·알림톡 실제 발송은 이 시험 서버에서 꺼 둔다.
-   · 로그인 유지(v228): 6시간(v230, 전에는 30분) 동안 쓰지 않거나 로그인한 지 16시간이 지나면 저절로 로그아웃. 서버도 접속 장부로 같은 것을 따로 확인한다. */
+   · 로그인 유지(v228): 6시간(v230, 전에는 30분) 동안 쓰지 않으면 저절로 로그아웃. 쓰는 동안은 며칠이든 그대로(v231, 전에는 로그인한 지 16시간이면 로그아웃). 서버도 접속 장부로 같은 것을 따로 확인한다. */
 (function () {
   'use strict';
   var CFG = window.__SBX;
@@ -410,12 +410,14 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
   };
 
   /* ── 파일 주소(/_blob/<id>)를 받아 주는 sw.js ── */
+  /* sw.js가 로그인 정보를 물을 때: 만료된 채 깨어난 직후면 새로 받아서 준다(v231). 예전 것을 주면 멀쩡한 파일을 「찾을 수 없다」고 하게 된다 */
+  async function freshToken() { if (CLIENT || !sb) return TOKEN; try { var s = (await sb.auth.getSession()).data.session; return s ? s.access_token : TOKEN; } catch (e) { return TOKEN; } }
   function swPost(m) { try { var c = navigator.serviceWorker && navigator.serviceWorker.controller; if (c) c.postMessage(m); } catch (e) {} }
   async function swReady() {
     if (!('serviceWorker' in navigator)) return false;
     navigator.serviceWorker.addEventListener('message', function (e) {
       var d = e.data || {}, pt = e.ports && e.ports[0]; if (!pt) return;
-      if (d.type === 'token?') pt.postMessage({ token: TOKEN, key: CLIENT ? CK : null });
+      if (d.type === 'token?') freshToken().then(function (t) { pt.postMessage({ token: t, key: CLIENT ? CK : null }); });
       else if (d.type === 'name?') { var a = /^[0-9a-f]{32}$/.test(d.id || '') && document.querySelector('a[href$="_blob/' + d.id + '"][data-name]'); pt.postMessage({ name: a ? a.getAttribute('data-name') : '' }); } /* 내려받는 파일의 이름 */
     });
     try {
@@ -566,12 +568,11 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
 
   /* ── 자동 로그아웃(v228) ──
      마지막으로 쓴 때를 이 브라우저의 모든 탭이 함께 적는다(centum-sbx-act). 6시간 동안 쓰지 않으면 2분 전에 알리고 로그아웃한다.
-     시간을 바꿀 때는 서버 규칙(20261227_idle_6h.sql의 370분 = 화면보다 10분 길게)과 자동 시험용 가짜 서버도 함께 바꾼다(README의 「자동 로그아웃」 줄).
+     시간을 바꿀 때는 서버 규칙(20261227_no_login_cap.sql의 370분 = 화면보다 10분 길게)과 자동 시험용 가짜 서버도 함께 바꾼다(README의 「자동 로그아웃」 줄).
      컴퓨터가 잠들었다 깨어난 때는 「쓴 때」를 새로 적기 전에 먼저 살핀다. 녹음 중이거나 녹음·영상을 듣는 동안은 쓰고 있는 것으로 본다. */
-  var IDLE = 6 * 3600000, WARN = 2 * 60000, ACTK = 'centum-sbx-act', OUTK = 'centum-sbx-out', ending = false, actMem = 0, pingAt = 0, warnEl = null, warnBack = null, capTold = false, recs = new Set();
+  var IDLE = 6 * 3600000, WARN = 2 * 60000, ACTK = 'centum-sbx-act', OUTK = 'centum-sbx-out', ending = false, actMem = 0, pingAt = 0, warnEl = null, warnBack = null, recs = new Set();
   var OUTMSG = {
     idle: '6시간 동안 쓰지 않아 자동으로 로그아웃했습니다. 다시 로그인해 주세요.',
-    cap: '로그인한 지 16시간이 지나 로그아웃했습니다. 다시 로그인해 주세요.',
     again: '보안을 위해 다시 로그인해 주세요.'
   };
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -595,35 +596,32 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
     location.reload();
   }
   function warnHide() { if (warnEl) { warnEl.remove(); warnEl = null; if (warnBack && warnBack.isConnected) try { warnBack.focus({ preventScroll: true }); } catch (e) {} warnBack = null; } }
-  function warnShow(kind, left) {
+  function warnShow(left) {
     var sec = Math.max(0, Math.ceil(left / 1000)), t = Math.floor(sec / 60) + '분 ' + ('0' + sec % 60).slice(-2) + '초';
-    if (warnEl && warnEl.dataset.k !== kind) warnHide();
     if (!warnEl) {
-      warnEl = el('div', { class: 'sbx-modal', id: 'sbxIdle', role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': 'sbxIdleT', 'data-k': kind });
-      var go = el('button', { class: 'sbx-btn sbx-btn--line', type: 'button', id: 'sbxIdleOut', text: '지금 로그아웃' }), keep = el('button', { class: 'sbx-btn', type: 'button', id: 'sbxIdleKeep', text: kind === 'cap' ? '확인' : '계속 쓰기' });
+      warnEl = el('div', { class: 'sbx-modal', id: 'sbxIdle', role: 'alertdialog', 'aria-modal': 'true', 'aria-labelledby': 'sbxIdleT' });
+      var go = el('button', { class: 'sbx-btn sbx-btn--line', type: 'button', id: 'sbxIdleOut', text: '지금 로그아웃' }), keep = el('button', { class: 'sbx-btn', type: 'button', id: 'sbxIdleKeep', text: '계속 쓰기' });
       go.addEventListener('click', function (e) { e.stopPropagation(); endSession('logout'); });
-      var on = function () { if (kind === 'cap') { capTold = true; warnHide(); } else if (tick()) { setAct(); warnHide(); active(); } };
+      var on = function () { if (tick()) { setAct(); warnHide(); active(); } };
       keep.addEventListener('click', on); warnEl.addEventListener('mousedown', function (e) { if (e.target === warnEl) on(); }); warnEl.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); on(); } });
-      warnEl.appendChild(el('div', { class: 'sbx-card sbx-card--sm' }, [el('h2', { id: 'sbxIdleT', text: kind === 'cap' ? '곧 로그아웃됩니다' : '자리를 비우셨나요?' }), el('p', { class: 'sbx-sub', id: 'sbxIdleP' }), el('div', { class: 'sbx-row' }, [go, keep])]));
+      warnEl.appendChild(el('div', { class: 'sbx-card sbx-card--sm' }, [el('h2', { id: 'sbxIdleT', text: '자리를 비우셨나요?' }), el('p', { class: 'sbx-sub', id: 'sbxIdleP' }), el('div', { class: 'sbx-row' }, [go, keep])]));
       warnBack = document.activeElement; document.body.appendChild(warnEl); keep.focus();
     }
-    warnEl.querySelector('#sbxIdleP').textContent = kind === 'cap' ? '로그인한 지 16시간이 되어 ' + t + ' 뒤에 로그아웃됩니다. 쓰던 글이 있으면 저장해 주세요.' : t + ' 뒤에 자동으로 로그아웃됩니다. 더 쓰시려면 「계속 쓰기」를 눌러 주세요.';
+    warnEl.querySelector('#sbxIdleP').textContent = t + ' 뒤에 자동으로 로그아웃됩니다. 더 쓰시려면 「계속 쓰기」를 눌러 주세요.';
   }
   /* 지금 로그아웃할 때인지 살핀다. true = 계속 써도 됨 */
   function tick() {
     if (ending) return false;
     if (recording() || playing()) active(true);
-    var idle = idleFor(), cap = SRV && SRV.capAt ? SRV.capAt - Date.now() : Infinity;
+    var idle = idleFor();
     if (idle >= IDLE) { endSession('idle'); return false; }
-    if (cap <= 0) { endSession('cap'); return false; }
-    if (idle >= IDLE - WARN) warnShow('idle', IDLE - idle);
-    else if (cap <= 5 * 60000 && !capTold) warnShow('cap', cap);
+    if (idle >= IDLE - WARN) warnShow(IDLE - idle);
     else warnHide();
     return true;
   }
   function active(quiet) {
     if (ending || (!quiet && idleFor() >= IDLE && !tick())) return; /* 깨어난 직후의 첫 움직임으로 되살아나지 않게: 먼저 살핀다 */
-    var w = warnEl && warnEl.dataset.k === 'idle';
+    var w = !!warnEl;
     if (w && !quiet) return; /* 알림이 떠 있으면 단추를 누를 때까지 그대로(마우스만 스쳐도 닫히면 누르려던 단추 대신 그 뒤의 것이 눌린다) */
     if (quiet || Date.now() - actMem > 5000) { setAct(); if (w) warnHide(); }
     if (SRV && Date.now() - pingAt > 5 * 60000) ping();
@@ -631,7 +629,7 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
   /* 서버에 「쓰고 있음」을 알리고, 서버가 더는 안 된다고 하면 로그아웃 */
   async function ping() {
     pingAt = Date.now(); var r; try { r = await sb.rpc('session_ping'); } catch (e) { return; }
-    if (r.error) return; if (r.data !== 'ok') endSession(r.data === 'idle' || r.data === 'cap' ? r.data : 'again');
+    if (r.error) return; if (r.data !== 'ok') endSession(r.data === 'idle' ? 'idle' : 'again');
   }
   var soonAt = 0;
   function checkSoon() { if (!SRV || ending || Date.now() - soonAt < 15000) return; soonAt = Date.now(); ping(); } /* 막힌 일이 있으면 로그인이 살아 있는지 확인 */
@@ -667,7 +665,7 @@ html.sbx-client #site,html.sbx-client #intra{display:none!important}
     if (idleFor() >= IDLE) { endSession(lsGet(ACTK) ? 'idle' : 'again'); return; } /* 오래 쓰지 않은 로그인: 자료를 받기 전에 로그아웃 */
     for (var i = 0; ; i++) {
       var so = await sb.rpc('session_open');
-      if (!so.error) { if (so.data.state !== 'ok') { SRV = so.data; endSession(so.data.state === 'idle' || so.data.state === 'cap' ? so.data.state : 'again'); return; } SRV = so.data; SEL = 'rid,path,data,rev'; pingAt = Date.now(); break; }
+      if (!so.error) { if (so.data.state !== 'ok') { SRV = so.data; endSession(so.data.state === 'idle' ? 'idle' : 'again'); return; } SRV = so.data; SEL = 'rid,path,data,rev'; pingAt = Date.now(); break; }
       if (so.error.code === 'PGRST202') break; /* 서버 규칙을 넣기 전(그 함수가 없음) */
       if (i >= 4) { noServer(); return; }
       await new Promise(function (r) { setTimeout(r, 700 * (i + 1)); });
