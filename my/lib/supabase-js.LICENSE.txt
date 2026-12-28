@@ -1,0 +1,25 @@
+@supabase/supabase-js 2.45.4 — 화면을 서버(Supabase)와 잇는 부품. npm 꾸러미의 dist/umd/supabase.js를 고치지 않고 그대로 둔 것.
+배포본의 lib/supabase-js.js 로 들어간다(v237, 전에는 바깥 주소 cdn.jsdelivr.net에서 받았다). 지문(sha256): 8596965fe918e656600a1b568d3a168f5c0d3d22a600886bb6f44a6555db01e7
+판을 올릴 때: 새 파일을 여기에 놓고 deploy/build_deploy.py의 SUPA(판 번호 · 지문)를 함께 고친 뒤, 배포본 시험과 진짜 서버 사본 시험을 모두 돌린다.
+
+MIT License
+
+Copyright (c) 2020 Supabase
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

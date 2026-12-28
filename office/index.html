@@ -4506,7 +4506,7 @@ tr[data-fk] .pill--new{margin-left:14px}
   .adt__t td:nth-child(3){font-weight:600}
   .adt__t td:nth-child(1),.adt__t td:nth-child(5){color:var(--muted)}
   .adt__t td:empty{display:none}
-  .adt__bar .btn{width:100%}}</style></head><body><script>window.__SBX={"url": "https://tgnzmwvfvackjldwngxn.supabase.co", "key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRnbnptd3ZmdmFja2psZHduZ3huIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NzY1NDEsImV4cCI6MjEwODI1MjU0MX0.YgpXVAHXFibMACKUxGV6UegoZMvTFwSFma_xkdjYHQU", "app": "센텀 인트라넷 시험", "team": "centumlaw", "lib": ["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js", "https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"]};(function(c){c.base=new URL('.',location.href).pathname;window.__BL=c.base+'_blob/';window.__BLRE=new RegExp('^'+window.__BL.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')+'[0-9a-f]{32}$')})(window.__SBX);</script><script>(function () {
+  .adt__bar .btn{width:100%}}</style></head><body><script>window.__SBX={"url": "https://tgnzmwvfvackjldwngxn.supabase.co", "key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRnbnptd3ZmdmFja2psZHduZ3huIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NzY1NDEsImV4cCI6MjEwODI1MjU0MX0.YgpXVAHXFibMACKUxGV6UegoZMvTFwSFma_xkdjYHQU", "app": "센텀 인트라넷 시험", "team": "centumlaw", "lib": ["lib/supabase-js.js", "lib/supabase-js.js?2"]};(function(c){c.base=new URL('.',location.href).pathname;window.__BL=c.base+'_blob/';window.__BLRE=new RegExp('^'+window.__BL.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')+'[0-9a-f]{32}$')})(window.__SBX);</script><script>(function () {
 'use strict';
 var PLACE={"site":"https://test.centumlaw.kr/","client":"https://test-my.centumlaw.kr/"};
 var CFG = window.__SBX;
@@ -7468,7 +7468,8 @@ var RT_FF={serif:'"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",Batang,se
 var RT_FS={s:'13px',l:'18px',xl:'22px'};
 var RT_DROP={SCRIPT:1,STYLE:1,TEMPLATE:1,NOSCRIPT:1,IFRAME:1,OBJECT:1,EMBED:1,SVG:1,MATH:1,TITLE:1,META:1,LINK:1,HEAD:1,TEXTAREA:1,SELECT:1,BUTTON:1,CANVAS:1,VIDEO:1,AUDIO:1};
 var RT_TAGS={P:1,BR:1,DIV:1,H1:1,H2:1,H3:1,UL:1,OL:1,LI:1,BLOCKQUOTE:1,HR:1,B:1,STRONG:1,I:1,EM:1,U:1,S:1,STRIKE:1,DEL:1,A:1,SPAN:1,FONT:1,TABLE:1,TBODY:1,THEAD:1,TR:1,TD:1,TH:1,INPUT:1,CODE:1,PRE:1};
-function rtSan(html,inline){var box=document.createElement('div');box.innerHTML=String(html||'');var out=document.createElement('div');walk(box,out,inline);prune(out);return out.innerHTML;
+var RT_IN=null;
+function rtSan(html,inline){RT_IN=RT_IN||document.implementation.createHTMLDocument('');var box=RT_IN.createElement('div');box.innerHTML=String(html||'');var out=document.createElement('div');walk(box,out,inline);prune(out);return out.innerHTML;
 function prune(root){var again=true;while(again){again=false;[].slice.call(root.querySelectorAll('b,i,u,s,code,a,span:not(.rt-chip)')).forEach(function(x){if(!x.textContent&&!x.querySelector('br,input,.rt-chip')){x.remove();again=true}})}
 [].slice.call(root.querySelectorAll('p,h1,h2,h3,blockquote,ul,ol')).forEach(function(x){if(!x.childNodes.length)x.remove()})}
 function okColor(v){v=String(v||'').trim();return /^#[0-9a-f]{3,8}$/i.test(v)||/^rgba?\([\d\s.,%]+\)$/i.test(v)}
@@ -7497,7 +7498,7 @@ if(tag==='TABLE')e.className='rt-table';
 dst.appendChild(e);if(tag!=='BR'&&tag!=='HR')walk(n,e,inl)})}
 }
 function rtHost(u){try{return new URL(u).host}catch(e){return ''}}
-function rtEsc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function rtEsc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')}
 function rtLoad(v,inline){v=typeof v==='string'?v:'';if(!/<[a-z][\s\S]*>/i.test(v))return inline?rtLinkText(v):v.split('\n').map(function(l){return '<p>'+(rtLinkText(l)||'<br>')+'</p>'}).join('');var bx=document.createElement('div');bx.innerHTML=rtSan(v,inline);rtChipFix(bx);return bx.innerHTML}
 function rtOut(el,inline){var html=rtSan(el.innerHTML,inline),pl=rtPlainOf(html,inline);return pl!=null?pl:html}
 function rtPlainOf(html,inline){var box=document.createElement('div');box.innerHTML=html;var ok=true;
@@ -7549,7 +7550,7 @@ function rtClear(el){rtCmd(el,'removeFormat');[].forEach.call(el.querySelectorAl
 var RT_URL=/https?:\/\/[A-Za-z0-9\-._~:\/?#\[\]@!$&()*+,;=%]+/g;
 function rtTrimUrl(u){var tail='';while(u&&/[.,;:!?)\]]$/.test(u)){var ch=u.slice(-1),o=(u.match(ch===')'?/\(/g:/\[/g)||[]).length,c=(u.match(ch===')'?/\)/g:/\]/g)||[]).length;if((ch===')'||ch===']')&&o>=c)break;tail=ch+tail;u=u.slice(0,-1)}return [u,tail]}
 function rtShortUrl(u){return u.length>64?u.slice(0,44)+'…'+u.slice(-14):u}
-function rtA(u,short){var q=rtEsc(u).replace(/"/g,'&quot;');return '<a href="'+q+'" target="_blank" rel="noopener noreferrer" title="'+rtEsc(rtHost(u))+'">'+rtEsc(short?rtShortUrl(u):u)+'</a>'}
+function rtA(u,short){return '<a href="'+rtEsc(u)+'" target="_blank" rel="noopener noreferrer" title="'+rtEsc(rtHost(u))+'">'+rtEsc(short?rtShortUrl(u):u)+'</a>'}
 function rtLinkText(t,nl,short){t=String(t==null?'':t);var out='',last=0,m;RT_URL.lastIndex=0;
 while((m=RT_URL.exec(t))){var u=rtTrimUrl(m[0])[0];if(!rtHost(u)){continue}var g=rtGoOf(u);out+=rtEsc(t.slice(last,m.index))+(g?rtChipHtml(g.k,g.id):rtA(u,short));last=m.index+u.length;RT_URL.lastIndex=last}
 out+=rtEsc(t.slice(last));return nl?out.replace(/\r?\n/g,'<br>'):out}
@@ -12883,8 +12884,9 @@ list.forEach(function(e){var acts=h('div',{class:'acts'});
 if(e.src==='fee')acts.appendChild(h('button',{class:'btn btn--sm btn--line',type:'button',text:'업무 보기',onclick:function(){setTab('cases');openCase(e.caseId)}}));
 else acts.appendChild(delBtn('삭제',function(){ownCol('income').doc(e.id).delete().catch(function(){note($('#incNote'),'bad','삭제하지 못했습니다.')})}));
 rb.appendChild(h('tr',null,h('td',{class:'num',text:e.date.replace(/-/g,'.')}),h('td',{class:'num exp__amt',text:wonFull(e.amount)}),h('td',null,h('span',{class:'pill',text:e.cat})),h('td',{text:e.memo}),h('td',null,h('span',{class:'pill '+(e.src==='fee'?'pill--done':''),text:INC_SRC[e.src]})),h('td',null,acts)))})}
-async function finCsv(name,rows2,btn){var q=function(v){v=String(v==null?'':v);return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},n=$('#incNote');btn.disabled=true;
-try{await C.downloads.save({filename:name,data:'﻿'+rows2.map(function(r){return r.map(q).join(',')}).join('\r\n')});n.hidden=true}
+function csvQ(v){v=String(v==null?'':v);if(/^[=+\-@＝＋－＠\t\r]./.test(v)&&!/^[+-]?[\d,.]+%?$/.test(v))v="'"+v;return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+async function finCsv(name,rows2,btn){var n=$('#incNote');btn.disabled=true;
+try{await C.downloads.save({filename:name,data:'﻿'+rows2.map(function(r){return r.map(csvQ).join(',')}).join('\r\n')});n.hidden=true}
 catch(e){if(!e||e.code!=='declined')note(n,'bad',e&&e.code==='extension_not_enabled'?'이 화면에서는 CSV 파일을 내려받을 수 없습니다.':'표를 내려받지 못했습니다. 잠시 후 다시 시도해 주세요.')}
 btn.disabled=false}
 var plOpen=store('centum.plopen')==='1';
@@ -12913,10 +12915,10 @@ if(t.type==='in'){if(haveI[doc]){res.skipped++;continue}await ownCol('income').d
 else{if(haveL[doc]){res.skipped++;continue}await ledgerCol().doc(doc).set({status:'approved',uid:ME,rid:null,date:t.date,amount:amt,cat:'기타',memo:memo,pay:'계좌이체',receipt:null,note:'',src:'bank',bankTxId:id,at:now,decidedAt:now,by:ME});haveL[doc]=1;res.expense++}}
 return res}
 window.centumBank={version:1,import:bankImport};
-async function expCsv(list,btn){var q=function(v){v=String(v==null?'':v);return /[",\r\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v},n=$('#exListNote');
+async function expCsv(list,btn){var n=$('#exListNote');
 var lines=[['사용일','금액(원)','분류','내용','결제 수단','사용자','상태','영수증'].join(',')],ok=list.filter(function(e){return e.status==='approved'});
-list.forEach(function(e){lines.push([e.date,e.amount,e.cat,e.memo,e.pay,nameOf(e.uid),EXP_ST[e.status],e.receipt?'있음':'없음'].map(q).join(','))});
-lines.push(['승인 합계',expSum(ok),'','','','','',''].map(q).join(','));
+list.forEach(function(e){lines.push([e.date,e.amount,e.cat,e.memo,e.pay,nameOf(e.uid),EXP_ST[e.status],e.receipt?'있음':'없음'].map(csvQ).join(','))});
+lines.push(['승인 합계',expSum(ok),'','','','','',''].map(csvQ).join(','));
 btn.disabled=true;
 try{await C.downloads.save({filename:'비용_'+expLabel(expSel).replace(/\s+/g,'_')+'.csv',data:'﻿'+lines.join('\r\n')});n.hidden=true}
 catch(e){if(!e||e.code!=='declined')note(n,'bad',e&&e.code==='extension_not_enabled'?'이 화면에서는 CSV 파일을 내려받을 수 없습니다.':'표를 내려받지 못했습니다. 잠시 후 다시 시도해 주세요.')}

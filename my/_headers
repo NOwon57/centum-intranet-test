@@ -1,11 +1,17 @@
 # Cloudflare가 화면 파일에 붙이는 보안 머리말(v232). 배포 저장소에서는 이름이 _headers. GitHub Pages는 쓰지 않는다.
 # Cross-Origin-Opener-Policy · Origin-Agent-Cluster(v234): 홈페이지 · 의뢰인 조회 · 인트라넷이 서로의 창을 붙잡거나 같은 자리에서 돌지 않게 한다.
+# Content-Security-Policy(v237): 허용한 주소의 코드만 불러온다. {…} 자리는 build_deploy.py의 policy()가 판마다 채운다(무엇을 왜 허용하는지도 거기에 적혀 있다).
+# Permissions-Policy(v237): 카메라 · 위치 같은 것은 어느 화면도 쓰지 않는다. 마이크는 인트라넷의 통화 녹음에만.
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
-  Content-Security-Policy: frame-ancestors 'self'; object-src 'none'; base-uri 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-R20tW9gT6zKeTkNpym4T6g95LCz+2iQb9A1rePBcVjk=' 'sha256-gJUW8wf0MbKwndtH2r9YMDCgt4PXZNMxm6hHtSmUonE=' 'sha256-7xeGf7GGCp9LRTKYFNzAbx5/uMkrqZqeuX2qj/sFgV8=' https://test-my.centumlaw.kr/lib/ https://test-my.centumlaw.kr/pdfjs/; style-src 'unsafe-inline' https://fonts.googleapis.com/css2; font-src data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://tgnzmwvfvackjldwngxn.supabase.co; media-src 'self' data: blob:; frame-src 'none'; worker-src https://test-my.centumlaw.kr/sw.js https://test-my.centumlaw.kr/pdfjs/; child-src https://test-my.centumlaw.kr/sw.js https://test-my.centumlaw.kr/pdfjs/; form-action 'none'; frame-ancestors 'self'; object-src 'none'; base-uri 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=(), midi=(), display-capture=()
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=2592000
   Cross-Origin-Opener-Policy: same-origin
   Origin-Agent-Cluster: ?1
   X-Robots-Tag: noindex, nofollow
+/pdfjs/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'none'; script-src https://test-my.centumlaw.kr/pdfjs/ 'wasm-unsafe-eval'; connect-src https://test-my.centumlaw.kr/pdfjs/; form-action 'none'; frame-ancestors 'self'; object-src 'none'; base-uri 'none'

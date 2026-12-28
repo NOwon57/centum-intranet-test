@@ -74,9 +74,11 @@ else if (/^(image|text)\//.test(type)) h['Content-Security-Policy'] = "default-s
 if (nav && !open) { h['Content-Type'] = 'application/octet-stream'; h['Content-Disposition'] = "attachment; filename*=UTF-8''" + encodeURIComponent(await askName(id)); }
 return new Response(r.body, { status: 200, headers: h });
 }
+const ASCODE = /^(script|style|worker|sharedworker|serviceworker|audioworklet|paintworklet|xslt|manifest|font|json)$/;
 self.addEventListener('fetch', (e) => {
 const u = new URL(e.request.url);
 if (u.origin !== self.location.origin || !u.pathname.startsWith(PFX) || e.request.method !== 'GET') return;
+if (ASCODE.test(e.request.destination)) { e.respondWith(new Response('', { status: 403 })); return; }
 const id = u.pathname.slice(PFX.length);
 if (!/^[0-9a-f]{32}$/.test(id)) return;
 e.respondWith(getBlob(id).then((r) => guard(r, e.request, id)).catch(() => new Response('파일을 받지 못했습니다.', { status: 502, headers: { 'Content-Type': 'text/plain; charset=utf-8' } })));

@@ -1,9 +1,12 @@
 # Cloudflare가 화면 파일에 붙이는 보안 머리말(v232). 배포 저장소에서는 이름이 _headers. GitHub Pages는 쓰지 않는다.
 # Cross-Origin-Opener-Policy · Origin-Agent-Cluster(v234): 홈페이지 · 의뢰인 조회 · 인트라넷이 서로의 창을 붙잡거나 같은 자리에서 돌지 않게 한다.
+# Content-Security-Policy(v237): 허용한 주소의 코드만 불러온다. {…} 자리는 build_deploy.py의 policy()가 판마다 채운다(무엇을 왜 허용하는지도 거기에 적혀 있다).
+# Permissions-Policy(v237): 카메라 · 위치 같은 것은 어느 화면도 쓰지 않는다. 마이크는 인트라넷의 통화 녹음에만.
 /*
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
-  Content-Security-Policy: frame-ancestors 'self'; object-src 'none'; base-uri 'none'
+  Content-Security-Policy: default-src 'none'; script-src 'sha256-+Whcewmu6jQW2WCuyUUc7zDEMh0zBJ6PcADQZF4BmXA=' 'sha256-grswHer3UKi+VYzl2KKwDLATnBL0PrLK2ES6pYpz+XY=' 'sha256-roWizCuxipPAt+SxXqUhEY2vIJQqiyiqlgD3CxKFN50=' 'sha256-/RrH9JV/HviwxvyDxefqfpNRLbV8S4WCCMPcPz3wN0w=' 'sha256-dzS4biaQS+qNT/DSj5Y7i2JWMqvHbpeOJ44bUndtQDw=' 'sha256-pLC3Wy0yTqHMJadIqF9P6AMLZqrPmUL6pk7AI8E3i8c=' 'sha256-/cKtHSUdkt82W4EnujALcUoZxsMnp4iX94eBb/gwWpQ=' 'sha256-jKPvVdkZS5kiKnzVd1hpe3OOB54LwzHX6/L3n4C9xuU='; style-src 'unsafe-inline' https://fonts.googleapis.com/css2; font-src data: https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://tgnzmwvfvackjldwngxn.supabase.co/rest/v1/rpc/home_read https://tgnzmwvfvackjldwngxn.supabase.co/rest/v1/rpc/home_send https://tgnzmwvfvackjldwngxn.supabase.co/storage/v1/object/authenticated/blobs/; form-action 'none'; frame-ancestors 'self'; object-src 'none'; base-uri 'none'
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=(), midi=(), display-capture=()
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=2592000
   Cross-Origin-Opener-Policy: same-origin
