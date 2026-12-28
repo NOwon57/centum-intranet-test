@@ -1,5 +1,5 @@
 const SB_URL = 'https://tgnzmwvfvackjldwngxn.supabase.co';
-const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRnbnptd3ZmdmFja2psZHduZ3huIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NzY1NDEsImV4cCI6MjEwODI1MjU0MX0.YgpXVAHXFibMACKUxGV6UegoZMvTFwSFma_xkdjYHQU';
+const SB_KEY = 'sb_publishable_hLCcacnGFzGzgw79wc_NLg_SPJDeZnr';
 const TRK_FN = 'swift-endpoint';
 const BASE = new URL(self.registration.scope).pathname;
 const PFX = BASE + '_blob/';
@@ -29,7 +29,7 @@ let r = null;
 for (let turn = 0; turn < 2; turn++) {
 if (turn) await askKeys();
 for (const k of SEEN) {
-const a = await fetch(SB_URL + '/functions/v1/' + TRK_FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }, body: JSON.stringify({ action: 'url', key: k.key, id, pass: k.pass }) });
+const a = await fetch(SB_URL + '/functions/v1/' + TRK_FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SB_KEY }, body: JSON.stringify({ action: 'url', key: k.key, id, pass: k.pass }) });
 const b = a.ok ? await a.json().catch(() => null) : null;
 r = b && b.url ? await fetch(b.url) : new Response('', { status: 404 }); if (r.ok) return r;
 }

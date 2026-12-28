@@ -4506,7 +4506,7 @@ tr[data-fk] .pill--new{margin-left:14px}
   .adt__t td:nth-child(3){font-weight:600}
   .adt__t td:nth-child(1),.adt__t td:nth-child(5){color:var(--muted)}
   .adt__t td:empty{display:none}
-  .adt__bar .btn{width:100%}}</style></head><body><script>window.__SBX={"url": "https://tgnzmwvfvackjldwngxn.supabase.co", "key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRnbnptd3ZmdmFja2psZHduZ3huIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NzY1NDEsImV4cCI6MjEwODI1MjU0MX0.YgpXVAHXFibMACKUxGV6UegoZMvTFwSFma_xkdjYHQU", "app": "센텀 인트라넷 시험", "team": "centumlaw", "lib": ["lib/supabase-js.js", "lib/supabase-js.js?2"]};(function(c){c.base=new URL('.',location.href).pathname;window.__BL=c.base+'_blob/';window.__BLRE=new RegExp('^'+window.__BL.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')+'[0-9a-f]{32}$')})(window.__SBX);</script><script>(function () {
+  .adt__bar .btn{width:100%}}</style></head><body><script>window.__SBX={"url": "https://tgnzmwvfvackjldwngxn.supabase.co", "key": "sb_publishable_hLCcacnGFzGzgw79wc_NLg_SPJDeZnr", "app": "센텀 인트라넷 시험", "team": "centumlaw", "lib": ["lib/supabase-js.js", "lib/supabase-js.js?2"]};(function(c){c.base=new URL('.',location.href).pathname;window.__BL=c.base+'_blob/';window.__BLRE=new RegExp('^'+window.__BL.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')+'[0-9a-f]{32}$')})(window.__SBX);</script><script>(function () {
 'use strict';
 var PLACE={"site":"https://test.centumlaw.kr/","client":"https://test-my.centumlaw.kr/"};
 var CFG = window.__SBX;
@@ -4803,7 +4803,7 @@ function gateMsg(t, bad) { var n = gate.querySelector('.sbx-note'); n.textConten
 function showGate(mode) {
 if (!gate) {
 gate = el('div', { class: 'sbx-gate', id: 'sbxGate', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'sbxT' });
-gate.innerHTML = '<div class="sbx-card"><div class="sbx-brand">센텀 인트라넷 <span>시험 서버</span></div><h1 id="sbxT"></h1><p class="sbx-sub" id="sbxSub"></p>' +
+gate.innerHTML = '<div class="sbx-card"><div class="sbx-brand">센텀 인트라넷' + ' <span>시험 서버</span>' + '</div><h1 id="sbxT"></h1><p class="sbx-sub" id="sbxSub"></p>' +
 '<form class="sbx-form" id="sbxForm" novalidate>' +
 '<label class="sbx-f sbx-su"><span>초대 번호</span><input id="sbxInv" class="sbx-inv" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="예) K7M2-X9PA"></label>' +
 '<label class="sbx-f sbx-pw"><span>아이디</span><input id="sbxId" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="30" placeholder="영문 소문자·숫자 3~30자"></label>' +
@@ -4816,7 +4816,7 @@ gate.innerHTML = '<div class="sbx-card"><div class="sbx-brand">센텀 인트라�
 '<button class="sbx-btn" type="submit" id="sbxGo"></button></form><div class="sbx-form" id="sbxDev" hidden></div>' +
 '<button class="sbx-link" type="button" id="sbxSwap"></button>' +
 '<a class="sbx-link sbx-home" id="sbxHome">← 홈페이지로 돌아가기</a>' +
-'<p class="sbx-warn">시험용 서버입니다. 실제 의뢰인 자료는 넣지 마세요.</p></div>';
+'<p class="sbx-warn">시험용 서버입니다. 실제 의뢰인 자료는 넣지 마세요.</p>' + '</div>';
 document.body.appendChild(gate);
 gate.querySelector('#sbxSwap').addEventListener('click', function () {
 if (gate.dataset.mode === 'dev') { devOut(); return; }
@@ -12069,7 +12069,7 @@ w.appendChild(h('button',{class:'s4-idc__add',type:'button',id:'s4IdAdd',onclick
 ['dragenter','dragover'].forEach(function(ev){w.addEventListener(ev,function(e){if(!s4DragFiles(e))return;e.preventDefault();w.classList.add('is-over')})});w.addEventListener('dragleave',function(e){if(!w.contains(e.relatedTarget))w.classList.remove('is-over')});
 w.addEventListener('drop',function(e){if(!s4DragFiles(e))return;e.preventDefault();w.classList.remove('is-over');go([].slice.call(e.dataTransfer.files||[]))})}
 else if(!idf.length)w.appendChild(h('p',{class:'sub',style:'margin:0',text:'올린 신분증 사진이 없습니다.'}));
-box.appendChild(h('div',{class:'s4-hd s4-hd--sub'},h('h4',{text:'신분증 사진'}),h('span',{class:'sub',text:(idf.length?idf.length+'장 · ':'')+'담당자와 대표만 볼 수 있습니다 · 시험 서버에는 실제 신분증을 올리지 마세요'})));box.appendChild(w);box.appendChild(nt);return box}
+box.appendChild(h('div',{class:'s4-hd s4-hd--sub'},h('h4',{text:'신분증 사진'}),h('span',{class:'sub',text:(idf.length?idf.length+'장 · ':'')+'담당자와 대표만 볼 수 있습니다'+' · 시험 서버에는 실제 신분증을 올리지 마세요'})));box.appendChild(w);box.appendChild(nt);return box}
 function s4Retain(c,ok,pane){var pi=piOf(c),F=fee2Of(c),W=wonFull,nt=h('div',{class:'note',role:'status',hidden:true,id:'s4RetNt'}),sy=D.s4say;
 if(sy&&sy.id===c.id&&Date.now()-sy.at<6000)note(nt,sy.k,sy.t);
 function say(k,tx){D.s4say={id:c.id,k:k,t:tx,at:Date.now()};note($('#s4RetNt')||nt,k,tx)}
@@ -12093,7 +12093,7 @@ function tx(key,label,ph,off){var i=h('input',{class:'inp',maxlength:'120',place
 i.addEventListener('change',function(){var cc=caseRow(c.id)||c,v=i.value.trim(),u={pi:{}};if(v===piOf(cc)[key])return;u.pi[key]=v;s4Up(cc,s4Log(label+' '+(v?'고침':'지움'),u)).then(function(){if(key==='addr'||key==='addr2')s4CourtAuto(s4Merge(caseRow(c.id)||cc,u),say)}).catch(fail)});return i}
 var sm=h('input',{type:'checkbox','data-pi':'same','aria-label':'실거주지가 주민등록상 주소와 같음',disabled:!ok});sm.checked=pi.same;sm.addEventListener('change',function(){s4Up(caseRow(c.id)||c,{pi:{same:sm.checked}}).catch(fail)});
 var who=h('section',{class:'card s4-card s4-pi'},h('div',{class:'s4-hd'},h('h4',{text:'인적사항 · 주소'}),h('span',{class:'s4-sp'}),h('button',{class:'s4-link',type:'button','data-ro-ok':'1',text:'이름·연락처는 「기본 정보」에서 고치기',onclick:function(){cdTab('info')}})),
-h('div',{class:'s4-fg'},s4F4('이름',ro(c.client)),s4F4('주민등록번호',h('span',{class:'s4-rrn',title:pi.rrn&&!idOk(c)?'적힌 번호는 담당자와 대표만 보고 고칠 수 있습니다':null},ri,eye),bd?'생년월일 '+bd.replace(/-/g,'.')+' · '+(+pi.rrn.charAt(7)%2?'남':'여'):'시험 서버에는 실제 번호를 넣지 마세요'),s4F4('휴대폰',ro(c.phone)),s4F4('이메일',ro(c.email)),
+h('div',{class:'s4-fg'},s4F4('이름',ro(c.client)),s4F4('주민등록번호',h('span',{class:'s4-rrn',title:pi.rrn&&!idOk(c)?'적힌 번호는 담당자와 대표만 보고 고칠 수 있습니다':null},ri,eye),bd?'생년월일 '+bd.replace(/-/g,'.')+' · '+(+pi.rrn.charAt(7)%2?'남':'여'):'시험 서버에는 실제 번호를 넣지 마세요'||''),s4F4('휴대폰',ro(c.phone)),s4F4('이메일',ro(c.email)),
 s4F4('주민등록상 주소',tx('addr','주민등록상 주소','예) 부산광역시 연제구 법원로 00, 000동 000호'),null,'s4-f4--full'),
 s4F4('실거주지',tx('addr2','실거주지',pi.same?'주민등록상 주소와 같음':'실제로 사는 곳',pi.same),null,'s4-f4--full'),h('label',{class:'s4-chkl s4-f4--full'},sm,'실거주지가 주민등록상 주소와 같음')),nt);
 var rd=h('input',{class:'inp',type:'date','aria-label':'수임 계약일','data-pi':'rtdate',disabled:!ok});rd.value=fxIsD(obj(c.rt).date)?c.rt.date:'';rd.setAttribute('data-v',rd.value);

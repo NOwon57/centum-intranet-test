@@ -1,5 +1,5 @@
 const SB_URL = 'https://tgnzmwvfvackjldwngxn.supabase.co';
-const SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRnbnptd3ZmdmFja2psZHduZ3huIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NzY1NDEsImV4cCI6MjEwODI1MjU0MX0.YgpXVAHXFibMACKUxGV6UegoZMvTFwSFma_xkdjYHQU';
+const SB_KEY = 'sb_publishable_hLCcacnGFzGzgw79wc_NLg_SPJDeZnr';
 const BASE = new URL(self.registration.scope).pathname;
 const PFX = BASE + '_blob/';
 const CACHE = 'sbx-blobs-v3';
