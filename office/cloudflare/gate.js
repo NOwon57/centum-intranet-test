@@ -2,7 +2,7 @@
    · 화면 파일은 Cloudflare가 그대로 내준다. 맨 앞 주소(/)만 이 코드를 거친다: 어느 주소로 왔는지 가르고, http로 오면 https로 넘긴다.
    · test-device.centumlaw.kr 로 오면 이 컴퓨터가 낸 기기 인증서를 읽어 알려 준다. 우리 계정에서 만든 것인지는 Cloudflare가 확인해서 넘겨준다.
    · 로그인할 때 화면이 /check?n=<번호>(화면 안에서) 또는 /go?n=<번호>(다녀오기)로 물으면, 확인한 기기 번호에 도장을 찍어 준다(v236).
-     승인된 기기인지 정하는 것은 여기가 아니라 서울 Supabase다(auth-admin 함수가 도장을 확인 → 20261228_devices.sql의 device_seen).
+     승인된 기기인지 정하는 것은 여기가 아니라 서울 Supabase다(auth-admin 함수가 도장을 확인 → 20261228_security_5.sql의 device_seen).
    · 도장 찍는 열쇠 말고는 저장하는 것 없음. 로그인 정보와 의뢰인 자료는 이 길로 지나가지 않는다(화면이 서울 Supabase와 바로 주고받음). */
 const SITE = 'test-office.centumlaw.kr'; /* 인트라넷. 홈페이지와 의뢰인 조회는 이 관문을 거치지 않는다 */
 const GATE = 'test-device.centumlaw.kr';
@@ -57,10 +57,11 @@ async function stamp(env, d, n) {
   const now = Math.floor(Date.now() / 1000), z = Math.floor(new Date(d.until).getTime() / 1000);
   try { const r = await seal(env).fetch('https://seal/', { method: 'POST', body: JSON.stringify({ iss: 'https://' + GATE, sub: d.id, nonce: n, until: z || 0, iat: now, exp: now + 120 }) }); return r.ok ? await r.text() : ''; } catch (e) { console.error('도장', e && e.message); return ''; }
 }
-let KEYS = '';
+let KEYS = '', keysAt = 0;
+const KEEP = 300000; // 공개 열쇠는 5분만 기억한다(보관소를 부르는 횟수를 줄이면서, 열쇠를 바꾸면 곧 따라가게)
 async function keys(env) {
-  const h = { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' };
-  try { if (!KEYS) KEYS = await (await seal(env).fetch('https://seal/')).text(); return new Response(KEYS, { headers: h }); } catch (e) { console.error('공개 열쇠', e && e.message); return new Response('{"keys":[]}', { status: 503, headers: h }); }
+  try { if (Date.now() - keysAt > KEEP) { KEYS = await (await seal(env).fetch('https://seal/')).text(); keysAt = Date.now(); } } catch (e) { console.error('공개 열쇠', e && e.message); }
+  return new Response(KEYS || '{"keys":[]}', { status: KEYS ? 200 : 503, headers: { 'content-type': 'application/json', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' } });
 }
 /* 화면 안에서 되지 않는 브라우저를 위한 길: 이 주소에 잠깐 들렀다가 인트라넷으로 돌아간다. 도장은 주소의 # 뒤에 실어 이 기기의 화면에만 전한다(서버로 보내지지 않음) */
 async function go(req, env, u) {

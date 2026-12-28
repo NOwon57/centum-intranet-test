@@ -8,6 +8,7 @@
 .sbx-card h2{font-size:19px;margin-top:0}
 .sbx-sub{margin:0 0 18px;font-size:13.5px;line-height:1.6;color:#3b352f}
 .sbx-form{display:flex;flex-direction:column;gap:12px}
+.sbx-form[hidden]{display:none}
 .sbx-f{display:flex;flex-direction:column;gap:5px;font-size:13px;color:#3b352f}
 .sbx-f[hidden]{display:none}
 .sbx-f input{min-height:46px;padding:8px 14px;border:1px solid #e1d6cb;border-radius:10px;font:inherit;font-size:15.5px;color:#15120f;background:#fff;box-sizing:border-box}
@@ -57,6 +58,13 @@
 .sbx-enr .sbx-otp{display:block;width:100%;min-height:54px!important;margin-top:6px;padding:6px 14px;box-sizing:border-box;border:1px solid #e1d6cb;border-radius:10px;background:#fff;color:#15120f;font:inherit;font-size:23px!important;letter-spacing:.26em}
 .sbx-enr .sbx-otp:focus{outline:2px solid #a4551f;outline-offset:1px;border-color:#a4551f}
 .sbx-enr .sbx-row{margin-top:14px}
+
+.sbx-card h1:focus{outline:none}
+.sbx-code{padding:16px 0;border:1px solid #e9e1d9;border-radius:12px;text-align:center;font-size:40px;font-weight:700;letter-spacing:.22em;text-indent:.22em;font-variant-numeric:tabular-nums}
+.sbx-p{margin:4px 0 0;font-size:15px;line-height:1.6;color:#3b352f}
+.sbx-steps{margin:2px 0 6px;padding-left:22px;list-style:decimal;font-size:15.5px;line-height:1.6}
+.sbx-steps li{margin-bottom:7px;list-style:decimal}
+.sbx-steps a{color:#a4551f;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 @media (max-width:640px){.sbx-f input{font-size:16px}.sbx-enr{padding:22px 20px}.sbx-enr__q{gap:12px}.sbx-row{flex-wrap:wrap}}</style><style>:root{--fzs:0px;--fzm:0px;--fzl:0px}
 html.fz{--fzs:2px;--fzm:1.5px;--fzl:1px;--muted:#5c544d}
 :root{
@@ -4455,6 +4463,19 @@ tr[data-fk] .pill--new{margin-left:14px}
 .sec__ck{display:flex;gap:10px;align-items:flex-start;font-size:calc(13.5px + var(--fzs))}
 .sec__ck input{width:20px;height:20px;accent-color:var(--ink);margin-top:2px;flex:none}
 .sec__ck .sub{display:block;margin:2px 0 0}
+.sec__b{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.sec__w{margin:10px 0 0 30px;background:#fff8ec;border:1px solid #f0d3a8;padding:10px 14px;font-size:calc(13px + var(--fzs))}
+.dv__code{font-weight:700;letter-spacing:.14em;font-size:calc(18px + var(--fzl));line-height:1.5;background:#fcf1e8;padding:2px 12px;font-variant-numeric:tabular-nums}
+.dv__box{grid-column:1/-1;margin-top:14px;padding:14px 18px 4px;background:#faf6f2;border:1px solid var(--line)}
+.dv__t{font-size:calc(14px + var(--fzs));font-weight:700;padding-bottom:4px}
+.dv{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.dv>div:first-child{flex:1 1 300px;min-width:0}
+.dv__t+.dv{border-top:0}
+.dv b{font-size:calc(14px + var(--fzs));font-weight:600;overflow-wrap:anywhere}
+.dv--off b,.dv--off .cs__contact{color:#766d65}
+.dv .inp{width:min(260px,100%);height:40px;min-height:0;padding:4px 10px;font-size:calc(14px + var(--fzs))}
+.dv__box>.sub{margin:0;padding:10px 0 12px;border-top:1px solid var(--line)}
+.btn--line.dv__on,.btn--line.dv__on:hover{background:#fcf1e8;border-color:#a4551f;color:#a4551f}
 .adt__bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 12px;background:#fff8ec;border:1px solid #f0d3a8;padding:12px 16px;margin-bottom:12px;font-size:calc(13px + var(--fzs))}
 .adt__bar>span{flex:1 1 320px;min-width:0}
 .adt__bar--ok{background:none;border:0;padding:0 2px;color:var(--muted)}
@@ -4472,6 +4493,7 @@ tr[data-fk] .pill--new{margin-left:14px}
 .adt__more{padding:12px 14px 0}
 .adt__ft{margin:0;padding:12px 14px}
 @media (max-width:640px){
+  .sec__w{margin-left:0}.dv__box{padding:12px 14px 2px}.dv .cs__act{justify-content:flex-start}
   .adt__f{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .adt__f .inp,.adt__f input.inp{width:100%;min-width:0;font-size:16px}
   .adt__f #adtK,.adt__f #adtQ{grid-column:1/-1}
@@ -4484,7 +4506,7 @@ tr[data-fk] .pill--new{margin-left:14px}
   .adt__t td:nth-child(3){font-weight:600}
   .adt__t td:nth-child(1),.adt__t td:nth-child(5){color:var(--muted)}
   .adt__t td:empty{display:none}
-  .adt__bar .btn{width:100%}}</style></head><body><script>window.__SBX={"url": "https://tgnzmwvfvackjldwngxn.supabase.co", "key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRnbnptd3ZmdmFja2psZHduZ3huIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NzY1NDEsImV4cCI6MjEwODI1MjU0MX0.YgpXVAHXFibMACKUxGV6UegoZMvTFwSFma_xkdjYHQU", "app": "센텀 인트라넷 시험", "lib": ["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js", "https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"]};(function(c){c.base=new URL('.',location.href).pathname;window.__BL=c.base+'_blob/';window.__BLRE=new RegExp('^'+window.__BL.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')+'[0-9a-f]{32}$')})(window.__SBX);</script><script>(function () {
+  .adt__bar .btn{width:100%}}</style></head><body><script>window.__SBX={"url": "https://tgnzmwvfvackjldwngxn.supabase.co", "key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRnbnptd3ZmdmFja2psZHduZ3huIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTI2NzY1NDEsImV4cCI6MjEwODI1MjU0MX0.YgpXVAHXFibMACKUxGV6UegoZMvTFwSFma_xkdjYHQU", "app": "센텀 인트라넷 시험", "team": "centumlaw", "lib": ["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js", "https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js", "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"]};(function(c){c.base=new URL('.',location.href).pathname;window.__BL=c.base+'_blob/';window.__BLRE=new RegExp('^'+window.__BL.replace(/[.*+?^${}()|[\]\\\/]/g,'\\$&')+'[0-9a-f]{32}$')})(window.__SBX);</script><script>(function () {
 'use strict';
 var PLACE={"site":"https://test.centumlaw.kr/","client":"https://test-my.centumlaw.kr/"};
 var CFG = window.__SBX;
@@ -4498,6 +4520,16 @@ var TOKEN = null;
 var SRV = null;
 var HALF = '';
 var APP = CFG.app || '센텀 인트라넷';
+var DEVK = 'centum-sbx-dev';
+var BACK = '';
+var devN = '';
+var devTrip = false;
+var devOut = null;
+var devBusy = false;
+(function () {
+var m = /^#dev=([\w.-]{1,2000})$/.exec(location.hash); if (!m) return; devTrip = true; BACK = 'fail';
+try { history.replaceState(null, '', location.pathname + location.search); if (sessionStorage.getItem(DEVK)) BACK = m[1]; sessionStorage.removeItem(DEVK); } catch (e) {}
+})();
 function s4() { return !!(SRV && SRV.v >= 2); }
 var SEL = 'path,data,rev';
 var readyRes;
@@ -4585,6 +4617,7 @@ var PK = {};
 function poked(d) {
 var c = d && d.c || {}, was = PK, ks = Object.keys(c).filter(function (k) { return c[k] > (was[k] || 0); }); PK = Object.assign({}, was, c);
 if (ks.length) resync(function (p) { return ks.some(function (k) { return p === k || p.indexOf(k + '/') === 0; }); });
+if (ks.indexOf('~dev') >= 0) try { document.dispatchEvent(new CustomEvent('sbx-dev')); } catch (e) {}
 }
 function test(d, w) {
 var x = d[w[0]], v = w[2];
@@ -4716,6 +4749,8 @@ invite: function (name, role) { return call('invite_new', { p_name: name, p_role
 inviteCancel: function (id) { return call('invite_cancel', { p_id: id }); },
 mfaReset: function (uid) { return call('mfa_reset', { p_uid: uid }); },
 mfaAll: function (on) { return call('mfa_policy', { p_all: !!on }); },
+device: function (id, act, name) { return call('device_set', { p_id: id, p_do: act, p_name: name === undefined ? null : name }); },
+deviceOnly: function (on) { return call('device_policy', { p_on: !!on }); },
 log: function (q) { return call('audit_list', { p: q || {} }); },
 logMark: function () { return call('audit_mark'); }
 };
@@ -4778,12 +4813,13 @@ gate.innerHTML = '<div class="sbx-card"><div class="sbx-brand">센텀 인트라�
 '<label class="sbx-f sbx-mf"><span>6자리 번호</span><input id="sbxCode" class="sbx-otp" inputmode="numeric" autocomplete="one-time-code" maxlength="7"></label>' +
 '<label class="sbx-ck sbx-mf"><input type="checkbox" id="sbxKeep" checked><span id="sbxKeepT"></span></label>' +
 '<div class="sbx-note" role="status" hidden></div>' +
-'<button class="sbx-btn" type="submit" id="sbxGo"></button></form>' +
+'<button class="sbx-btn" type="submit" id="sbxGo"></button></form><div class="sbx-form" id="sbxDev" hidden></div>' +
 '<button class="sbx-link" type="button" id="sbxSwap"></button>' +
 '<a class="sbx-link sbx-home" id="sbxHome">← 홈페이지로 돌아가기</a>' +
 '<p class="sbx-warn">시험용 서버입니다. 실제 의뢰인 자료는 넣지 마세요.</p></div>';
 document.body.appendChild(gate);
 gate.querySelector('#sbxSwap').addEventListener('click', function () {
+if (gate.dataset.mode === 'dev') { devOut(); return; }
 if (gate.dataset.mode === 'mfa') {
 if (this.dataset.help) { endSession('logout'); return; }
 this.dataset.help = '1'; this.textContent = '다른 아이디로 로그인';
@@ -4798,6 +4834,7 @@ gate.querySelector('#sbxHome').href = PLACE.site || './';
 }
 gate.dataset.mode = mode; gate.hidden = false; document.documentElement.classList.add('sbx-locked');
 var up = mode === 'up', mf = mode === 'mfa', q = function (x) { return gate.querySelector(x); }, sub = q('#sbxSub'), swap = q('#sbxSwap');
+q('#sbxForm').hidden = mode === 'dev'; q('#sbxDev').hidden = mode !== 'dev'; if (mode === 'dev') return;
 q('#sbxT').textContent = up ? '가입하기' : mf ? '인증 번호' : '로그인';
 sub.textContent = up ? '대표에게 받은 초대 번호가 있어야 가입할 수 있습니다. 가입한 뒤 대표가 승인하면 들어올 수 있습니다.' : mf ? '휴대폰의 인증 앱을 열어 ' : '아이디와 비밀번호로 들어갑니다.';
 if (mf) { sub.appendChild(el('b', { text: APP })); sub.appendChild(document.createTextNode(' 아래에 보이는 6자리 번호를 적어 주세요.')); }
@@ -4840,7 +4877,7 @@ function trustMap() { try { var m = JSON.parse(lsGet(TRUSTK) || '{}') || {}; Obj
 function trustSet(t) { var m = trustMap(); if (t) m[UID] = [t, Date.now() + 12 * 3600000]; else delete m[UID]; try { localStorage.setItem(TRUSTK, JSON.stringify(m)); } catch (e) {} }
 async function trustIn() {
 var t = trustMap()[UID]; if (!t) return false;
-try { var r = await sb.rpc('mfa_open', { p_trust: t[0] }); if (r.error) return false; if (r.data.state === 'ok') return true; } catch (e) { return false; }
+try { var r = await sb.rpc('mfa_open', { p_trust: t[0] }); if (r.error) return false; if (r.data.state !== 'mfa') return true; } catch (e) { return false; }
 trustSet(null); return false;
 }
 function codeMsg(d) {
@@ -4863,6 +4900,98 @@ i.value = ''; i.focus(); gateMsg(codeMsg(r.data), true);
 } catch (x) { gateMsg(NONET, true); }
 finally { busy = false; btn.disabled = false; }
 }
+var APPS = { win: 'https://downloads.cloudflareclient.com/v1/download/windows/ga', mac: 'https://downloads.cloudflareclient.com/v1/download/macos/ga' };
+function phone() { return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (/Mac/.test(navigator.platform || '') && navigator.maxTouchPoints > 1); }
+function safari() { return /^Apple/.test(navigator.vendor || ''); }
+function missN(add) { try { var n = add ? (+sessionStorage.getItem(DEVK + '-n') || 0) + 1 : 0; if (n) sessionStorage.setItem(DEVK + '-n', String(n)); else sessionStorage.removeItem(DEVK + '-n'); return n; } catch (e) { return 1; } }
+function trip() { try { sessionStorage.setItem(DEVK, '1'); if (sessionStorage.getItem(DEVK) !== '1') return false; } catch (e) { return false; } devTrip = true; location.href = SRV.gate + '/go?n=' + devN; return true; }
+async function devAsk(ms, quiet) {
+var t = BACK, r, d, c, z; BACK = '';
+if (!t) {
+r = await sb.rpc('device_ask'); if (over(r)) return { state: 'over' };
+if (r.data && /^(mfa|enroll)$/.test(r.data.state)) { ending = true; location.reload(); return { state: 'over' }; }
+if (r.error || !r.data.n) return { state: r.data && r.data.why === 'rate' ? 'slow' : 'fail' };
+devN = r.data.n; c = new AbortController(); z = setTimeout(function () { c.abort(); }, ms);
+try {
+if (safari() && !quiet && !devTrip) { await fetch(SRV.gate + '/key', { mode: 'no-cors', credentials: 'omit', cache: 'no-store', signal: c.signal }); if (trip()) return new Promise(function () {}); }
+d = await (await fetch(SRV.gate + '/check?n=' + devN, { credentials: 'include', cache: 'no-store', signal: c.signal })).json();
+} catch (e) { return { state: 'down' }; } finally { clearTimeout(z); }
+t = d.t || (d.state !== 'ok' && d.state) || 'fail';
+}
+if (t.indexOf('.') < 0) return { state: t };
+r = await sb.functions.invoke('auth-admin', { body: { action: 'device', t: t } });
+return r.data && r.data.ok ? r.data : { state: 'fail' };
+}
+function devGate() {
+return new Promise(function (done) {
+var only = SRV.state === 'device', left = false, run = 0, timer = 0, looking = false, code = '';
+function act(t, fn, line) { var b = el('button', { class: 'sbx-btn' + (line ? ' sbx-btn--line' : ''), type: 'button', text: t }); b.addEventListener('click', fn); return b; }
+function card(t, sub, kids, link) {
+showGate('dev'); var box = gate.querySelector('#sbxDev'), h = gate.querySelector('#sbxT'); box.textContent = ''; kids.forEach(function (k) { if (k) box.appendChild(k); });
+h.textContent = t; gate.querySelector('#sbxSub').textContent = sub; gate.querySelector('#sbxSwap').textContent = link || '다른 아이디로 로그인'; devOut = link ? cancel : function () { endSession('logout'); };
+h.tabIndex = -1; try { h.focus({ preventScroll: true }); } catch (e) {}
+}
+function enter() {
+if (left) return; left = true; clearInterval(timer); missN(0);
+[].forEach.call(gate.querySelectorAll('#sbxDev .sbx-btn'), function (b) { b.disabled = true; b.textContent = '들어가는 중…'; }); done();
+}
+async function cancel() { left = true; clearInterval(timer); await Promise.race([sb.rpc('device_cancel').then(function () {}, function () {}), new Promise(function (r) { setTimeout(r, 3000); })]); endSession('logout'); }
+function ask() {
+var me = ++run, b = act('확인하는 중…', enter); b.disabled = true;
+card('이 컴퓨터를 확인합니다', '승인된 컴퓨터면 바로 들어갑니다.', [el('div', { class: 'sbx-note', text: '인증서를 고르는 창이 뜨면 목록에 있는 것을 골라 「확인」을 눌러 주세요.' }), b]);
+if (!only) setTimeout(function () { if (me === run && !left && b.isConnected) { b.disabled = false; b.textContent = '먼저 들어가기'; b.className = 'sbx-btn sbx-btn--line'; } }, 5000);
+Promise.race([devAsk(60000), new Promise(function (r) { setTimeout(function () { r({ state: 'down' }); }, 75000); })]).catch(function () { return { state: 'fail' }; }).then(function (d) { if (me === run) answer(d); });
+}
+function answer(d) {
+var s = d.state; if (s === 'over' || ending) return;
+if (s === 'off') { endSession('devoff'); return; }
+if (left) return;
+if (s === 'ok') { enter(); return; }
+if (s === 'wait') { waiting(d.code); return; }
+if (!only) { enter(); return; }
+if (!devTrip && devN && /^(none|bad|fail)$/.test(s) && trip()) return;
+refuse(s);
+}
+function waiting(c) {
+run++; code = c; var own = SRV.own;
+card(own ? '승인을 기다리는 중입니다' : '대표의 승인을 기다리는 중입니다', !own ? '처음 쓰는 컴퓨터입니다. 대표에게 아래 번호를 알려 주세요.' : only ? '처음 쓰는 컴퓨터입니다. 이미 승인된 컴퓨터의 「직원 관리」에서 아래 번호를 승인해 주세요.' : '처음 쓰는 컴퓨터입니다. 먼저 들어간 다음 「직원 관리」에서 아래 번호를 승인해 주세요.',
+[el('div', { class: 'sbx-code', id: 'sbxDevNo', text: code }), (only || !own) && el('p', { class: 'sbx-p', text: '승인되면 저절로 들어갑니다. 이 창을 닫지 마세요.' }), !only && act('먼저 들어가기', enter, true)], '요청 취소');
+clearInterval(timer); timer = setInterval(look, 3000);
+}
+async function look() {
+if (left || ending || looking) return; looking = true;
+try {
+var d = (await sb.rpc('device_poll')).data; if (!d || left || ending) return;
+if (d.dev === 'no') endSession('devno'); else if (d.dev === 'off') endSession('devoff');
+else if (!/^(ok|device)$/.test(d.state)) endSession(d.state === 'idle' ? 'idle' : 'again');
+else if (d.dev === 'ok' || (only && d.state === 'ok')) enter();
+else if (d.state === 'device' && !only) { only = true; waiting(d.code); }
+else if (d.code && d.code !== code) waiting(d.code);
+} catch (e) {} finally { looking = false; }
+}
+function refuse(s) {
+run++; clearInterval(timer);
+if (phone()) { card('등록되지 않은 휴대폰입니다', '사무소에 등록한 컴퓨터에서만 들어올 수 있습니다.', []); return; }
+var again = act('다시 확인', function () { devTrip = false; ask(); });
+if (/^(down|fail|slow|rate)$/.test(s)) {
+card(s === 'rate' ? '오늘은 더 요청할 수 없습니다' : '컴퓨터를 확인하지 못했습니다', s === 'rate' ? '승인 요청이 여러 번 있었습니다. 대표에게 알려 주시고 내일 다시 해 주세요.' : s === 'slow' ? '여러 번 눌러 잠시 쉬고 있습니다. 10분쯤 뒤에 다시 눌러 주세요.' : '확인하는 곳에 연결되지 않습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.', [again]); return;
+}
+var tx = function (t) { return document.createTextNode(t); }, n = missN(1);
+card('등록되지 않은 컴퓨터입니다', '사무소에 등록한 컴퓨터에서만 들어올 수 있습니다.', [el('ol', { class: 'sbx-steps' }, [
+el('li', {}, [el('a', { href: /Mac/.test(navigator.platform || navigator.userAgent) ? APPS.mac : APPS.win, target: '_blank', rel: 'noopener', text: 'Cloudflare 앱' }), tx('을 내려받아 설치합니다.')]),
+el('li', {}, [tx('앱에 '), el('b', { text: CFG.team }), tx('를 넣습니다.')]), el('li', { text: '사무소에 알려 준 이메일로 번호를 받아 넣습니다.' }), el('li', { text: '아래 단추를 누릅니다.' })]),
+n > 1 && el('div', { class: 'sbx-note', role: 'status', text: '앱을 설치했는데도 이 화면이 나오면 인터넷 창을 모두 닫았다가 다시 열어 주세요.' }), again]);
+}
+if (phone()) refuse('none'); else ask();
+});
+}
+async function devBack() {
+if (devBusy) return; devBusy = true; var d = {}; if (!phone()) try { d = await devAsk(20000, true); } catch (e) {}
+devBusy = false; if (ending) return;
+if (d.state === 'ok') { resyncAll(); return; } if (d.state === 'off') { endSession('devoff'); return; }
+ending = true; location.reload();
+}
+async function devWhy() { var r = null; try { r = (await sb.rpc('device_poll')).data; } catch (e) {} return r && r.dev === 'no' ? 'devno' : r && r.dev === 'off' ? 'devoff' : 'again'; }
 async function drawQr(box, text) {
 if (!window.qrcode) await loadScript([CFG.base + 'lib/qrcode.js']);
 var q = window.qrcode(0, 'L'), d = '', r, c, n; q.addData(text); q.make(); n = q.getModuleCount();
@@ -4986,7 +5115,9 @@ var warnBack = null;
 var recs = new Set();
 var OUTMSG = {
 idle: '6시간 동안 쓰지 않아 자동으로 로그아웃했습니다. 다시 로그인해 주세요.',
-again: '보안을 위해 다시 로그인해 주세요.'
+again: '보안을 위해 다시 로그인해 주세요.',
+devno: '대표가 이 컴퓨터의 요청을 거절했습니다. 다시 요청하려면 대표에게 먼저 알려 주세요.',
+devoff: '사용이 중지된 컴퓨터입니다. 대표에게 문의해 주세요.'
 };
 function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function setAct() { actMem = Date.now(); try { localStorage.setItem(ACTK, String(actMem)); } catch (e) {} }
@@ -5037,9 +5168,10 @@ if (SRV && Date.now() - pingAt > 5 * 60000) ping();
 }
 async function ping() {
 pingAt = Date.now(); var r; try { r = await sb.rpc('session_ping'); } catch (e) { return; }
-if (r.error || r.data === 'ok') return;
+if (r.error || r.data === 'ok' || ending) return;
 if (/^(mfa|enroll)$/.test(r.data)) { ending = true; location.reload(); return; }
-endSession(r.data === 'idle' ? 'idle' : 'again');
+if (r.data === 'device') { devBack(); return; }
+endSession(r.data === 'idle' ? 'idle' : r.data === 'closed' && SRV.gate ? await devWhy() : 'again');
 }
 var soonAt = 0;
 function checkSoon() { if (!SRV || ending || Date.now() - soonAt < 15000) return; soonAt = Date.now(); ping(); }
@@ -5070,11 +5202,14 @@ var s = (await sb.auth.getSession()).data.session;
 if (!s) { noLogin(); return; }
 TOKEN = s.access_token; UID = s.user.id;
 if (idleFor() >= IDLE) { endSession(lsGet(ACTK) ? 'idle' : 'again'); return; }
-for (var i = 0; ; i++) {
+for (var i = 0, tried = false; ; i++) {
 var so = await sb.rpc('session_open');
 if (!so.error) {
-SRV = so.data; if (SRV.state === 'mfa' && await trustIn()) SRV.state = 'ok';
+SRV = so.data; HALF = '';
+if (SRV.state === 'mfa' && !tried) { tried = true; if (await trustIn()) continue; }
 if (/^(mfa|enroll)$/.test(SRV.state)) { HALF = SRV.state; noLogin(); return; }
+if (SRV.state === 'device') { HALF = 'device'; await devGate(); continue; }
+if (SRV.state === 'ok' && SRV.gate && (SRV.ask || BACK) && !phone()) { await devGate(); if (SRV.only) continue; }
 if (SRV.state !== 'ok') { endSession(SRV.state === 'idle' ? 'idle' : 'again'); return; }
 SEL = 'rid,path,data,rev'; pingAt = Date.now(); break;
 }
@@ -5091,7 +5226,7 @@ OWNER = !!ow.data;
 await swReady(); swPost({ type: 'token', token: TOKEN });
 if (sb.realtime && sb.realtime.setAuth) sb.realtime.setAuth(TOKEN);
 startLive();
-document.documentElement.classList.remove('sbx-locked');
+document.documentElement.classList.remove('sbx-locked'); if (gate) gate.hidden = true;
 readyRes();
 var tries = 0, t = setInterval(function () { acctUi(); if (document.getElementById('sbxAcct') || ++tries > 60) clearInterval(t); }, 500);
 }
@@ -5141,6 +5276,7 @@ var tries = 0, t = setInterval(function () { acctUi(); if (document.getElementBy
       <button class="tab tab--x" role="tab" data-tab="alim" aria-selected="false">알림톡</button>
       <button class="tab tab--x" role="tab" data-tab="my" aria-selected="false">마이페이지</button>
       <button class="tab tab--x" role="tab" data-tab="staff" id="tabStaff" aria-selected="false" hidden>직원 관리 <span class="n" id="nStaff">0</span></button>
+      <button class="tab tab--x" role="tab" data-tab="audit" id="tabAudit" aria-selected="false" hidden>열람·접속 기록</button>
       <button class="tab tab-more" type="button" id="tabMore" aria-haspopup="true" aria-expanded="false" aria-controls="tabMenu">더 보기 <i id="tabMoreDot" hidden></i><span aria-hidden="true">▾</span></button>
     </div></div>
     <div class="tabmenu" id="tabMenu" role="menu" aria-label="다른 탭" hidden></div>
@@ -5441,12 +5577,17 @@ var tries = 0, t = setInterval(function () { acctUi(); if (document.getElementBy
         <div id="invWrap" hidden><h3 class="ptitle" style="margin-top:0">보낸 초대</h3><div class="inbox" id="invList"></div></div>
         <h3 class="ptitle" id="reqTitle" style="margin-top:0">승인 대기</h3>
         <div class="inbox" id="reqList"></div>
+        <div id="devWait" hidden><h3 class="ptitle">기기 승인 대기</h3><div class="inbox" id="devWaitList"></div></div>
         <h3 class="ptitle">직원 목록</h3>
         <div class="inbox" id="staffList"></div>
         <div id="secWrap" hidden></div>
         <h3 class="ptitle">계급별 권한</h3>
         <div class="card perm" id="permBox"></div>
-        <div id="adtWrap" hidden></div>
+      </section>
+      
+      <section class="panel" id="tab-audit" hidden>
+        <div class="panel__head"><h2>열람·접속 기록</h2><p>누가 언제 무엇을 열어 보고, 고치고, 받았는지 봅니다. 이 탭은 대표에게만 보입니다.</p></div>
+        <div id="adtWrap"></div>
       </section>
     </div>
   </div>
@@ -5854,9 +5995,10 @@ db.collection('pub').doc(ME).collection('left').onSnapshot(function(s){S.left={}
 pfSub(db);
 stSub(db);
 s4Sub(db);
-if(OWNER){$('#tabStaff').hidden=false;
+if(OWNER){$('#tabStaff').hidden=false;$('#tabAudit').hidden=!secOn();
 if(DEV)db.collection('staffreq').onSnapshot(function(s){S.reqs=rows(s);S.ready.reqs=1;renderStaff();loadProfiles(S.reqs.map(function(r){return r.id})).then(renderStaff)},onErr);
-if(store('centum.tab')==='staff')setTab('staff')}
+if(/^(staff|audit)$/.test(store('centum.tab')||''))setTab(store('centum.tab'));
+if(DEV)secLoad()}
 wsEnter();
 ensureKeys().then(function(){renderChans()});
 if(!C.assets){$('#upBtn').hidden=true;$('#upCat').hidden=true;$('#dropText').textContent='파일 올리기와 삭제는 편집 권한이 있는 계정에서만 할 수 있습니다. 올라온 파일은 아래에서 열어볼 수 있습니다.'}
@@ -5984,9 +6126,9 @@ if(!OWNER)return;renderPerm();
 var sc=!!(C&&C.sec),put=function(id,t){var e=$(id);if(e.textContent!==t)e.textContent=t};
 $('#staffToggle').hidden=!DEV;if(sc){put('#staffToggle','+ 직원 초대');put('#staffIntro','초대 번호를 받은 사람만 가입할 수 있고, 가입한 뒤 대표가 승인해야 들어올 수 있습니다.')}
 var sn=$('#staffDevNote');if(!sn){sn=h('div',{class:'note',id:'staffDevNote'});$('#reqList').before(sn)}sn.hidden=DEV;
-sn.textContent=DEV?'':sc?'직원 초대·승인, 계급 변경, 인증 초기화, 인사 정보는 대표 개발자 계정에서만 할 수 있습니다. 아래 「계급별 권한」은 지금 바로 바꿀 수 있습니다.':'직원 등록·승인, 계급 변경, 인사 정보는 지금은 대표 개발자 계정에서만 저장됩니다. 아래 「계급별 권한」은 지금 바로 바꿀 수 있습니다.';
+sn.textContent=DEV?'':sc?'직원 초대·승인, 계급 변경, 인증 초기화, '+(SEC.gate?'기기 승인, ':'')+'인사 정보는 대표 개발자 계정에서만 할 수 있습니다. 아래 「계급별 권한」은 지금 바로 바꿀 수 있습니다.':'직원 등록·승인, 계급 변경, 인사 정보는 지금은 대표 개발자 계정에서만 저장됩니다. 아래 「계급별 권한」은 지금 바로 바꿀 수 있습니다.';
 var pend=(S.reqs||[]).filter(function(r){return r.status==='pending'&&!S.staff[r.id]}).sort(function(a,b){return (a.at||0)-(b.at||0)});
-if(!DEV)pend=[];secSync(pend);invDraw();secDraw();var ns=$('#nStaff');ns.textContent=pend.length;ns.classList.toggle('hot',pend.length>0);
+if(!DEV)pend=[];secSync(pend);invDraw();secDraw();var ns=$('#nStaff'),nw=pend.length+dvWaitDraw();ns.textContent=nw;ns.classList.toggle('hot',nw>0);
 var rl=$('#reqList');rl.textContent='';
 if(!pend.length)rl.appendChild(h('div',{class:'empty',text:S.ready.reqs?'승인을 기다리는 신청이 없습니다.':'불러오는 중…'}));
 pend.forEach(function(r){var acct=P[r.id]&&P[r.id].name,su=SEC.users[r.id]||{};
@@ -5999,29 +6141,60 @@ h('button',{class:'btn btn--sm',type:'button',text:'승인',onclick:function(e){
 (sc&&!SEC.users[r.id]?secLoad():Promise.resolve()).then(function(){return C.db.collection('staff').doc(r.id).set({name:r.name||'',dept:r.dept||'',title:r.title||'',role:(SEC.users[r.id]||{}).role==='lawyer'?'lawyer':'staff',approvedAt:Date.now(),approvedBy:ME})}).then(function(){return C.db.collection('staffreq').doc(r.id).delete()}).catch(fail)}}),
 delBtn('반려',function(){C.db.collection('staffreq').doc(r.id).update({status:'rejected',rejectedAt:Date.now()}).catch(fail)})),
 r.note?h('p',{class:'cs__msg',text:r.note}):null))});
-var sl=$('#staffList');sl.textContent='';
-var RO={owner:0,chief:1,lawyer:2,staff:3};Object.keys(S.staff).sort(function(a,b){return RO[rankOf(a)]-RO[rankOf(b)]||nameOf(a).localeCompare(nameOf(b),'ko')}).forEach(function(uid){var st=S.staff[uid],rk=rankOf(uid),boss=rk==='owner'||rk==='chief'&&!DEV,mf=sc&&SEC.ok&&SEC.users[uid]?!!SEC.users[uid].mfa:null;
+var sl=$('#staffList'),ae=document.activeElement,sel=ae&&ae.id==='dvName'?[ae.selectionStart,ae.selectionEnd]:null;sl.textContent='';
+var RO={owner:0,chief:1,lawyer:2,staff:3};Object.keys(S.staff).sort(function(a,b){return RO[rankOf(a)]-RO[rankOf(b)]||nameOf(a).localeCompare(nameOf(b),'ko')}).forEach(function(uid){var st=S.staff[uid],rk=rankOf(uid),boss=rk==='owner'||rk==='chief'&&!DEV,mf=sc&&SEC.ok&&SEC.users[uid]?!!SEC.users[uid].mfa:null,
+dl=dvOf(uid),dn=dl.filter(function(d){return d.st!=='wait'}).length,dp=mf===null||!SEC.gate?'':dl.length>dn?'기기 승인 대기':dvOk(uid)?'':dn?'쓸 수 있는 기기 없음':'기기 없음',on=dn>0&&SEC.open===uid,
+db=dn?h('button',{class:'btn btn--sm btn--line'+(on?' dv__on':''),type:'button','data-dv':uid,'aria-expanded':on?'true':'false',text:'기기 '+dn+'대',onclick:function(){SEC.open=on?'':uid;SEC.edit='';renderStaff();var b=$('#staffList [data-dv="'+uid+'"]');if(b)b.focus()}}):null;
 sl.appendChild(h('article',{class:'card cs'},
-h('div',null,h('div',{class:'cs__hd'},h('h3',{text:nameOf(uid)}),h('span',{class:'pill'+(rk==='owner'||rk==='chief'?' pill--new':''),'data-rank':rk,text:RANK[rk]}),st.dept?h('span',{class:'pill',text:st.dept}):null,st.title?h('span',{class:'pill',text:st.title}):null,uid===ME?h('span',{class:'pill pill--done',text:'나'}):null,mf===null?null:h('span',{class:'pill '+(mf?'pill--done':'pill--warn'),'data-mfa':mf?'1':'0',text:mf?'2단계 인증 켬':'2단계 인증 안 함'})),
-h('div',{class:'cs__contact'},h('span',{text:'등록 '+fmtDate(st.approvedAt||0)}))),
-DEV?h('div',{class:'cs__act'},h('button',{class:'btn btn--sm',type:'button',text:'인사 정보',onclick:function(){openHr(uid)}}),h('button',{class:'btn btn--sm btn--line',type:'button',text:'수정',onclick:function(){openStaffForm(uid)}}),
+h('div',null,h('div',{class:'cs__hd'},h('h3',{text:nameOf(uid)}),h('span',{class:'pill'+(rk==='owner'||rk==='chief'?' pill--new':''),'data-rank':rk,text:RANK[rk]}),st.dept?h('span',{class:'pill',text:st.dept}):null,st.title?h('span',{class:'pill',text:st.title}):null,uid===ME?h('span',{class:'pill pill--done',text:'나'}):null,mf===null?null:h('span',{class:'pill '+(mf?'pill--done':'pill--warn'),'data-mfa':mf?'1':'0',text:mf?'2단계 인증 켬':'2단계 인증 안 함'}),dp?h('span',{class:'pill pill--warn','data-dvp':'1',text:dp}):null),
+h('div',{class:'cs__contact'},mf!==null&&SEC.users[uid].login?h('span',{text:'아이디 '+SEC.users[uid].login}):null,h('span',{text:'등록 '+fmtDate(st.approvedAt||0)}))),
+DEV?h('div',{class:'cs__act'},h('button',{class:'btn btn--sm',type:'button',text:'인사 정보',onclick:function(){openHr(uid)}}),db,h('button',{class:'btn btn--sm btn--line',type:'button',text:'수정',onclick:function(){openStaffForm(uid)}}),
 mf&&uid!==ME?armBtn('인증 초기화','한 번 더 누르면 초기화',function(){secMfaReset(uid)}):null,
-!boss&&uid!==ME?delBtn('등록 해제',function(){if(staffEdit===uid)closeStaffForm();C.db.collection('staff').doc(uid).delete().catch(fail)}):null):null))});
+!boss&&uid!==ME?delBtn('등록 해제',function(){if(staffEdit===uid)closeStaffForm();C.db.collection('staff').doc(uid).delete().catch(fail)}):null):db?h('div',{class:'cs__act'},db):null,on?dvPanel(uid):null))});
+if(sel&&$('#dvName')){$('#dvName').focus();$('#dvName').setSelectionRange(sel[0],sel[1])}
 }
-var SEC={ok:false,err:false,all:false,users:{},inv:[],raw:'',sig:null,p:null,again:false,t:0};
+var SEC={ok:false,err:false,all:false,gate:false,only:false,here:null,open:'',edit:'',draft:'',users:{},inv:[],raw:'',sig:null,p:null,again:false,t:0};
 function secOn(){return !!(OWNER&&C&&C.sec)}
 function secLoad(){if(!secOn())return Promise.resolve();if(SEC.p){SEC.again=true;return SEC.p}
-return SEC.p=Promise.all([C.sec.staff(),DEV?C.sec.invites():[]]).then(function(r){var g=JSON.stringify(r),same=SEC.ok&&!SEC.err&&g===SEC.raw;SEC.raw=g;SEC.all=!!(r[0]&&r[0].all);SEC.users=obj(r[0]&&r[0].users);SEC.inv=Array.isArray(r[1])?r[1]:[];SEC.ok=true;SEC.err=false;return same},function(){SEC.err=true})
+return SEC.p=Promise.all([C.sec.staff(),DEV?C.sec.invites():[]]).then(function(r){var g=JSON.stringify(r),same=SEC.ok&&!SEC.err&&g===SEC.raw;SEC.raw=g;var g0=obj(r[0]);SEC.all=!!g0.all;SEC.gate=!!g0.gate;SEC.only=!!g0.only;SEC.here=g0.here||null;SEC.users=obj(g0.users);SEC.inv=Array.isArray(r[1])?r[1]:[];SEC.ok=true;SEC.err=false;return same},function(){SEC.err=true})
 .then(function(same){SEC.p=null;var g=SEC.again;SEC.again=false;if(same)secDraw();else renderStaff();if(g)return secLoad()})}
-function secSoon(){clearTimeout(SEC.t);SEC.t=setTimeout(function(){secLoad();adtLoad()},300)}
+function secSoon(){clearTimeout(SEC.t);SEC.t=setTimeout(secLoad,300)}
 function secSync(pend){if(!secOn())return;var g=Object.keys(S.staff).sort().join()+'|'+pend.map(function(r){return r.id}).sort().join();if(g===SEC.sig)return;var first=SEC.sig===null;SEC.sig=g;if(!first&&!$('#tab-staff').hidden)secSoon()}
-function secTab(){if(!secOn())return;adtBuild();secLoad();adtLoad()}
 document.addEventListener('sbx-mfa',function(){if(!$('#tab-staff').hidden)secSoon()});
-function secTick(){if(secOn()&&SEC.ok&&!document.hidden&&!$('#tab-staff').hidden&&!$('#app').hidden)secLoad()}
+document.addEventListener('sbx-dev',function(){if(DEV)secLoad()});
+function secTick(){if(secOn()&&SEC.ok&&!SEC.edit&&!document.hidden&&!$('#tab-staff').hidden&&!$('#app').hidden)secLoad()}
 setInterval(secTick,30000);
 document.addEventListener('visibilitychange',secTick);
 function armBtn(label,arm,fn){var b=delBtn(label,fn,arm);b.className='btn btn--sm btn--line';return b}
 function secMfaReset(uid){var nm=nameOf(uid);C.sec.mfaReset(uid).then(function(){wsToast(nm+' 님의 2단계 인증을 초기화했습니다. 로그아웃되었고, '+(SEC.all?'다음에 로그인할 때 새 휴대폰을 등록합니다.':'이제 비밀번호만으로 들어옵니다. 「계정」에서 다시 등록하게 해 주세요.'))},function(){wsToast('초기화하지 못했습니다. 잠시 후 다시 시도해 주세요.')}).then(secSoon)}
+function dvOf(uid){var l=SEC.gate&&obj(SEC.users[uid]).dev;return Array.isArray(l)?l:[]}
+function dvOk(uid){return dvOf(uid).some(function(d){return d.st==='ok'})}
+function dvOs(u){u=String(u||'');return /Windows/.test(u)?'윈도우':/iPhone/.test(u)?'아이폰':/iPad/.test(u)?'아이패드':/Android/.test(u)?'안드로이드':/Macintosh|Mac OS X/.test(u)?'맥':/CrOS/.test(u)?'크롬북':/Linux/.test(u)?'리눅스':''}
+function dvName(d){var o=dvOs(d.ua);return d.name||(/^(윈도우|맥|리눅스)$/.test(o)?o+' 컴퓨터':o||'이름 없는 기기')}
+function dvDay(ms){return fmtDate(ms)===fmtDate(Date.now())?'오늘 '+fmtTime(ms):fmtDate(ms)}
+function dvWho(uid){var q=(S.reqs||[]).filter(function(r){return r.id===uid})[0];return S.staff[uid]?nameOf(uid):q&&q.name||obj(SEC.users[uid]).login||'직원'}
+function dvDo(b,uid,d,act,name){if(b)b.disabled=true;var w=dvWho(uid)+' 님의 ',it='「'+dvName(d)+'」';
+return C.sec.device(d.id,act,name).then(function(r){if(r&&r.ok){if(act==='name')SEC.edit='';wsToast({ok:w+'컴퓨터를 승인했습니다.',no:w+'요청을 거절했습니다. 그 컴퓨터는 로그아웃됩니다.',off:w+it+' 기기를 차단했습니다. 그 컴퓨터는 로그아웃됩니다.',on:w+it+' 기기를 다시 쓸 수 있게 했습니다.',name:'기기 이름을 바꿨습니다.'}[act])}
+else wsToast(r&&r.why==='self'?'지금 쓰시는 이 컴퓨터는 차단할 수 없습니다.':'그 사이에 달라진 기기입니다. 목록을 다시 불러옵니다.')},
+function(){wsToast('바꾸지 못했습니다. 잠시 후 다시 시도해 주세요.')}).then(function(){if(b)b.disabled=false;return secLoad()})}
+function dvWaitDraw(){var l=$('#devWaitList'),list=[];if(DEV&&secOn())Object.keys(SEC.users).forEach(function(u){dvOf(u).forEach(function(d){if(d.st==='wait')list.push([u,d])})});
+list.sort(function(a,b){return (a[1].ask||0)-(b[1].ask||0)});$('#devWait').hidden=!list.length;l.textContent='';
+list.forEach(function(x){var u=x[0],d=x[1],at=d.ask||Date.now(),day=dvDay(at);
+l.appendChild(h('article',{class:'card cs case--hot','data-dev':d.id},h('div',null,h('div',{class:'cs__hd'},h('h3',{text:dvWho(u)}),S.staff[u]?null:h('span',{class:'pill',text:'직원 승인 전'}),h('span',{class:'pill pill--warn',text:'처음 쓰는 컴퓨터'}),h('span',{class:'dv__code',text:d.code||''})),
+h('div',{class:'cs__contact'},h('span',{text:[(/^오늘/.test(day)?day:day+' '+fmtTime(at))+' 요청',dvOs(d.ua),adtUa(d.ua),'기기 번호 '+d.no].filter(Boolean).join(' · ')})),
+h('p',{class:'sub',style:'margin:6px 0 0',text:(u===ME?'로그인할 때 나온 번호와':'직원 화면에 나온 번호와')+' 같으면 승인해 주세요. 다르면 거절합니다.'})),
+h('div',{class:'cs__act'},h('button',{class:'btn btn--sm',type:'button',text:'승인',onclick:function(e){dvDo(e.currentTarget,u,d,'ok')}}),h('button',{class:'btn btn--sm btn--ghost',type:'button',text:'거절',onclick:function(e){dvDo(e.currentTarget,u,d,'no')}}))))});
+return list.length}
+function dvPanel(uid){var box=h('div',{class:'dv__box'},h('div',{class:'dv__t',text:nameOf(uid)+' 님의 기기'})),off=false;
+dvOf(uid).forEach(function(d){if(d.st==='wait')return;var no=d.st==='off',here=d.id===SEC.here,ed=DEV&&SEC.edit===d.id,left=d.until?Math.ceil((d.until-Date.now())/864e5):99,ln=function(t,k,fn){return h('button',{class:'btn btn--sm btn--line',type:'button','data-k':k,text:t,onclick:fn})},
+quit=function(){SEC.edit='';renderStaff();var b=$('#staffList [data-dev="'+d.id+'"] [data-k="name"]');if(b)b.focus()},save=function(b){dvDo(b,uid,d,'name',SEC.draft.trim())},inp=null;off=off||no;
+if(ed){inp=h('input',{class:'inp',id:'dvName',maxlength:'30',autocomplete:'off',placeholder:'예) 사무실 컴퓨터','aria-label':'기기 이름'});inp.value=SEC.draft;inp.addEventListener('input',function(){SEC.draft=inp.value});inp.addEventListener('keydown',function(e){if(e.isComposing)return;if(e.key==='Enter'){e.preventDefault();save()}else if(e.key==='Escape')quit()})}
+box.appendChild(h('div',{class:'dv'+(no?' dv--off':''),'data-dev':d.id},
+h('div',null,h('div',{class:'cs__hd'},inp||h('b',{text:dvName(d)}),h('span',{class:'pill'+(no?'':' pill--done'),text:no?'차단함':'승인함'}),here?h('span',{class:'pill',text:'지금 이 컴퓨터'}):null,!no&&left<=30?h('span',{class:'pill pill--warn',text:left>0?'인증서 '+left+'일 남음':'인증서 기한 지남'}):null),
+h('div',{class:'cs__contact'},h('span',{text:'기기 번호 '+d.no}),d.ok?h('span',{text:'승인 '+fmtDate(d.ok)}):null,h('span',{text:'마지막 로그인 '+(d.last?dvDay(d.last):'없음')}))),
+!DEV?null:h('div',{class:'cs__act'},ed?[ln('저장','save',function(e){save(e.currentTarget)}),ln('취소','quit',quit)]:no?ln('다시 허용','on',function(e){dvDo(e.currentTarget,uid,d,'on')}):[ln('이름 바꾸기','name',function(){SEC.edit=d.id;SEC.draft=d.name||'';renderStaff();$('#dvName').focus()}),here?null:armBtn('차단','한 번 더 누르면 차단',function(){dvDo(null,uid,d,'off')})])))});
+if(off&&!SEC.only)box.appendChild(h('p',{class:'sub',text:'차단한 컴퓨터를 완전히 막으려면 아래 「승인한 기기에서만 들어올 수 있게 하기」도 켜야 합니다.'}));
+return box}
 var invForm=$('#invForm');
 function invOpen(on){invForm.hidden=!on;$('#staffToggle').setAttribute('aria-expanded',on?'true':'false');$('#ivNote').hidden=true;if(on){closeStaffForm();$('#ivName').value='';$('#ivRole').value='staff';$('#ivName').focus()}}
 $('#ivCancel').addEventListener('click',function(){invOpen(false)});
@@ -6037,16 +6210,23 @@ h('div',{class:'cs__contact',style:'user-select:text'},h('span',{text:(d.getMont
 h('div',{class:'cs__act'},h('button',{class:'btn btn--sm',type:'button',text:'번호 복사',onclick:function(e){rtCopy(v.code,e.currentTarget)}}),
 armBtn('초대 취소','한 번 더 누르면 취소',function(){C.sec.inviteCancel(v.id).then(function(){SEC.inv=SEC.inv.filter(function(x){return x.id!==v.id});invDraw()},function(){wsToast('초대를 취소하지 못했습니다. 잠시 후 다시 시도해 주세요.')}).then(secSoon)}))))})}
 function secDraw(){var w=$('#secWrap'),on=secOn()&&(SEC.ok||SEC.err);w.hidden=!on;if(!on)return;
-if(!w.firstChild){var cb=h('input',{type:'checkbox',id:'secAll'});
+if(!w.firstChild){var cb=h('input',{type:'checkbox',id:'secAll'}),cd=h('input',{type:'checkbox',id:'secDev'});
+cd.addEventListener('change',function(){var v=cd.checked;cd.disabled=true;C.sec.deviceOnly(v).then(function(r){if(r&&r.ok){SEC.only=v;wsToast(v?'이제 승인한 기기에서만 들어올 수 있습니다.':'이제 승인하지 않은 기기에서도 들어올 수 있습니다.')}else wsToast(r&&r.why==='self'?'지금 쓰시는 컴퓨터를 먼저 승인해 주세요.':'기기를 확인하는 곳이 아직 정해지지 않았습니다.')},function(){wsToast('바꾸지 못했습니다. 잠시 후 다시 시도해 주세요.')}).then(function(){secDraw();secSoon()})});
 cb.addEventListener('change',function(){var v=cb.checked;cb.disabled=true;C.sec.mfaAll(v).then(function(){SEC.all=v;wsToast(v?'이제 모든 직원이 2단계 인증을 해야 들어올 수 있습니다.':'2단계 인증을 등록한 사람만 번호를 묻습니다.')},function(){cb.checked=!v;wsToast('바꾸지 못했습니다. 잠시 후 다시 시도해 주세요.')}).then(function(){cb.disabled=!DEV;secSoon()})});
 w.appendChild(h('h3',{class:'ptitle',text:'로그인 보안'}));
-w.appendChild(h('div',{class:'card sec__c'},h('label',{class:'sec__ck'},cb,h('span',null,h('b',{text:'모든 직원이 2단계 인증을 해야 들어올 수 있게 하기'}),h('span',{class:'sub',id:'secAllT'})))))}
+w.appendChild(h('div',{class:'card sec__c'},h('label',{class:'sec__ck'},cb,h('span',null,h('b',{text:'모든 직원이 2단계 인증을 해야 들어올 수 있게 하기'}),h('span',{class:'sub',id:'secAllT'}))),
+h('div',{class:'sec__b',id:'secDevB'},h('label',{class:'sec__ck'},cd,h('span',null,h('b',{text:'승인한 기기에서만 들어올 수 있게 하기'}),h('span',{class:'sub',id:'secDevT'}))),h('div',{class:'sec__w',id:'secDevW',role:'status'}))))}
 $('#secAll').checked=SEC.all;$('#secAll').disabled=!DEV||!SEC.ok;
+var mine=dvOf(ME).some(function(d){return d.id===SEC.here&&d.st==='ok'}),none=Object.keys(S.staff).filter(function(u){return SEC.users[u]&&!dvOk(u)}).map(nameOf).sort(function(a,b){return a.localeCompare(b,'ko')}),nt=none.slice(0,6).join(', ')+(none.length>6?' 외 '+(none.length-6)+'명':'');
+$('#secDevB').hidden=!SEC.ok||!SEC.gate;$('#secDev').checked=SEC.only;$('#secDev').disabled=!DEV||!SEC.ok||!SEC.only&&!mine;
+$('#secDevT').textContent='켜면 승인하지 않은 기기에서는 비밀번호와 인증 번호가 맞아도 들어올 수 없습니다. 휴대폰은 아직 등록할 수 없어서, 켜면 휴대폰으로도 들어올 수 없습니다. 지금 쓰시는 컴퓨터가 승인된 기기일 때만 켤 수 있습니다.'+(!DEV?' 이 설정은 대표 개발자만 바꿀 수 있습니다.':!SEC.only&&!mine?' 지금 이 컴퓨터는 아직 승인된 기기가 아닙니다.':'');
+$('#secDevW').hidden=!none.length;$('#secDevW').textContent=SEC.only?'승인한 기기가 없어 지금 들어올 수 없는 직원이 있습니다: '+nt+'.':'아직 등록한 기기가 없는 직원이 있습니다: '+nt+'. 모두 등록한 뒤에 켜 주세요.';
 $('#secAllT').textContent=!SEC.ok?'지금 상태를 불러오지 못했습니다. 페이지를 새로 고쳐 주세요.':'켜면 아직 등록하지 않은 직원은 다음 로그인 때 등록 화면이 먼저 나옵니다. 휴대폰을 바꾸거나 잃어버리면 대표가 「인증 초기화」를 눌러 줍니다.'+(DEV?'':' 이 설정은 대표 개발자만 바꿀 수 있습니다.')}
 var ADT={m:'',uid:'',kind:'',q:'',flag:false,rows:[],n:0,f:0,first:'',mark:null,last:null,seq:0,who:{},t:0,ok:false,err:false,busy:false};
 var ADT_KIND=[['','모든 기록'],['login','로그인·로그아웃'],['view','열어 봄'],['down','내려받기'],['edit','등록·고침'],['del','지움'],['trk','의뢰인 조회'],['cfg','직원·설정']];
-var ADT_FLAG={many:'많이 받음',deny:'권한 없음',wrong:'여러 번 틀림',pw:'번호 확인 안 함'};
-var ADT_ACT={login:'로그인','login.pw':'비밀번호만 넣은 로그인',logout:'로그아웃','mfa.on':'2단계 인증 등록','mfa.off':'2단계 인증 끔','mfa.lock':'인증 번호 여러 번 틀림','mfa.reset':'2단계 인증 초기화','mfa.policy':'모든 직원 2단계 인증 설정','pw.set':'비밀번호 바꿈','pw.reset':'비밀번호 초기화','pw.blocked':'비밀번호 바꾸기 막음',
+var ADT_FLAG={many:'많이 받음',deny:'권한 없음',wrong:'여러 번 틀림',pw:'번호 확인 안 함',dev:'기기 확인 안 됨'};
+var ADT_ACT={login:'로그인','login.pw':'비밀번호만 넣은 로그인',logout:'로그아웃','mfa.on':'2단계 인증 등록','mfa.off':'2단계 인증 끔','mfa.lock':'인증 번호 여러 번 틀림','mfa.reset':'2단계 인증 초기화','mfa.policy':'모든 직원 2단계 인증 설정','pw.set':'비밀번호 바꿈','pw.reset':'비밀번호 초기화','pw.blocked':'비밀번호 바꾸기 막음','login.dev':'기기 확인에서 멈춘 로그인',
+'dev.ask':'새 기기 승인 요청','dev.cancel':'기기 승인 요청 취소','dev.denied':'차단한 기기로 로그인 시도','dev.ok':'기기 승인','dev.no':'기기 승인 거절','dev.off':'기기 차단','dev.on':'기기 다시 허용','dev.name':'기기 이름 바꿈','dev.policy':'승인한 기기에서만 설정',
 'invite.new':'직원 초대','invite.cancel':'초대 취소',signup:'초대 번호로 가입','staff.add':'직원 등록','staff.remove':'직원 등록 해제','staff.role':'계급 바꿈',perm:'권한표 바꿈',office:'사무실 정보 고침',
 add:'등록',edit:'고침',open:'업무 카드 열기',sheet:'정리표 받기',files:'파일 묶음 받기','rrn.view':'주민등록번호 전체 보기','rrn.denied':'주민등록번호 보기 거절됨','rrn.set':'주민등록번호 적음','rrn.clear':'주민등록번호 지움',
 'id.view':'신분증 사진 열기','id.denied':'신분증 사진 열기 거절됨','id.set':'신분증 사진 올림','id.clear':'신분증 사진 지움','case.delete':'업무 삭제','casefile.delete':'파일 지움','files.delete':'파일함 파일 지움','consult.delete':'상담을 보관함으로 옮김','consultations.delete':'상담 완전 삭제','money.delete':'장부 기록 지움',
@@ -6063,12 +6243,15 @@ function adtWhat(r){var N=obj(r.note),nm=(r.names||[]).filter(Boolean),p=String(
 one=c?String(c.title||'').trim()||((c.client||'')+' '+String(c.type||'').replace(/ 신청$/,'')).trim():(nm[0]||'')+(nm[0]&&/^consultations\//.test(p)?' 상담':''),mn=N.min?whoMin(N.min)+' 동안 막힘':'';
 if(r.n>1)return [r.n+'건',r.act==='sheet'?(r.nf===r.n?'번호 전체':r.nf?'번호 전체 '+r.nf+'건':/뒷자리 가림/.test(how)?'뒷자리 가림':''):/\.denied$/.test(r.act)?'담당 아님':r.n<4?nm.join(', '):nm[0]?nm[0]+' 외':''];
 switch(r.act){
-case 'login':return [{code:'2단계 인증 확인',trust:'이 컴퓨터 기억',new:'2단계 인증 처음 등록'}[N.mfa]||'비밀번호만',''];
+case 'login':return [{code:'2단계 인증 확인',trust:'이 컴퓨터 기억',new:'2단계 인증 처음 등록'}[N.mfa]||'비밀번호만',N.dev?'기기 '+N.dev:''];
 case 'login.pw':return ['인증 번호를 넣지 않음',''];
+case 'login.dev':return ['승인한 기기가 아니어서 들어오지 못함',''];
+case 'dev.off':if(N.why==='staff')return [one,'등록 해제와 함께 '+(N.n||1)+'대'];
+case 'dev.ask':case 'dev.cancel':case 'dev.denied':case 'dev.ok':case 'dev.no':case 'dev.on':case 'dev.name':return [one||'기기 '+(N.no||''),[one&&N.no?'기기 '+N.no:'',N.name||''].filter(Boolean).join(' · ')];
 case 'logout':return [N.why==='idle'?'오래 쓰지 않아 저절로':N.why==='cap'?'기간이 끝나 저절로':'',''];
 case 'mfa.on':return [N.again?'새 휴대폰으로 바꿈':'',''];
 case 'mfa.lock':return [mn,''];
-case 'mfa.policy':return [N.on?'켬':'끔',''];
+case 'mfa.policy':case 'dev.policy':return [N.on?'켬':'끔',N.by==='dashboard'?'Supabase 화면에서':''];
 case 'mfa.reset':case 'pw.reset':return [one,N.by==='dashboard'?'Supabase 화면에서':''];
 case 'invite.new':case 'staff.add':case 'staff.remove':return [one,rk];
 case 'signup':return [one,(rk||'')+(N.inv&&N.inv!==one?(rk?' · ':'')+'초대한 이름 '+N.inv:'')];
@@ -6087,10 +6270,11 @@ case 'trk.open':return [one,N.by==='phone'?'휴대폰 번호로':'생년월일�
 case 'trk.lock':return [one,mn];
 case 'audit.mark':case 'audit.export':return [adtYm(N.month),'']}
 return [one,'']}
-function adtBuild(){var w=$('#adtWrap');w.hidden=false;if(w.firstChild)return;ADT.m=adtNow();
+function adtTab(){if(!secOn())return;adtBuild();adtLoad()}
+function adtBuild(){var w=$('#adtWrap');if(w.firstChild)return;ADT.m=adtNow();
 var sel=function(id,lb){return h('select',{class:'inp',id:id,'aria-label':lb})},go=function(k){return function(e){ADT[k]=e.target.value;adtLoad()}},
 th=['일시','직원','한 일','대상','접속한 곳'].map(function(t){return h('th',{text:t})});
-w.appendChild(h('h3',{class:'ptitle',text:'열람·접속 기록'}));w.appendChild(h('div',{class:'adt__bar',id:'adtBar',hidden:true}));
+w.appendChild(h('div',{class:'adt__bar',id:'adtBar',hidden:true}));
 w.appendChild(h('div',{class:'adt__f'},sel('adtM','달 고르기'),sel('adtU','직원 고르기'),sel('adtK','기록 종류 고르기'),h('input',{class:'inp',id:'adtQ',type:'search',maxlength:'40',autocomplete:'off',placeholder:'의뢰인 이름으로 찾기','aria-label':'의뢰인 이름으로 찾기'}),
 h('button',{class:'btn btn--sm btn--line',type:'button',id:'adtF','aria-pressed':'false',text:'확인할 것만 보기',onclick:function(){ADT.flag=!ADT.flag;adtLoad()}}),h('button',{class:'btn btn--sm btn--line',type:'button',id:'adtX',text:'엑셀로 받기',onclick:function(e){adtExcel(e.currentTarget)}})));
 w.appendChild(h('div',{class:'card adt__card'},h('div',{class:'tblwrap'},h('table',{class:'tbl adt__t'},h('thead',null,h('tr',null,th)),h('tbody',{id:'adtRows'}))),h('div',{class:'empty',id:'adtNo',role:'status',text:'불러오는 중…'}),
@@ -8314,12 +8498,12 @@ else upd[e.f]=v||'';
 await C.db.collection('cases').doc(c.id).update(upd);await syncTrack(Object.assign({},c,upd));await caseLog(c,[{f:e.f,from:cur,to:v}],'restore')}
 (function(){var c=$('#calTask');c.checked=store('centum.caltask')!=='0';c.addEventListener('change',function(){store('centum.caltask',c.checked?'1':'0');renderCal()})})();
 (function(){var c=$('#calCase4');if(!c)return;c.checked=store('centum.calcase')!=='0';c.addEventListener('change',function(){store('centum.calcase',c.checked?'1':'0');renderCal()})})();
-function setTab(t,keep){if(t==='staff'&&!OWNER){t='inbox';keep=true}if(t==='stats'&&!statsOk()){t='inbox';keep=true}
+function setTab(t,keep){if(t==='staff'&&!OWNER||t==='audit'&&!secOn()){t='inbox';keep=true}if(t==='stats'&&!statsOk()){t='inbox';keep=true}
 $$('.tab').forEach(function(b){b.setAttribute('aria-selected',b.dataset.tab===t?'true':'false');
 if(b.dataset.tab===t&&b.offsetWidth){var tw=b.parentNode,l=b.getBoundingClientRect().left-tw.getBoundingClientRect().left+tw.scrollLeft;if(l<tw.scrollLeft+24)tw.scrollLeft=Math.max(0,l-24);else if(l+b.offsetWidth>tw.scrollLeft+tw.clientWidth-24)tw.scrollLeft=l+b.offsetWidth-tw.clientWidth+24}});
-['today','stats','cases','ws','cal','chat','drive','exp','inbox','posts','alim','my','staff'].forEach(function(n){$('#tab-'+n).hidden=n!==t});if(!keep)store('centum.tab',t);if(t==='today')setTimeout(tdRender,0);setTimeout(introSync,0);document.body.classList.toggle('is-tab-ws',t==='ws');
+['today','stats','cases','ws','cal','chat','drive','exp','inbox','posts','alim','my','staff','audit'].forEach(function(n){$('#tab-'+n).hidden=n!==t});if(!keep)store('centum.tab',t);if(t==='today')setTimeout(tdRender,0);setTimeout(introSync,0);document.body.classList.toggle('is-tab-ws',t==='ws');
 if(t==='chat'){if(chatMobQ())chatMobSet('list');chatBack();if(Object.keys(S.staff).length>ROOM_SUBS)syncRoomSubs()}
-if(t==='staff')secTab();if(t==='exp')expPoll();if(t==='my')loadMyProf();if(t==='stats'){STX.grow=1;stSoon(1)}if(t==='ws'&&ME&&C&&C.db){renderWs(WS.mode==='note');wsLoadTpls().then(function(){renderWs()});if(WS.mode==='note')wsLoadShared()}
+if(t==='staff')secLoad();if(t==='audit')adtTab();if(t==='exp')expPoll();if(t==='my')loadMyProf();if(t==='stats'){STX.grow=1;stSoon(1)}if(t==='ws'&&ME&&C&&C.db){renderWs(WS.mode==='note');wsLoadTpls().then(function(){renderWs()});if(WS.mode==='note')wsLoadShared()}
 renderChans();mmPlace();if(t==='my')mmCfgDraw();tabsSync()}
 $$('.tab[data-tab]').forEach(function(b){b.addEventListener('click',function(){setTab(b.dataset.tab)})});
 function tabsAll(){return store('centum.tabsall')==='1'}
