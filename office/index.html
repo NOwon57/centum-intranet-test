@@ -1529,6 +1529,9 @@ textarea.inp{min-height:130px;resize:vertical;line-height:1.6}
 .cap__hint{flex-basis:100%;font-size:calc(13px + var(--fzs));color:var(--muted);margin:0}
 .cap__hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
 .form__foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.human{position:absolute;pointer-events:none}
+.human.is-on{position:static;pointer-events:auto;flex-basis:100%;margin-inline:min(0px,calc((100% - 300px)/2))}
+.human.is-s{margin-inline:0}
 .note{font-size:calc(14px + var(--fzs));padding:12px 14px;border:1px solid var(--line);flex:1 1 240px}
 .note--ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
 .note--bad{background:var(--danger-soft);border-color:var(--danger);color:var(--danger)}
@@ -5864,8 +5867,8 @@ var c={db:r[0],user:r[1],assets:r[2],downloads:r[3],secret:r[4],sec:r[5],trk:r[6
 if(c.user){c.me=await c.user.me();c.canWrite=await c.user.can('data.write')}
 C=c;return c});return ctxP}
 getCtx();
-var CF_KEYS=[['email','이메일'],['date','연락 받기 편한 날짜'],['time','연락 받기 편한 시간'],['message','상담 동기 및 내용'],['ref','어떻게 알고 오셨나요? (유입 경로, 선택)'],['cap','보안문자']];
-var CF_DEF={email:false,date:false,time:false,message:false,ref:false,cap:true};
+var CF_KEYS=[['email','이메일'],['date','연락 받기 편한 날짜'],['time','연락 받기 편한 시간'],['message','상담 동기 및 내용'],['ref','어떻게 알고 오셨나요? (유입 경로, 선택)']];
+var CF_DEF={email:false,date:false,time:false,message:false,ref:false};
 var CFM=Object.assign({},CF_DEF);
 function cfOn(k){return CFM[k]!==false}
 function applyCf(cfg){CFM=Object.assign({},CF_DEF,cfg&&typeof cfg==='object'?cfg:{});

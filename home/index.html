@@ -44,7 +44,6 @@ body{letter-spacing:-.01em}
 .btn--apricot:hover{background:var(--paper);border-color:var(--paper)}
 .btn--ghost{background:transparent;color:inherit;border-color:currentColor}
 .btn--ghost:hover{background:var(--apricot);border-color:var(--apricot);color:var(--ink)}
-.btn--sm{min-height:34px;padding:0 12px;font-size:calc(13px + var(--fzs))}
 .btn--line{background:var(--paper);color:var(--ink);border-color:var(--line)}
 .btn--line:hover{background:var(--apricot-soft);border-color:var(--apricot);color:var(--ink)}
 .btn[disabled]{opacity:.5;cursor:default}
@@ -642,13 +641,13 @@ textarea.inp{min-height:130px;resize:vertical;line-height:1.6}
 .agree{display:flex;gap:10px;align-items:flex-start;font-size:calc(13px + var(--fzs));color:var(--ink-2);line-height:1.6}
 .agree input{margin-top:4px;accent-color:var(--ink);width:16px;height:16px;flex:none}
 .cap{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 14px}
-.cap__img{display:flex;align-items:center;gap:8px}
 .cap canvas{display:block;width:180px;height:60px;border:1px solid var(--line);background:#f6f1ec;user-select:none}
 .cap .field{flex:1 1 180px;min-width:0;max-width:260px}
 .cap .inp{text-transform:uppercase;letter-spacing:.2em;font-variant-numeric:tabular-nums}
-.cap__hint{flex-basis:100%;font-size:calc(13px + var(--fzs));color:var(--muted);margin:0}
-.cap__hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
 .form__foot{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.human{position:absolute;pointer-events:none}
+.human.is-on{position:static;pointer-events:auto;flex-basis:100%;margin-inline:min(0px,calc((100% - 300px)/2))}
+.human.is-s{margin-inline:0}
 .note{font-size:calc(14px + var(--fzs));padding:12px 14px;border:1px solid var(--line);flex:1 1 240px}
 .note--ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
 .note--bad{background:var(--danger-soft);border-color:var(--danger);color:var(--danger)}
@@ -775,7 +774,7 @@ mark.var{background:var(--apricot-soft);color:var(--apricot-deep);padding:0 3px;
 .ccask__tel{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:0 16px;font:inherit;font-size:calc(15px + var(--fzm));font-weight:800;text-decoration:none;cursor:pointer;border-radius:999px}
 .ccask__tel{background:var(--ink);color:var(--on-ink);border:1px solid var(--ink)}
 .ccask__tel:hover{background:#2a2420}
-@media (max-width:720px){.ccask__tel{flex:1 1 0}}</style></head><body><script>(function(){var A="https://test-my.centumlaw.kr/";function go(){var h=location.hash||'';if(h==='#mypage'||/^#t=[0-9a-f]{40}$/.test(h))location.replace(new URL(A,location.href).href+(h==='#mypage'?'':h))}go();window.addEventListener('hashchange',go);if(new URL('.',location.href).pathname!=='/')return;try{Object.keys(localStorage).forEach(function(k){if(/^centum[.-]/.test(k))localStorage.removeItem(k)})}catch(e){}try{caches.keys().then(function(l){l.forEach(function(k){if(/^sbx-blobs-/.test(k))caches.delete(k)})},function(){})}catch(e){}try{navigator.serviceWorker.getRegistrations().then(function(l){l.forEach(function(r){r.unregister()})},function(){})}catch(e){}})();window.__HOME={"url": "https://tgnzmwvfvackjldwngxn.supabase.co", "key": "sb_publishable_hLCcacnGFzGzgw79wc_NLg_SPJDeZnr"}</script><script>(function () {
+@media (max-width:720px){.ccask__tel{flex:1 1 0}}</style></head><body><script>(function(){var A="https://test-my.centumlaw.kr/";function go(){var h=location.hash||'';if(h==='#mypage'||/^#t=[0-9a-f]{40}$/.test(h))location.replace(new URL(A,location.href).href+(h==='#mypage'?'':h))}go();window.addEventListener('hashchange',go);if(new URL('.',location.href).pathname!=='/')return;try{Object.keys(localStorage).forEach(function(k){if(/^centum[.-]/.test(k))localStorage.removeItem(k)})}catch(e){}try{caches.keys().then(function(l){l.forEach(function(k){if(/^sbx-blobs-/.test(k))caches.delete(k)})},function(){})}catch(e){}try{navigator.serviceWorker.getRegistrations().then(function(l){l.forEach(function(r){r.unregister()})},function(){})}catch(e){}})();window.__HOME={"url": "https://tgnzmwvfvackjldwngxn.supabase.co", "key": "sb_publishable_hLCcacnGFzGzgw79wc_NLg_SPJDeZnr", "cap": "0x4AAAAAAHFGl0uAUFf6c_9J"}</script><script>(function () {
 var H = window.__HOME;
 var last = null;
 var pics = {};
@@ -787,15 +786,53 @@ return fetch(H.url + path, o).then(function (r) { if (!r.ok) throw { status: r.s
 .then(function (v) { clearTimeout(t); return v; }, function (e) { clearTimeout(t); throw e; });
 }
 function id20() { var a = new Uint8Array(20), s = '', c = 'abcdefghijklmnopqrstuvwxyz0123456789'; crypto.getRandomValues(a); for (var i = 0; i < 20; i++) s += c[a[i] % 36]; return s; }
+var libP = null;
+function lib() {
+return libP = libP || new Promise(function (ok, no) {
+var s = document.createElement('script'), t = setTimeout(end, 15000);
+function end() { clearTimeout(t); if (window.turnstile) ok(window.turnstile); else { libP = null; s.remove(); no(); } }
+s.addEventListener('load', end); s.addEventListener('error', end); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'; document.head.appendChild(s);
+});
+}
 window.homeLink = {
 read: function () { return call('/rest/v1/rpc/home_read', {}, 9000); },
-send: function (d) {
+send: function (d, token) {
 var sig = JSON.stringify(d); if (!last || last.sig !== sig) last = { sig: sig, id: id20() };
-var p = { p: Object.assign({}, d, { id: last.id }) }, go = function () { return call('/rest/v1/rpc/home_send', p, 12000); };
+var p = { p: Object.assign({}, d, { id: last.id }), token: token }, go = function () { return call('/functions/v1/home-send', p, 15000); };
 return go().catch(function (e) {
 if (e && e.status && e.status < 500) throw e;
 return new Promise(function (r) { setTimeout(r, 1200); }).then(go);
 }).then(function (r) { if (r && r.ok) last = null; return r || { ok: false }; });
+},
+human: function (box) {
+var run = 0, wid = null, busy = false, open = false, tok = '', at = 0, bad = 0, wait = null, timer = 0;
+function clear() {
+var old = wid, el = box.firstChild; run++; wid = null; busy = open = false; tok = ''; clearTimeout(timer); box.classList.remove('is-on');
+if (el) setTimeout(function () { try { if (old !== null) window.turnstile.remove(old); } catch (e) { } el.remove(); }, 0);
+}
+function fail() { var w = wait; wait = null; clear(); if (w) w.no({ why: 'human' }); }
+function start() {
+if (busy || wid !== null) return; var n = ++run, mine = function (f) { return function (x) { return n === run ? f(x) : true; }; }; busy = true;
+lib().then(mine(function (T) {
+var el = document.createElement('div'), small = box.closest('form').clientWidth < 304; box.appendChild(el); box.classList.toggle('is-s', small); busy = false; bad = 0;
+wid = T.render(el, { sitekey: H.cap, action: 'consult', appearance: 'interaction-only', language: 'ko', theme: 'light', size: small ? 'compact' : 'normal', 'response-field': false,
+callback: mine(function (t) { var w = wait; tok = t; at = Date.now(); bad = 0; wait = null; clearTimeout(timer); if (w) w.ok(t); }),
+'expired-callback': mine(function () { tok = ''; }),
+'before-interactive-callback': mine(function () { open = true; box.classList.add('is-on'); clearTimeout(timer); if (wait) wait.ask(); }),
+'error-callback': mine(function (c) { if (/^(10|110[1-5]|200[15]|400)/.test(String(c)) || ++bad > 1) fail(); return true; }),
+'unsupported-callback': mine(fail) });
+if (wid === undefined) throw 0;
+})).catch(mine(fail));
+}
+return {
+start: start,
+token: function (ask) {
+if (tok && Date.now() - at > 240000) clear();
+if (tok) return Promise.resolve(tok);
+return new Promise(function (ok, no) { wait = { ok: ok, no: no, ask: ask }; start(); if (open) ask(); else timer = setTimeout(fail, 25000); });
+},
+done: clear
+};
 },
 photo: function (id) { return pics[id] = pics[id] || call('/storage/v1/object/authenticated/blobs/' + id, null, 30000).then(function (b) { return URL.createObjectURL(b); }, function (e) { delete pics[id]; throw e; }); }
 };
@@ -1218,8 +1255,8 @@ var S=stops();if(a.id==='introDown')go(S[1]);else if(S[2]!=null)go(S[2])},true);
       <div class="field field--full" data-cf="ref"><label for="cRef">어떻게 알고 오셨나요? <span class="fopt">(선택)</span></label><select class="inp" id="cRef" name="ref"><option value="">고르지 않음</option><option value="naver">네이버 검색·블로그</option><option value="youtube">유튜브</option><option value="insta">인스타그램</option><option value="threads">쓰레드</option><option value="friend">지인 소개</option><option value="poster">포스터</option><option value="card">명함</option><option value="etc">기타</option></select></div>
       <div class="field field--full" data-cf="message"><label for="cMsg">상담 동기 및 내용 <i>*</i></label><textarea class="inp" id="cMsg" name="message" required maxlength="2000" placeholder="예) 카드와 대출 채무가 약 8천만 원이고 직장에 다니고 있습니다. 개인회생이 가능한지 궁금합니다."></textarea></div>
       <label class="agree field--full"><input type="checkbox" id="cAgree" required><span><b>개인정보 수집·이용에 동의합니다. (필수)</b><br>수집 항목: 이름(가명 가능), 연락처<span data-cfx> · 그 밖에 적어 주신 내용</span> · 수집 목적: 상담 연락 · 보유 기간: 상담을 마친 다음 날부터 72시간. 사건을 맡기시면 관련 법령에서 정한 기간 동안 보관합니다. · 동의를 거부하실 수 있으나, 거부하시면 상담 신청이 어렵습니다.</span></label>
-      <div class="cap" id="cCap" data-cf="cap"></div>
       <div class="form__foot">
+        <div class="human" id="cHuman"></div>
         <button class="btn" type="submit" id="cSubmit">상담 신청하기</button>
         <div class="note" id="cNote" role="status" hidden></div>
       </div>
@@ -1390,7 +1427,7 @@ setTimeout(function(){ if(!$('.rv.in'))$$('.rv').forEach(function(el){el.classLi
 var cForm=$('#consultForm');
 var cNote=$('#cNote');
 var cBtn=$('#cSubmit');
-var CF_DEF={email:false,date:false,time:false,message:false,ref:false,cap:true};
+var CF_DEF={email:false,date:false,time:false,message:false,ref:false};
 var CFM=Object.assign({},CF_DEF);
 function cfOn(k){return CFM[k]!==false}
 function todayStr(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
@@ -1407,47 +1444,30 @@ function dprefSync(){var v=(cForm.querySelector('input[name=dpref]:checked')||{}
 $$('#consultForm input[name=dpref]').forEach(function(r){r.addEventListener('change',dprefSync)});
 $('#cPhone').addEventListener('input',function(){var el=this,f=fmtPhone(el.value);if(f!==el.value){el.value=f;try{el.setSelectionRange(f.length,f.length)}catch(e){}}});
 function note(el,kind,text){el.hidden=false;el.className='note'+(kind?' note--'+kind:'');el.textContent=text;telify(el)}
-cForm.addEventListener('submit',async function(e){
-e.preventDefault();
+function cRead(){
 var d={name:$('#cName').value.trim(),phone:fmtPhone($('#cPhone').value)};
 if(cfOn('email'))d.email=$('#cEmail').value.trim();if(cfOn('message'))d.message=$('#cMsg').value.trim();if(cfOn('time'))d.time=$('#cTime').value.trim();if(cfOn('date')){var dp=(cForm.querySelector('input[name=dpref]:checked')||{}).value||'date';if(dp==='date'){if($('#cDate').value)d.date=$('#cDate').value}else d.dayPref=dp}
-if(!d.name||!d.phone||(cfOn('message')&&!d.message)){note(cNote,'bad',cfOn('message')?'이름, 연락처, 상담 내용을 입력해 주세요.':'이름과 연락처를 입력해 주세요.');return}
-var pd=d.phone.replace(/\D/g,'');if(pd.length<8||pd.length>11){note(cNote,'bad','전화번호를 숫자로 다시 확인해 주세요. 예) 01012345678');return}
-if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){note(cNote,'bad','이메일 주소 형식을 확인해 주세요.');return}
-if(!$('#cAgree').checked){note(cNote,'bad','개인정보 수집·이용에 동의해 주셔야 접수할 수 있습니다.');return}
-var cm=cfOn('cap')?cCap.check():'';if(cm){note(cNote,'bad',cm);return}
+if(!d.name||!d.phone||(cfOn('message')&&!d.message)){note(cNote,'bad',cfOn('message')?'이름, 연락처, 상담 내용을 입력해 주세요.':'이름과 연락처를 입력해 주세요.');return null}
+var pd=d.phone.replace(/\D/g,'');if(pd.length<8||pd.length>11){note(cNote,'bad','전화번호를 숫자로 다시 확인해 주세요. 예) 01012345678');return null}
+if(d.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){note(cNote,'bad','이메일 주소 형식을 확인해 주세요.');return null}
+if(!$('#cAgree').checked){note(cNote,'bad','개인정보 수집·이용에 동의해 주셔야 접수할 수 있습니다.');return null}
+stFormExtra(d);return d}
+var cHuman=(window.homeLink.human($('#cHuman')));
+cForm.addEventListener('focusin',function(){cHuman.start()});
+cForm.addEventListener('submit',async function(e){
+e.preventDefault();var d=cRead();if(!d)return;
 cBtn.disabled=true;note(cNote,'','접수하는 중입니다…');
 try{
-stFormExtra(d);var c=null,made=null;
-; {var got=await window.homeLink.send(Object.assign({agree:$('#cAgree').checked},d));if(!got.ok)throw got}
+var c=null,made=null;
+; {var tk=await cHuman.token(function(){note(cNote,'','위의 네모 칸을 눌러 확인해 주세요. 확인되면 이어서 접수합니다.')});
+d=cRead();if(!d)return;note(cNote,'','접수하는 중입니다…');
+var got=await window.homeLink.send(Object.assign({agree:$('#cAgree').checked},d),tk);if(!got.ok)throw got}
 cForm.reset();applyCf(CFM);dprefSync();note(cNote,'ok','상담 신청이 접수되었습니다. 영업일 기준 1일 안에 연락드리겠습니다.');
 ;
-}catch(err){var why=err&&err.why;note(cNote,'bad',(why==='rate'?'짧은 시간에 신청이 여러 번 들어와 잠시 받지 못하고 있습니다. 10분쯤 뒤에 다시 보내 주시거나 전화(':why==='bad'?'적어 주신 내용 가운데 저장할 수 없는 것이 있습니다. 이름과 연락처를 다시 확인해 주시거나 전화(':'온라인 접수가 저장되지 않았습니다. 전화(')+OFFICE.tel+')로 문의해 주세요.')}
-cCap.reset();cBtn.disabled=false;
+}catch(err){var why=err&&err.why;note(cNote,'bad',(why==='rate'?'짧은 시간에 신청이 여러 번 들어와 잠시 받지 못하고 있습니다. 10분쯤 뒤에 다시 보내 주시거나 전화(':why==='human'?'자동 입력을 막는 확인을 마치지 못해 접수하지 못했습니다. 잠시 뒤 다시 눌러 주시거나 전화(':why==='bad'?'적어 주신 내용 가운데 저장할 수 없는 것이 있습니다. 이름과 연락처를 다시 확인해 주시거나 전화(':'온라인 접수가 저장되지 않았습니다. 전화(')+OFFICE.tel+')로 문의해 주세요.')}
+finally{; cHuman.done();cBtn.disabled=false}
 });
 var S={faqs:[],photos:[],posts:[],ready:{}};
-function makeCap(box,id){var CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',ans='',fails=0,lockUntil=0;
-var cv=h('canvas',{width:'360',height:'120',role:'img','aria-label':'보안문자 그림'}),inp=h('input',{class:'inp cap__in',id:id,maxlength:'5',autocomplete:'off',autocapitalize:'characters',spellcheck:'false',inputmode:'text','aria-describedby':id+'Hint'});
-var hp=h('input',{class:'cap__hp',type:'text',name:'website',tabindex:'-1',autocomplete:'off','aria-hidden':'true'});
-function rnd(n){var a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]%n}
-function draw(){ans='';for(var i=0;i<5;i++)ans+=CH[rnd(CH.length)];
-var g=cv.getContext('2d'),W=360,H=120;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);g.fillStyle='#f6f1ec';g.fillRect(0,0,W,H);
-for(var k=0;k<7;k++){g.strokeStyle='rgba('+(60+rnd(120))+','+(50+rnd(90))+','+(30+rnd(70))+',.55)';g.lineWidth=1.5+rnd(3);g.beginPath();g.moveTo(rnd(W),rnd(H));g.bezierCurveTo(rnd(W),rnd(H),rnd(W),rnd(H),rnd(W),rnd(H));g.stroke()}
-for(var d=0;d<140;d++){g.fillStyle='rgba(21,18,15,'+(0.15+rnd(30)/100)+')';g.fillRect(rnd(W),rnd(H),2+rnd(2),2+rnd(2))}
-for(var j=0;j<5;j++){g.save();g.translate(44+j*68+rnd(14)-7,66+rnd(22)-11);g.rotate((rnd(56)-28)*Math.PI/180);g.font=(600+rnd(3)*100)+' '+(54+rnd(16))+'px Georgia,"Times New Roman",serif';g.fillStyle='rgb('+rnd(70)+','+rnd(60)+','+rnd(50)+')';g.textAlign='center';g.textBaseline='middle';g.fillText(ans[j],0,0);g.restore()}
-inp.value=''}
-box.appendChild(h('div',{class:'cap__img'},cv,h('button',{class:'btn btn--sm btn--line',type:'button',text:'다른 글자','aria-label':'보안문자 새로 고침',onclick:function(){draw();inp.focus()}})));
-box.appendChild(h('div',{class:'field'},h('label',{for:id},'보안문자 ',h('i',{text:'*'})),inp));box.appendChild(hp);
-box.appendChild(h('p',{class:'cap__hint',id:id+'Hint',text:'자동 입력을 막기 위한 확인입니다. 그림에 보이는 영문·숫자 5자를 입력해 주세요(대소문자 구분 없음). 잘 보이지 않으면 「다른 글자」를 눌러 주세요.'}));
-draw();
-return {reset:draw,
-check:function(){var now=Date.now();
-if(now<lockUntil)return '여러 번 틀려 잠시 막혔습니다. '+Math.ceil((lockUntil-now)/1000)+'초 뒤에 다시 시도해 주세요.';
-if(hp.value){draw();return '자동 입력으로 보여 접수하지 않았습니다. 다시 시도해 주세요.'}
-var v=inp.value.replace(/\s/g,'').toUpperCase();if(!v){inp.focus();return '보안문자를 입력해 주세요.'}
-if(v!==ans){fails++;if(fails>=5){fails=0;lockUntil=now+30000}draw();inp.focus();return '보안문자가 맞지 않습니다. 새 글자를 다시 입력해 주세요.'}
-fails=0;return ''}}}
-var cCap=(makeCap($('#cCap'),'cCapIn'));
 var OFFICE={name:'센텀 법무사 사무소',tel:'051-000-0000',site:''};
 function telHref(n){return 'tel:'+String(n||'').replace(/[^\d+]/g,'')}
 function telA(n){n=n||OFFICE.tel;return h('a',{class:'tel',href:telHref(n),text:n})}
@@ -1469,7 +1489,7 @@ var PRIVACY=['센텀 법무사 사무소(이하 "사무소")는 개인정보 보
 '1. 수집하는 항목\n상담 신청: 이름, 전화번호, 이메일, 상담 내용\n사건 진행: 이름, 연락처, 이메일, 제출 서류, 담당자와 주고받은 메시지',
 '2. 이용 목적\n상담 응대, 개인회생 사건의 접수와 진행, 진행 상황 안내',
 '3. 보유 기간\n상담 신청 정보는 상담 연락을 마치거나 신청을 정리한 날의 다음 날 0시부터 72시간(약 3일)이 지나면 녹음 기록을 포함해 지체 없이 파기합니다. 상담 뒤 사건을 맡기신 경우에는 사건 정보로 옮겨 사건 종료 후 관련 법령에서 정한 기간 동안 보관한 뒤 파기합니다. 업무 통계를 위해 개인을 알아볼 수 없는 건수만 남깁니다.',
-'4. 제3자 제공과 처리 위탁\n법원 제출 등 사건 진행에 필요한 경우와 법령에 근거가 있는 경우를 제외하고 제3자에게 제공하지 않습니다. 처리를 위탁하는 경우 위탁받는 자와 업무 내용을 이 방침에 공개합니다.',
+'4. 제3자 제공과 처리 위탁\n법원 제출 등 사건 진행에 필요한 경우와 법령에 근거가 있는 경우를 제외하고 제3자에게 제공하지 않습니다. 처리를 위탁하는 경우 위탁받는 자와 업무 내용을 이 방침에 공개합니다.\n상담 신청 양식에서는 프로그램이 저절로 보내는 신청을 막기 위해 Cloudflare, Inc.(미국)의 확인 기능을 씁니다. 양식을 적기 시작하면 접속한 인터넷 주소(IP)와 브라우저 정보가 Cloudflare에 전달되며, 적어 주신 이름 · 연락처 · 상담 내용은 이 확인에 쓰지 않습니다. 원하지 않으시면 전화로 신청하실 수 있습니다.',
 '5. 정보주체의 권리\n의뢰인은 언제든지 자신의 개인정보 열람, 정정, 삭제, 처리 정지를 요구할 수 있습니다.',
 '6. 개인정보 보호책임자\n법무사 정욱상 · 전화 '+OFFICE.tel,
 '※ 이 문서는 홈페이지 시안용 초안입니다. 실제 게시 전에 보유 기간, 위탁 업체, 시행일을 확인해 확정해야 합니다.'].join('\n\n');
