@@ -3731,7 +3731,19 @@ body.is-tab-ws .mm__peek::after{right:auto;left:30px}}
 .s4-oldm summary{cursor:pointer;font-size:calc(13px + var(--fzs));font-weight:600;color:var(--ink-2)}
 .s4-oldm__i{margin-top:12px;font-size:calc(13.5px + var(--fzs))}
 .s4-oldm__b{margin-top:4px;color:var(--ink-2);overflow-wrap:anywhere}
-.s4-pane>.s4-logw{margin-top:16px}
+.s4-cmn{margin-top:36px;padding:22px;border-top:3px solid var(--ink-2);background:#efe7de;min-width:0}
+.s4-logd{margin-top:22px;border:1px solid var(--line);background:var(--paper);min-width:0}
+.s4-logd summary{display:flex;align-items:baseline;gap:4px 12px;padding:14px 18px;cursor:pointer;list-style:none}
+.s4-logd summary::-webkit-details-marker{display:none}
+.s4-logd summary:hover{background:#fcfaf8}
+.s4-logd summary:focus-visible{outline:2px solid var(--apricot-deep);outline-offset:2px}
+.s4-logd h4{margin:0;flex:none;font-size:calc(15px + var(--fzm));font-weight:700;letter-spacing:-.02em}
+.s4-logd summary .sub{margin:0;min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s4-logd__tg{flex:none;font-size:calc(13px + var(--fzs));font-weight:600;color:var(--ink-2)}
+.s4-logd__tg::after{content:'펼치기 ▾'}
+.s4-logd[open] .s4-logd__tg::after{content:'접기 ▴'}
+.s4-logd .s4-log{padding:14px 18px 16px;border-top:1px solid var(--line)}
+@media (max-width:640px){.s4-cmn{margin-top:28px;padding:10px 8px}.s4-cmn .s4-link{text-align:left}.s4-cmn .s4-ed__hd .sub{margin-left:0}.s4-logd summary{padding:12px}.s4-logd summary .sub{visibility:hidden}.s4-logd .s4-log{padding:12px}}
 .s4-fup{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 12px;padding:10px 12px;border:1px dashed #d9cfc5;background:#fcfaf8}
 .s4-fup.is-over{border-color:var(--apricot-deep);background:var(--apricot-soft)}
 .s4-fup b{font-size:calc(13.5px + var(--fzs))}
@@ -3775,8 +3787,8 @@ body.is-tab-ws .mm__peek::after{right:auto;left:30px}}
 #cdReq .s4-bd__t h4,#cdReq .s4-bd__t .s4-pill{display:none}
 @media (max-width:640px){.rq__f{padding:12px}.rq__f2{grid-template-columns:minmax(0,1fr)}.rq__f :is(input,textarea,select){font-size:16px}.s4-rf li .sub{margin-left:0;flex-basis:100%}}
 :is(.reader__panel.cd,#pdPanel){--line:#d2c6ba;--box:#b9ab9c}
-:is(.reader__panel.cd,#pdPanel) :is(.card,.shc,.shf,.s4-ed,.s4-duer,.s4-oldm,.fx__r,.s4-fsec){border-color:var(--box)}
-:is(.reader__panel.cd,#pdPanel) .s4-fsec{border:1px solid var(--box);background:#fdfbf9;padding:16px 18px 18px}
+:is(.reader__panel.cd,#pdPanel) :is(.card,.shc,.shf,.s4-ed,.s4-duer,.s4-oldm,.fx__r,.s4-fsec,.s4-logd){border-color:var(--box)}
+:is(.reader__panel.cd,#pdPanel) .s4-fsec{border:1px solid var(--box);background:var(--paper);padding:16px 18px 18px}
 :is(.reader__panel.cd,#pdPanel) :is(.s4-ret,.s4-court,.s4-disc,.s4-duer,.s4-fsec,.s4-fxtop){margin-bottom:22px}
 :is(.reader__panel.cd,#pdPanel) .s4-ret{gap:20px}
 :is(.reader__panel.cd,#pdPanel) .s4-ed{margin-top:22px}
@@ -3784,7 +3796,7 @@ body.is-tab-ws .mm__peek::after{right:auto;left:30px}}
 :is(.reader__panel.cd,#pdPanel) :is(.s4-card,.s4-fsec)>.s4-hd:first-child,:is(.reader__panel.cd,#pdPanel) .s4-card>.note+.s4-hd{margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 :is(.reader__panel.cd,#pdPanel) .cd__sec{margin-top:32px;padding-top:26px;border-top:1px solid var(--box)}
 :is(.reader__panel.cd,#pdPanel) h3{font-size:calc(21px + var(--fzl))}
-:is(.reader__panel.cd,#pdPanel) :is(.s4-hd,.s4-ed__hd,.fe__hd) h4{font-size:calc(17.5px + var(--fzm));color:var(--ink)}
+:is(.reader__panel.cd,#pdPanel) :is(.s4-hd,.s4-ed__hd,.fe__hd,.s4-logd) h4{font-size:calc(17.5px + var(--fzm));color:var(--ink)}
 :is(.reader__panel.cd,#pdPanel) .shc h4{font-size:calc(18px + var(--fzm))}
 :is(.reader__panel.cd,#pdPanel) .s4-bd__t h4{font-size:calc(21px + var(--fzl))}
 :is(.reader__panel.cd,#pdPanel) .shf__h b{font-size:calc(17px + var(--fzm))}
@@ -9493,7 +9505,7 @@ function cdReadOnly(ro){var dlg0=$('#caseDlg'),dlg=cdPanel()||dlg0;dlg0.classLis
 if(!bn){bn=h('div',{class:'note',id:'cdRoNote',hidden:true});$('#cdFlash').before(bn)}bn.hidden=!ro;bn.textContent=ro?'이 업무는 보기만 할 수 있습니다. 고치려면 대표에게 「의뢰인 업무 수정」 권한을 요청하거나 담당자로 지정받아 주세요.':'';
 $$('.dpn input,.dpn textarea,.dpn select,.dpn button,#cdHead .case__act button,#cdHead .cd4-nav button',dlg).forEach(function(el){if(el.closest('[data-ro-ok]')||/^(cdLogBtn|cdCopyLink)$/.test(el.id)||el.hasAttribute('data-dl'))return;
 if(ro){if(!el.disabled){el.disabled=true;el.setAttribute('data-ro','1')}}else if(el.getAttribute('data-ro')){el.disabled=false;el.removeAttribute('data-ro')}})}
-function openCase(id,tab,host){if(D.inWs&&!host)cdHome();if(CR.pane&&CR.pane!==id)crPaneClose();if(D.id&&D.id!==id){D.sheet.flush();D.call.flush()}if(D.id!==id){D.ciEdit=null;D.back16=false;D.back4=false;D.s4tab=null;D.rqOpen={};D.s4sub2=null;D.s4sub3=null;D.s4sel={};D.s4f=null;D.s4big=null;document.body.classList.remove('s4-bigon');D.stOpen={};D.stTab=null;D.stTabAuto=true;D.f2Re=false;D.f2Tpl=null;if(!D.feeKeep)D.feeTab='plan';D.s4rrn=null}D.feeKeep=false;D.id=id;var c=curCase();if(!c){D.id=null;return}logAct('open',['cases/'+id]);var fresh=(c.clientAt||0)>(c.seenAt||0);
+function openCase(id,tab,host){if(D.inWs&&!host)cdHome();if(CR.pane&&CR.pane!==id)crPaneClose();if(D.id&&D.id!==id){D.sheet.flush();D.call.flush()}if(D.id!==id){D.ciEdit=null;D.back16=false;D.back4=false;D.s4tab=null;D.rqOpen={};D.s4sub2=null;D.s4sub3=null;D.s4sel={};D.s4f=null;D.s4big=null;D.s4logOpen=false;document.body.classList.remove('s4-bigon');D.stOpen={};D.stTab=null;D.stTabAuto=true;D.f2Re=false;D.f2Tpl=null;if(!D.feeKeep)D.feeTab='plan';D.s4rrn=null}D.feeKeep=false;D.id=id;var c=curCase();if(!c){D.id=null;return}logAct('open',['cases/'+id]);var fresh=(c.clientAt||0)>(c.seenAt||0);
 D.editing=false;D.logOpen=false;D.log=[];D.logReady=false;$('#cdEdit').hidden=true;D.memo=c.memo||'';$('#cdMemo').value=D.memo;$('#cdMemoAt').textContent='';D.feeBusy=false;feeFill(c);
 $('#cdNote').value=c.clientNote||'';$('#cdText').value='';$('#cdFileNote').hidden=true;$('#cdChatNote').hidden=true;$('#cdErr').hidden=true;$('#cdFlash').hidden=true;D.sheet.load(c.sheet);D.call.load(c);D.tab='info';$('#cdNoteSave').textContent='저장';
 $('#cdTo').value=c.phone||'';$('#cdAlimNote').hidden=true;$('#cdCopy').textContent='문구 복사';$('#cdTpl').textContent='';
@@ -11785,8 +11797,9 @@ if(k>cur)pane.appendChild(h('div',{class:'note s4-wait'},h('b',{text:'아직 시
 if(k<cur&&s4d(c,k).backWhy)pane.appendChild(h('div',{class:'note'},'되돌린 적 있음 · 까닭: '+s4d(c,k).backWhy));
 if(k===cur&&k<4)pane.appendChild(s4DueRow(c,k,ok));
 if(k===1)s4Retain(c,ok,pane);else if(k===2)pane.appendChild(s4Court(c,ok));else if(k===3)s4FixPane(c,ok,pane);else s4Disc(c,ok,pane);
-s4Files(c,ok,pane);
-pane.appendChild(s4MemoCard(c,'all',ok,'진행 메모'));var om=s4OldMemos(c);if(om)pane.appendChild(om);var lg=s4LogCard(c);lg.classList.add('s4-logw');pane.appendChild(lg)}
+var cm=h('section',{class:'s4-cmn',id:'s4Cmn','aria-label':'어느 단계에서나 같은 칸'});pane.appendChild(cm);
+s4Files(c,ok,cm);
+cm.appendChild(s4MemoCard(c,'all',ok,'진행 메모'));var om=s4OldMemos(c);if(om)cm.appendChild(om);cm.appendChild(s4LogCard(c))}
 function s4F4(label,el,sub,cls){return h('div',{class:'s4-f4'+(cls?' '+cls:'')},h('span',{class:'s4-f4__l',text:label}),el,sub?h('span',{class:'sub s4-f4__s',text:sub}):null)}
 function s4DueRow(c,k,ok){var d=s4d(c,k),dd=s4DD(d.due),i=h('input',{class:'inp',type:'date',id:'s4Due'+k,'data-s4due':String(k),'aria-label':'단계 기한',disabled:!ok});i.value=d.due||'';i.setAttribute('data-v',i.value);
 i.addEventListener('change',function(){var u={s4:{}};u.s4[k]={due:i.value||''};s4Up(caseRow(c.id)||c,u).catch(fail)});
@@ -11796,7 +11809,9 @@ ps.forEach(function(x){var m=obj(pn4(c,x[0]).memo);if(typeof m.h!=='string'||!rt
 if(!n)return null;box.insertBefore(h('summary',{text:'예전 단계 메모 '+n+'개 (읽기 전용)'}),box.firstChild);return box}
 function s4LogCard(c){var m=obj(c.l4),ls=Object.keys(m).map(function(id){return m[id]}).filter(function(x){return x&&typeof x.t==='string'}).sort(function(a,b){return (b.at||0)-(a.at||0)}).slice(0,10);
 var ul=h('ul',{class:'s4-log'});ls.forEach(function(x){ul.appendChild(h('li',null,h('span',{class:'sub',text:fmtDate(x.at||0).slice(5)+' '+fmtTime(x.at||0)}),h('span',{text:x.t+(x.by&&S.staff[x.by]?' · '+nameOf(x.by):'')})))});
-if(!ls.length)ul.appendChild(h('li',{class:'sub',text:'아직 기록이 없습니다.'}));return h('section',{class:'card s4-card'},h('div',{class:'s4-hd'},h('h4',{text:'단계 기록'})),ul)}
+if(!ls.length)ul.appendChild(h('li',{class:'sub',text:'아직 기록이 없습니다.'}));
+var x0=ls[0],d=h('details',{class:'s4-logd',id:'s4LogD',open:!!D.s4logOpen},h('summary',{id:'s4LogSum'},h('h4',{text:'단계 기록'}),h('span',{class:'sub',text:x0?'마지막 '+fmtDate(x0.at||0).slice(5)+' · '+x0.t:'아직 기록이 없습니다'}),h('span',{class:'s4-logd__tg','aria-hidden':'true'})),ul);
+d.addEventListener('toggle',function(){D.s4logOpen=d.open});return d}
 function s4MemoCard(c,p,ok,title){var m=obj(pn4(c,p).memo),big=D.s4big===p,ta=h('textarea',{class:'inp s4-ed__ta',rows:'12',maxlength:'30000','aria-label':title,placeholder:'메모를 적어 두세요. 사무소 안에서만 보입니다.','data-memo4':p});ta.value=typeof m.h==='string'?m.h:'';
 var st=h('span',{class:'sub s4-ed__st',text:m.at?'자동 저장 '+fmtDate(m.at).slice(5)+' '+fmtTime(m.at)+(m.by&&S.staff[m.by]?' · '+nameOf(m.by):''):'아직 메모가 없습니다'}),last=ta.value,tm=0;
 var card=h('section',{class:'s4-ed'+(big?' is-big':''),'data-memo':p}),bb=h('button',{class:'btn btn--sm btn--line',type:'button','data-ro-ok':'1',text:big?'작게 보기':'크게 열기',onclick:function(){var on=!card.classList.contains('is-big');D.s4big=on?p:null;card.classList.toggle('is-big',on);bb.textContent=on?'작게 보기':'크게 열기';document.body.classList.toggle('s4-bigon',on)}});
@@ -11906,7 +11921,7 @@ h('button',{class:'s4-link',type:'button','data-ro-ok':'1','data-togive':'1',tex
 up.addEventListener('drop',function(e){if(!s4DragFiles(e))return;e.preventDefault();up.classList.remove('is-over');go([].slice.call(e.dataTransfer.files||[]))});return up}
 function s4Files(c,ok,pane){var all=s4AllFiles(c).slice().sort(function(a,b){return (b.f.at||0)-(a.f.at||0)}),nt=h('div',{class:'note',id:'s4UNt',role:'status',hidden:true}),ul=h('ul',{class:'s4-rf',id:'s4Recent','aria-label':'최근 파일'});
 all.slice(0,5).forEach(function(r){var f=r.f;ul.appendChild(h('li',{'data-kind':r.kind},h('span',{class:'ext',text:((f.name||'').split('.').pop()||'').toUpperCase().slice(0,4)}),s4FA(f),r.isNew?h('span',{class:'pill pill--new',text:'새 파일'}):null,s4FKind(r.kind),h('span',{class:'sub',text:s4FWho(f)+' · '+fmtDate(f.at||0).slice(5)+' '+fmtTime(f.at||0)})))});
-var sec=h('section',{class:'s4-fsec',id:'s4Fsec'},h('div',{class:'s4-hd'},h('h4',{text:'파일'}),h('span',{class:'sub',text:'어느 단계에서나 같은 칸입니다 · 올린 파일은 「전체 파일」에 종류별로 모입니다'}),h('span',{class:'s4-sp'}),
+var sec=h('section',{class:'s4-fsec',id:'s4Fsec'},h('div',{class:'s4-hd'},h('h4',{text:'파일'}),h('span',{class:'sub',text:'올린 파일은 「전체 파일」에 종류별로 모입니다'}),h('span',{class:'s4-sp'}),
 h('button',{class:'s4-link',type:'button','data-ro-ok':'1',id:'s4ToReq',text:'의뢰인에게 서류 요청은 「대화·서류」에서 →',onclick:function(){cdTab('talk');var t=$('#cdReq');if(t&&t.scrollIntoView)t.scrollIntoView({block:'nearest'})}})));
 if(ok)sec.appendChild(s4UpBar(c,nt));
 sec.appendChild(all.length?ul:h('p',{class:'sub s4-rf__none',text:'아직 주고받은 파일이 없습니다.'}));
